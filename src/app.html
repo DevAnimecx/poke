@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+		<meta name="apple-mobile-web-app-title" content="Poke" />
+		<meta name="theme-color" content="#cdc6f3" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#14111e" media="(prefers-color-scheme: dark)" />
+		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
+		<link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
+		<link rel="apple-touch-icon" href="%sveltekit.assets%/icons/icon-192.png" />
+		<script>
+			// Set theme before first paint to avoid a flash.
+			try {
+				const t = localStorage.getItem('poke-theme');
+				if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+					document.documentElement.classList.add('dark');
+				}
+			} catch (e) {}
+		</script>
+		<script>
+			// Poke self-healing: if the app loads but Svelte never hydrates, or an early
+			// script error breaks boot, show a friendly recovery card instead of a blank page.
+			(function () {
+				var boot = { hydrated: false, errors: 0 };
+				window.__pokeBoot = boot;
+				var KEY = 'poke-boot-retry';
+				function retryOnce() {
+					try {
+						var t = Number(sessionStorage.getItem(KEY) || 0);
+						if (t && Date.now() - t < 60000) return false;
+						sessionStorage.setItem(KEY, String(Date.now()));
+						return true;
+					} catch (e) { return false; }
+				}
+				function card(reason) {
+					if (document.getElementById('__poke_heal')) return;
+					var d = document.createElement('div');
+					d.id = '__poke_heal';
+					d.setAttribute('role', 'alert');
+					d.innerHTML =
+						'<div style="max-width:420px;margin:10vh auto;padding:32px 28px;border-radius:22px;background:var(--bg,#f7f4ee);border:1.5px solid #d9d2c5;font-family:system-ui,sans-serif;color:#17140f;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.08)">' +
+						'<div style="font-size:34px;line-height:1">🩹</div>' +
+						'<h1 style="margin:14px 0 6px;font-size:22px;font-weight:800">Poke hit a snag — we can fix it.</h1>' +
+						'<p style="margin:0 0 6px;font-size:14px;opacity:.75">' + (reason || 'The app didn’t finish loading.') + ' Your files are never uploaded and nothing you had is lost.</p>' +
+						'<p style="margin:0 0 18px;font-size:12px;opacity:.55">Tip: your favourites and settings are safe in this browser.</p>' +
+						'<button id="__poke_reload" style="display:block;width:100%;margin:0 0 10px;padding:13px 18px;border-radius:999px;border:0;background:#17140f;color:#f7f4ee;font-size:15px;font-weight:700;cursor:pointer">Reload Poke</button>' +
+						'<button id="__poke_reset" style="display:block;width:100%;padding:11px 18px;border-radius:999px;border:1.5px solid #d9d2c5;background:transparent;color:#17140f;font-size:13px;font-weight:600;cursor:pointer">Reset app data &amp; reload</button>' +
+						'</div>';
+					document.body.appendChild(d);
+					document.getElementById('__poke_reload').onclick = function () { location.reload(); };
+					document.getElementById('__poke_reset').onclick = function () {
+						try { localStorage.clear(); } catch (e) {}
+						try { sessionStorage.clear(); } catch (e) {}
+						try { if ('caches' in window) caches.keys().then(function (k) { k.forEach(function (n) { caches.delete(n); }); }); } catch (e) {}
+						try { if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistration().then(function (r) { r && r.unregister(); }); } catch (e) {}
+						location.reload();
+					};
+				}
+				window.__pokeShowHeal = card;
+				window.addEventListener('error', function (e) {
+					if (!window.__pokeBoot || window.__pokeBoot.hydrated) return;
+					boot.errors++;
+					if (boot.errors >= 3) card('A script error interrupted startup.');
+				});
+				setTimeout(function () {
+					if (boot.hydrated) return;
+					if (retryOnce()) { location.reload(); return; }
+					card('The app is taking longer than expected to start.');
+				}, 9000);
+			})();
+		</script>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>
