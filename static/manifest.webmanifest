@@ -1,0 +1,61 @@
+{
+  "name": "Poke \u2014 Drop any file. Get it done.",
+  "short_name": "Poke",
+  "description": "531 file tools that run 100% in your browser. No uploads, no signup, no limits. Your files never leave your device.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf8f0",
+  "theme_color": "#cdc6f3",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Compress PDF",
+      "url": "/t/compress-pdf",
+      "description": "Shrink a PDF locally"
+    },
+    {
+      "name": "Compress Image",
+      "url": "/t/compress-image",
+      "description": "Shrink a photo locally"
+    },
+    {
+      "name": "Pipeline Builder",
+      "url": "/pipeline",
+      "description": "Chain tools into a pipeline"
+    },
+    {
+      "name": "All tools",
+      "url": "/tools",
+      "description": "Browse all 531 tools"
+    }
+  ],
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ]
+}
