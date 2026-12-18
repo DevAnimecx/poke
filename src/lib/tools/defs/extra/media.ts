@@ -429,7 +429,7 @@ export const pdfPoster = t2({
 export const pdfWatermarkImage = t2({
 	slug: 'pdf-image-watermark', name: 'PDF Logo Watermark', cat: 'pdf',
 	tag: 'Stamp a PNG/JPG logo onto every PDF page with position, size and opacity control.',
-	input: { accept: '.pdf,application/pdf', label: 'Drop a PDF' }, heavy: true,
+	input: { accept: '.pdf,image/png,image/jpeg', multiple: true, minFiles: 2, maxFiles: 2, label: 'Drop the PDF first, then a PNG or JPG logo', hint: 'Order matters: [PDF, logo image].' }, heavy: true,
 	rel: ['watermark-pdf', 'watermark-image', 'pdf-crop-margins', 'pdf-poster-print'],
 	options: [
 		{ id: 'pos', label: 'Position', type: 'select', default: 'center', options: [{ value: 'center', label: 'Centre' }, { value: 'br', label: 'Bottom-right' }, { value: 'tl', label: 'Top-left' }, { value: 'tile', label: 'Tiled grid' }] },
@@ -694,7 +694,7 @@ export const videoToAudioBatch = t2({
 		onProgress(20, 'Decoding audio track…');
 		let buf: AudioBuffer;
 		try { buf = await ac.decodeAudioData(await file.arrayBuffer()); }
-		catch { URL.revokeObjectURL(url); await ac.close(); throw new Error('This video’s audio track could not be decoded by your browser.'); }
+		catch { URL.revokeObjectURL(url); await ac.close(); throw new Error('This video has no decodable audio track. It may be silent, or use an audio codec your browser can’t decode.'); }
 		await ac.close(); URL.revokeObjectURL(url);
 		onProgress(90, 'Writing WAV…');
 		return { artifacts: [{ name: `${baseName(file.name)}-audio.wav`, blob: encodeWav(buf), kind: 'audio' }], stats: [{ label: 'Duration', value: `${buf.duration.toFixed(1)} s` }, { label: 'Channels', value: String(buf.numberOfChannels) }, { label: 'Sample rate', value: `${buf.sampleRate} Hz` }] };

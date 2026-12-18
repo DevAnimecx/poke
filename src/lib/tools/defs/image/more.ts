@@ -513,6 +513,7 @@ export const watermarkBatch = q({
 	related: ['watermark-image', 'image-grid-maker', 'compress-image', 'resize-image'],
 	run: async ({ files, options, onProgress }) => {
 		const artifacts: { name: string; blob: Blob; kind: 'image' }[] = [];
+		const used = new Set<string>();
 		for (let i = 0; i < files.length; i++) {
 			const canvas = await imageToCanvas(files[i], files[i].name);
 			const ctx = canvas.getContext('2d')!;
@@ -540,7 +541,11 @@ export const watermarkBatch = q({
 				ctx.fillText(text, x, y);
 			}
 			const blob = await canvasToBlob(canvas, 'image/jpeg', num(options.quality, 'quality', 88) / 100);
-			artifacts.push({ name: `${baseName(files[i].name)}-wm.jpg`, blob, kind: 'image' });
+			// Two sources with the same base name (photo.png + photo.jpg) must not collide.
+			let name = `${baseName(files[i].name)}-wm.jpg`;
+			if (used.has(name)) name = `${baseName(files[i].name)}-${i + 1}-wm.jpg`;
+			used.add(name);
+			artifacts.push({ name, blob, kind: 'image' });
 			onProgress(((i + 1) / files.length) * 95, `Watermarking ${i + 1}/${files.length}`);
 		}
 		return { artifacts, stats: [{ label: 'Images', value: String(files.length) }, { label: 'Watermark', value: String(options.text).slice(0, 30) }, { label: 'Position', value: String(options.pos) }, { label: 'Total size', value: formatBytes(artifacts.reduce((s, a) => s + a.blob.size, 0)) }] };

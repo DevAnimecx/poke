@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T16:19:56.843Z",
+ "generatedAt": "2026-12-17T17:58:53.660Z",
  "count": 531,
  "categories": [
   {
@@ -3049,11 +3049,12 @@
    ],
    "steps": null,
    "input": {
-    "accept": "video/*,.mp4,.webm,.mov,.m4v,.ogv",
+    "accept": "video/*,.mp4,.webm,.mov,.m4v,.ogv,.srt,.vtt",
     "multiple": true,
     "minFiles": 2,
     "maxFiles": 2,
-    "label": "Drop the VIDEO first, then the SRT or VTT subtitle file"
+    "label": "Drop the VIDEO first, then the SRT or VTT subtitle file",
+    "hint": "Order matters: [video, subtitles]. Both are read locally on your device."
    },
    "options": [
     {
@@ -19792,7 +19793,7 @@
    "input": {
     "mode": "text",
     "label": "Paste text to scan…",
-    "placeholder": "Contact ravi@example.com or visit https://poke-nine-omega.vercel.app …"
+    "placeholder": "Contact ravi@example.com or visit https://usepoke.vercel.app …"
    },
    "options": [
     {
@@ -23283,7 +23284,7 @@
      "id": "site",
      "label": "Website",
      "type": "text",
-     "default": "https://poke-nine-omega.vercel.app"
+     "default": "https://usepoke.vercel.app"
     },
     {
      "id": "size",
@@ -23489,7 +23490,7 @@
      "id": "site",
      "label": "Website",
      "type": "text",
-     "default": "poke-nine-omega.vercel.app"
+     "default": "usepoke.vercel.app"
     },
     {
      "id": "color",
@@ -29452,8 +29453,12 @@
    ],
    "steps": null,
    "input": {
-    "accept": ".pdf,application/pdf",
-    "label": "Drop a PDF"
+    "accept": ".pdf,image/png,image/jpeg",
+    "multiple": true,
+    "minFiles": 2,
+    "maxFiles": 2,
+    "label": "Drop the PDF first, then a PNG or JPG logo",
+    "hint": "Order matters: [PDF, logo image]."
    },
    "options": [
     {
@@ -29943,7 +29948,9 @@
    "steps": null,
    "input": {
     "mode": "text",
-    "label": "Your text"
+    "single": true,
+    "label": "City name",
+    "placeholder": "e.g. London or Sehore, India"
    },
    "options": [],
    "related": [
@@ -29980,7 +29987,9 @@
    "steps": null,
    "input": {
     "mode": "text",
-    "label": "Your text"
+    "single": true,
+    "label": "City name",
+    "placeholder": "e.g. London or New Delhi"
    },
    "options": [],
    "related": [
@@ -30018,7 +30027,9 @@
    "steps": null,
    "input": {
     "mode": "text",
-    "label": "Your text"
+    "single": true,
+    "label": "City name",
+    "placeholder": "e.g. London or Sehore"
    },
    "options": [],
    "related": [
@@ -30056,7 +30067,10 @@
    "steps": null,
    "input": {
     "mode": "text",
-    "label": "Your text"
+    "single": true,
+    "label": "Amount",
+    "placeholder": "e.g. 100",
+    "hint": "Pick the From and To currencies below — rates are live."
    },
    "options": [
     {
@@ -30109,7 +30123,9 @@
    "steps": null,
    "input": {
     "mode": "text",
-    "label": "Your text"
+    "single": true,
+    "label": "Coin name or symbol",
+    "placeholder": "e.g. bitcoin, ethereum or solana"
    },
    "options": [
     {
@@ -30209,7 +30225,9 @@
    "steps": null,
    "input": {
     "mode": "text",
-    "label": "Your text"
+    "single": true,
+    "label": "Domain name",
+    "placeholder": "e.g. example.com"
    },
    "options": [
     {
@@ -30327,7 +30345,9 @@
    "steps": null,
    "input": {
     "mode": "text",
-    "label": "Your text"
+    "single": true,
+    "label": "City name",
+    "placeholder": "e.g. Tokyo or New York"
    },
    "options": [],
    "related": [
@@ -30365,7 +30385,9 @@
    "steps": null,
    "input": {
     "mode": "text",
-    "label": "Your text"
+    "single": true,
+    "label": "Domain name",
+    "placeholder": "e.g. example.com"
    },
    "options": [],
    "related": [
@@ -30404,7 +30426,9 @@
    "steps": null,
    "input": {
     "mode": "text",
-    "label": "Your text"
+    "single": true,
+    "label": "URL to check",
+    "placeholder": "https://example.com"
    },
    "options": [],
    "related": [
@@ -30442,7 +30466,9 @@
    "steps": null,
    "input": {
     "mode": "text",
-    "label": "Your text"
+    "single": true,
+    "label": "Domain name",
+    "placeholder": "e.g. example.com"
    },
    "options": [],
    "related": [
@@ -30480,7 +30506,9 @@
    "steps": null,
    "input": {
     "mode": "text",
-    "label": "Your text"
+    "single": true,
+    "label": "Topic",
+    "placeholder": "e.g. Photosynthesis"
    },
    "options": [],
    "related": [
@@ -30518,7 +30546,9 @@
    "steps": null,
    "input": {
     "mode": "text",
-    "label": "Your text"
+    "single": true,
+    "label": "Word",
+    "placeholder": "e.g. serendipity"
    },
    "options": [],
    "related": [
@@ -30556,7 +30586,9 @@
    "steps": null,
    "input": {
     "mode": "text",
-    "label": "Your text"
+    "single": true,
+    "label": "Word",
+    "placeholder": "e.g. happy"
    },
    "options": [
     {

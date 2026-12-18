@@ -331,7 +331,12 @@ export const extractAudio = defineTool({
 	async run({ file, options, onProgress }) {
 		onProgress(15, 'Reading the video\'s audio track…');
 		const { decodeAudioFile, encodeMp3, encodeWav } = await import('$lib/tools/defs/audio/index');
-		const audioBuf = await decodeAudioFile(file);
+		let audioBuf: AudioBuffer;
+		try {
+			audioBuf = await decodeAudioFile(file);
+		} catch {
+			throw new Error('This video’s audio track couldn’t be read. The clip may be silent, or use an audio codec your browser can’t decode — try an MP4 with AAC audio or a WebM with Opus audio.');
+		}
 		onProgress(45, 'Encoding audio…');
 		let blob: Blob;
 		if (options.format === 'wav') blob = encodeWav(audioBuf);
@@ -462,8 +467,10 @@ export const videoMerge = defineTool({
 					// One audio context to mix every clip's audio track.
 					const AC: typeof AudioContext = (window as any).AudioContext || (window as any).webkitAudioContext;
 					const ac = new AC();
+					await ac.resume().catch(() => {});
 					const dest = ac.createMediaStreamDestination();
-					const tracks: MediaStreamTrack[] = [...vstream.getVideoTracks()];
+					// Include the mixed audio track up front — tracks added after the MediaStream/recorder is built are ignored.
+					const tracks: MediaStreamTrack[] = [...vstream.getVideoTracks(), ...dest.stream.getAudioTracks()];
 					const rec = new MediaRecorder(new MediaStream(tracks), { mimeType: mime, videoBitsPerSecond: bps, audioBitsPerSecond: 128_000 });
 					const chunks: Blob[] = [];
 					rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
@@ -477,7 +484,6 @@ export const videoMerge = defineTool({
 						try {
 							audioSrc = ac.createMediaElementSource(v.el);
 							audioSrc.connect(dest);
-							if (dest.stream.getAudioTracks().length && !tracks.some((t) => t.kind === 'audio')) tracks.push(dest.stream.getAudioTracks()[0]);
 						} catch { /* no audio capture for this element */ }
 						await new Promise<void>((res) => {
 							let raf = 0;
@@ -535,7 +541,7 @@ function parseSrtVtt(src: string): Cue[] {
 		const ti = lines.findIndex((l) => l.includes('-->'));
 		if (ti < 0) continue;
 		const [a, b2] = lines[ti].split('-->');
-		const start = parseTimestamp(a), end = parseTimestamp((b2 || '').split(/\s+/)[0]);
+		const start = parseTimestamp(a), end = parseTimestamp((b2 || '').trim().split(/\s+/)[0]);
 		if (!isFinite(start) || !isFinite(end)) continue;
 		const text = lines.slice(ti + 1).join('\n').replace(/<[^>]+>/g, '');
 		if (text) cues.push({ start, end, text });
@@ -551,7 +557,7 @@ export const videoSubtitles = defineTool({
 	description: 'Add subtitles to a video in your browser. Drop an SRT/VTT file and burn the captions into the clip — no upload, no signup.',
 	answer: "Poke's Subtitle Burner reads an SRT or WebVTT file and draws each caption onto the video frames while re-recording, producing a video with permanently visible subtitles. Nothing is uploaded — free.",
 	keywords: ['add subtitles to video', 'burn subtitles', 'srt to video', 'vtt to video', 'hardcode subtitles'],
-	input: { accept: VIDEO_ACCEPT, multiple: true, minFiles: 2, maxFiles: 2, label: 'Drop the VIDEO first, then the SRT or VTT subtitle file' },
+	input: { accept: `${VIDEO_ACCEPT},.srt,.vtt`, multiple: true, minFiles: 2, maxFiles: 2, label: 'Drop the VIDEO first, then the SRT or VTT subtitle file', hint: 'Order matters: [video, subtitles]. Both are read locally on your device.' },
 	heavy: true,
 	options: [
 		{ id: 'size', label: 'Font size (% of video height)', type: 'range', default: 5, min: 2, max: 12, step: 0.5 },

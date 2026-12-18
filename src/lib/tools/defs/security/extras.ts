@@ -185,9 +185,13 @@ export const shamirSplit = defineTool({
 			return { artifacts: [{ name: base, blob, kind: 'file' }], stats: [{ label: 'Parts joined', value: String(parts.length) }, { label: 'Size', value: formatBytes(blob.size) }] };
 		}
 		const file = files[0];
-		const chunkSize = Math.max(64 * 1024, (Number(options.size) || 10) * 1024 * 1024);
+		const MIN_CHUNK = 1024;
+		const chunkSize = Math.max(MIN_CHUNK, (Number(options.size) || 10) * 1024 * 1024);
 		const n = Math.ceil(file.size / chunkSize);
-		if (n <= 1) throw new Error(`This file (${formatBytes(file.size)}) is smaller than the part size (${options.size} MB). Lower the part size to split it.`);
+		if (n <= 1) {
+			if (file.size <= MIN_CHUNK) throw new Error(`This file (${formatBytes(file.size)}) is too small to split — each part must be at least 1 KB.`);
+			throw new Error(`This file (${formatBytes(file.size)}) fits in a single part at ${options.size} MB. Lower the part size below ${formatBytes(file.size)} to split it.`);
+		}
 		const JSZip = (await import('jszip')).default;
 		const zip = new JSZip();
 		for (let i = 0; i < n; i++) {

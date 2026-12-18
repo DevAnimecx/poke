@@ -222,7 +222,7 @@ export const averageCalculator = q({
 	keywords: ['average calculator', 'mean median mode', 'standard deviation calculator'],
 	related: ['percentage-calculator', 'cgpa-percentage-calculator', 'ratio-calculator', 'gpa-calculator'],
 	run: async ({ text }) => {
-		const nums = text.split(/[\s,;]+/).map(Number).filter((n) => isFinite(n) && text.trim());
+		const nums = text.trim() ? text.trim().split(/[\s,;]+/).map(Number).filter((n) => Number.isFinite(n)) : [];
 		if (!nums.length) throw new Error('Paste some numbers first, e.g. 12, 15, 18.');
 		const n = nums.length;
 		const sorted = [...nums].sort((a, b) => a - b);

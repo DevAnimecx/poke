@@ -10,7 +10,7 @@ export interface ToolMeta {
 	keywords: string[];
 	faq: { q: string; a: string }[];
 	steps: [string, string, string] | null;
-	input: { mode?: 'file' | 'text'; optional?: boolean; bare?: boolean; label?: string; hint?: string; accept?: string; multiple?: boolean; minFiles?: number; maxFiles?: number; placeholder?: string };
+	input: { mode?: 'file' | 'text'; optional?: boolean; bare?: boolean; single?: boolean; label?: string; hint?: string; accept?: string; multiple?: boolean; minFiles?: number; maxFiles?: number; placeholder?: string };
 	options: { id: string; label: string; type: string; default: any; options?: { value: string; label: string }[] | 'UNIT_DYNAMIC'; placeholder?: string; suffix?: string; min?: number; max?: number; step?: number | string; hint?: string }[];
 	related: string[];
 	heavy: boolean;

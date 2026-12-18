@@ -2,6 +2,8 @@ import { t2, TEXT, BARE2 } from './tpl';
 import { nf } from './stats';
 import { apiGet, apiText, cell } from './api-helpers';
 
+const textIn = (label: string, placeholder: string, hint?: string) => ({ mode: 'text' as const, single: true, label, placeholder, ...(hint ? { hint } : {}) });
+
 const rowsHtml = (rows: [string, string][]) =>
 	`<table style="border-collapse:collapse;width:100%;font-size:13px">${rows.map(([k, v]) => `<tr><th style="text-align:left;padding:6px 14px 6px 0;color:var(--muted);font-weight:600;white-space:nowrap">${cell(k)}</th><td style="padding:6px 0;border-top:1px solid var(--border)">${v}</td></tr>`).join('')}</table>`;
 
@@ -12,7 +14,7 @@ export const weatherNow = t2({
 	slug: 'weather-now', name: 'Weather Now (Any City)', cat: 'utility', live: true,
 	tag: 'Live current weather + 3-day forecast from Open-Meteo — free, no API key.',
 	kw: ['weather today', 'current temperature', 'weather forecast free', 'open meteo weather'],
-	input: TEXT, rel: ['weather-forecast-7-day', 'air-quality-check', 'currency-converter-live', 'time-in-city'],
+	input: textIn('City name', 'e.g. London or Sehore, India'), rel: ['weather-forecast-7-day', 'air-quality-check', 'currency-converter-live', 'time-in-city'],
 	run: async ({ text, onProgress }) => {
 		const city = text.trim();
 		if (!city) throw new Error('Type a city name — e.g. “Sehore” or “New Delhi”.');
@@ -45,7 +47,7 @@ export const weather7 = t2({
 	slug: 'weather-forecast-7-day', name: '7-Day Weather Forecast', cat: 'utility', live: true,
 	tag: 'Week-ahead forecast with highs, lows and rain chance for any city.',
 	kw: ['7 day forecast', 'weekly weather', 'weather next week'],
-	input: TEXT, rel: ['weather-now', 'air-quality-check', 'time-in-city', 'currency-converter-live'],
+	input: textIn('City name', 'e.g. London or New Delhi'), rel: ['weather-now', 'air-quality-check', 'time-in-city', 'currency-converter-live'],
 	run: async ({ text, onProgress }) => {
 		const city = text.trim();
 		if (!city) throw new Error('Type a city name first.');
@@ -66,7 +68,7 @@ export const aqiCheck = t2({
 	slug: 'air-quality-check', name: 'Air Quality (AQI) Checker', cat: 'health', live: true,
 	tag: 'Live PM2.5, PM10 and European AQI for any city — free Open-Meteo data.',
 	kw: ['aqi today', 'air quality index', 'pm2.5 check', 'pollution level'],
-	input: TEXT, rel: ['weather-now', 'weather-forecast-7-day', 'time-in-city', 'currency-converter-live'],
+	input: textIn('City name', 'e.g. London or Sehore'), rel: ['weather-now', 'weather-forecast-7-day', 'time-in-city', 'currency-converter-live'],
 	run: async ({ text, onProgress }) => {
 		const city = text.trim();
 		if (!city) throw new Error('Type a city name first.');
@@ -95,7 +97,7 @@ export const currencyLive = t2({
 	slug: 'currency-converter-live', name: 'Live Currency Converter', cat: 'calculator', live: true,
 	tag: 'Convert between 150+ currencies with live exchange rates (free, no key).',
 	kw: ['currency converter live', 'usd to inr today', 'exchange rate', 'forex converter'],
-	input: TEXT, rel: ['crypto-price-check', 'gold-silver-price', 'currency-in-words', 'weather-now'],
+	input: textIn('Amount', 'e.g. 100', 'Pick the From and To currencies below — rates are live.'), rel: ['crypto-price-check', 'gold-silver-price', 'currency-in-words', 'weather-now'],
 	options: [
 		{ id: 'from', label: 'From currency', type: 'text', default: 'USD', placeholder: 'USD' },
 		{ id: 'to', label: 'To currency', type: 'text', default: 'INR', placeholder: 'INR' }
@@ -122,7 +124,7 @@ export const cryptoLive = t2({
 	slug: 'crypto-price-check', name: 'Crypto Price Checker', cat: 'calculator', live: true,
 	tag: 'Live Bitcoin, Ethereum and 10,000+ coin prices in USD/INR — free CoinGecko data.',
 	kw: ['bitcoin price now', 'crypto price', 'eth price usd', 'coingecko price'],
-	input: TEXT, rel: ['currency-converter-live', 'gold-silver-price', 'currency-in-words', 'weather-now'],
+	input: textIn('Coin name or symbol', 'e.g. bitcoin, ethereum or solana'), rel: ['currency-converter-live', 'gold-silver-price', 'currency-in-words', 'weather-now'],
 	options: [{ id: 'cur', label: 'Show in', type: 'select', default: 'usd', options: [{ value: 'usd', label: 'USD' }, { value: 'inr', label: 'INR' }, { value: 'eur', label: 'EUR' }] }],
 	run: async ({ text, options, onProgress }) => {
 		const q = (text.trim() || 'bitcoin').toLowerCase();
@@ -181,7 +183,7 @@ export const dnsLookup = t2({
 	slug: 'dns-lookup', name: 'DNS Lookup (A, AAAA, MX, TXT, NS, CNAME)', cat: 'webdev', live: true,
 	tag: 'Resolve any domain’s DNS records live via Google DNS-over-HTTPS — no key.',
 	kw: ['dns lookup', 'mx record check', 'txt record', 'dig dns online', 'nameserver lookup'],
-	input: TEXT, rel: ['whois-lookup', 'ssl-certificate-checker', 'http-status-checker', 'ip-geolocation'],
+	input: textIn('Domain name', 'e.g. example.com'), rel: ['whois-lookup', 'ssl-certificate-checker', 'http-status-checker', 'ip-geolocation'],
 	options: [{ id: 'type', label: 'Record type', type: 'select', default: 'A', options: [{ value: 'A', label: 'A (IPv4)' }, { value: 'AAAA', label: 'AAAA (IPv6)' }, { value: 'MX', label: 'MX (mail)' }, { value: 'TXT', label: 'TXT' }, { value: 'NS', label: 'NS (nameservers)' }, { value: 'CNAME', label: 'CNAME' }, { value: 'CAA', label: 'CAA' }, { value: 'SOA', label: 'SOA' }] }],
 	run: async ({ text, options, onProgress }) => {
 		const domain = text.trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '');
@@ -224,7 +226,7 @@ export const timeInCity = t2({
 	slug: 'time-in-city', name: 'Time in Any City', cat: 'utility', live: true,
 	tag: 'What time is it right now in Tokyo, London, New York — or anywhere?',
 	kw: ['what time is it', 'world clock', 'time in tokyo', 'current time city'],
-	input: TEXT, rel: ['weather-now', 'timezone-converter', 'timestamp-converter', 'ip-geolocation'],
+	input: textIn('City name', 'e.g. Tokyo or New York'), rel: ['weather-now', 'timezone-converter', 'timestamp-converter', 'ip-geolocation'],
 	run: async ({ text, onProgress }) => {
 		const city = text.trim();
 		if (!city) throw new Error('Type a city — e.g. “Tokyo”.');
@@ -246,7 +248,7 @@ export const whoisInfo = t2({
 	slug: 'whois-lookup', name: 'Domain WHOIS Lookup', cat: 'webdev', live: true,
 	tag: 'Registrar, creation/expiry dates and nameservers for any domain — free RDAP.',
 	kw: ['whois lookup', 'domain owner', 'domain expiry date', 'rdap lookup'],
-	input: TEXT, rel: ['dns-lookup', 'ssl-certificate-checker', 'http-status-checker', 'ip-geolocation'],
+	input: textIn('Domain name', 'e.g. example.com'), rel: ['dns-lookup', 'ssl-certificate-checker', 'http-status-checker', 'ip-geolocation'],
 	run: async ({ text, onProgress }) => {
 		const domain = text.trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '');
 		if (!domain.includes('.')) throw new Error('Enter a domain like “example.com”.');
@@ -266,17 +268,73 @@ export const httpStatus = t2({
 	slug: 'http-status-checker', name: 'HTTP Status & Redirect Checker', cat: 'webdev', live: true,
 	tag: 'See if a URL is up — final status, redirect chain, and response time.',
 	kw: ['check website status', 'http status code', 'url checker', 'redirect checker', 'is site down'],
-	input: TEXT, rel: ['dns-lookup', 'ssl-certificate-checker', 'whois-lookup', 'cors-tester'],
+	input: textIn('URL to check', 'https://example.com'), rel: ['dns-lookup', 'ssl-certificate-checker', 'whois-lookup', 'cors-tester'],
 	run: async ({ text, onProgress }) => {
 		let url = text.trim();
 		if (!url) throw new Error('Enter a URL like “https://example.com”.');
 		if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
-		onProgress(40, 'Requesting…');
+		try { new URL(url); } catch { throw new Error('That doesn’t look like a valid URL. Try something like https://example.com.'); }
+		onProgress(35, 'Requesting…');
 		const t0 = performance.now();
-		const res = await fetch(url, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(12_000) }).catch((e) => { throw new Error(`Could not reach ${url} — DNS failed, the site is down, or CORS blocked the check. (${e?.message?.slice(0, 60) ?? 'network error'})`); });
+		let res: Response | null = null;
+		let directErr: any = null;
+		try {
+			res = await fetch(url, { method: 'GET', redirect: 'follow', cache: 'no-store', signal: AbortSignal.timeout(12_000) });
+		} catch (e) {
+			directErr = e;
+		}
 		const ms = Math.round(performance.now() - t0);
-		const rows: [string, string][] = [['URL', url], ['Final URL', res.url || url], ['Status', `${res.status} ${res.statusText}`], ['OK?', res.ok ? '✓ Yes' : '✗ No'], ['Response time', `${ms} ms`], ['Server', res.headers.get('server') ?? '—'], ['Content type', res.headers.get('content-type') ?? '—'], ['CORS', res.headers.get('access-control-allow-origin') ? `Allowed (${res.headers.get('access-control-allow-origin')})` : 'not exposed']];
-		return { text: rows.map(([k, v]) => `${k.padEnd(14)} ${v}`).join('\n'), html: rowsHtml(rows), stats: [{ label: 'Status', value: `${res.status}` }, { label: 'Time', value: `${ms} ms` }, { label: 'Final URL', value: (res.url || url).replace(/^https?:\/\//, '').slice(0, 32) }], note: res.url !== url ? 'Redirects were followed to the final URL.' : undefined };
+		const rows: [string, string][] = [['URL', url]];
+		if (res) {
+			rows.push(
+				['Final URL', res.url || url],
+				['Status', `${res.status} ${res.statusText}`.trim()],
+				['OK?', res.ok ? '✅ Yes' : '❌ No'],
+				['Response time', `${ms} ms`],
+				['Server', res.headers.get('server') ?? '—'],
+				['Content type', res.headers.get('content-type') ?? '—'],
+				['CORS', res.headers.get('access-control-allow-origin') ? `Allowed (${res.headers.get('access-control-allow-origin')})` : 'not exposed']
+			);
+			onProgress(100, 'Checked');
+			return {
+				text: rows.map(([k, v]) => `${k.padEnd(14)} ${v}`).join('\n'),
+				html: rowsHtml(rows),
+				stats: [{ label: 'Status', value: `${res.status}` }, { label: 'Time', value: `${ms} ms` }, { label: 'Final URL', value: (res.url || url).replace(/^https?:\/\//, '').slice(0, 32) }],
+				note: res.url && res.url !== url ? 'Redirects were followed to the final URL.' : undefined
+			};
+		}
+		// A direct browser fetch is blocked by CORS on most sites. Distinguish "unreachable" from "reachable but status hidden".
+		if (directErr?.name === 'TimeoutError' || directErr?.name === 'AbortError') {
+			throw new Error(`Timed out after 12 seconds waiting for ${url}. The site may be down or blocking requests.`);
+		}
+		onProgress(65, 'Checking reachability…');
+		let reachable = false;
+		let reachErr: any = null;
+		try {
+			await fetch(url, { method: 'GET', mode: 'no-cors', redirect: 'follow', cache: 'no-store', signal: AbortSignal.timeout(12_000) });
+			reachable = true;
+		} catch (e) {
+			reachErr = e;
+		}
+		if (reachable) {
+			const totalMs = Math.round(performance.now() - t0);
+			rows.push(
+				['Status', 'Reachable — hidden by CORS'],
+				['OK?', '✅ Site is up'],
+				['Response time', `${totalMs} ms`],
+				['CORS', 'No Access-Control-Allow-Origin — browsers can’t read the exact status or headers for this site']
+			);
+			onProgress(100, 'Checked');
+			return {
+				text: rows.map(([k, v]) => `${k.padEnd(14)} ${v}`).join('\n'),
+				html: rowsHtml(rows),
+				stats: [{ label: 'Reachable', value: 'Yes' }, { label: 'Status', value: 'CORS hidden' }, { label: 'Time', value: `${totalMs} ms` }],
+				note: 'The server answered a no-cors request, so DNS, TLS and the connection all work — but it doesn’t send CORS headers, so the browser can’t reveal the exact HTTP status. Try a CORS-enabled URL (like https://api.github.com) for the full status and headers.'
+			};
+		}
+		const timedOut = reachErr?.name === 'TimeoutError' || reachErr?.name === 'AbortError';
+		const why = timedOut ? 'timed out after 12 s' : (reachErr?.message?.slice(0, 70) ?? directErr?.message?.slice(0, 70) ?? 'network error');
+		throw new Error(`Could not reach ${url} — the domain may not exist, the site may be down, or your connection blocked it (${why}).`);
 	}
 });
 
@@ -284,7 +342,7 @@ export const sslCertCheck = t2({
 	slug: 'ssl-certificate-checker', name: 'SSL Certificate Checker', cat: 'security', live: true,
 	tag: 'Inspect a site’s TLS certificate — issuer, validity window and days left.',
 	kw: ['ssl checker', 'certificate expiry', 'https certificate', 'tls check'],
-	input: TEXT, rel: ['http-status-checker', 'dns-lookup', 'whois-lookup', 'hash-text'],
+	input: textIn('Domain name', 'e.g. example.com'), rel: ['http-status-checker', 'dns-lookup', 'whois-lookup', 'hash-text'],
 	run: async ({ text, onProgress }) => {
 		const host = text.trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
 		if (!host) throw new Error('Enter a domain like “example.com”.');
@@ -305,7 +363,7 @@ export const wikiSummary = t2({
 	slug: 'wikipedia-summary', name: 'Wikipedia Summary', cat: 'utility', live: true,
 	tag: 'Instant encyclopaedia answer with a thumbnail — plain language, one click.',
 	kw: ['wikipedia search', 'wiki summary', 'what is', 'encyclopedia lookup'],
-	input: TEXT, rel: ['dictionary-lookup', 'synonym-finder', 'text-summarize', 'reading-level-checker'],
+	input: textIn('Topic', 'e.g. Photosynthesis'), rel: ['dictionary-lookup', 'synonym-finder', 'text-summarize', 'reading-level-checker'],
 	run: async ({ text, onProgress }) => {
 		const q = text.trim();
 		if (!q) throw new Error('Type a topic — e.g. “Photosynthesis”.');
@@ -329,7 +387,7 @@ export const dictionaryLookup = t2({
 	slug: 'dictionary-lookup', name: 'Dictionary Lookup', cat: 'text', live: true,
 	tag: 'Definitions, phonetics, examples and synonyms from the free Dictionary API.',
 	kw: ['dictionary meaning', 'word definition', 'what does it mean', 'synonyms'],
-	input: TEXT, rel: ['wikipedia-summary', 'synonym-finder', 'reading-level-checker', 'word-count'],
+	input: textIn('Word', 'e.g. serendipity'), rel: ['wikipedia-summary', 'synonym-finder', 'reading-level-checker', 'word-count'],
 	run: async ({ text, onProgress }) => {
 		const word = text.trim().split(/\s+/)[0]?.toLowerCase();
 		if (!word) throw new Error('Type a word to look up.');
@@ -353,18 +411,18 @@ export const synonymFinder = t2({
 	slug: 'synonym-finder', name: 'Synonym & Antonym Finder', cat: 'text', live: true,
 	tag: 'Find synonyms and antonyms for any word via the free Datamuse API.',
 	kw: ['synonym finder', 'antonym', 'another word for', 'thesaurus'],
-	input: TEXT, rel: ['dictionary-lookup', 'paraphrase-tool', 'wikipedia-summary', 'word-count'],
+	input: textIn('Word', 'e.g. happy'), rel: ['dictionary-lookup', 'paraphrase-tool', 'wikipedia-summary', 'word-count'],
 	options: [{ id: 'type', label: 'Find', type: 'select', default: 'syn', options: [{ value: 'syn', label: 'Synonyms' }, { value: 'ant', label: 'Antonyms' }, { value: 'rel', label: 'Related words' }] }],
 	run: async ({ text, options, onProgress }) => {
 		const word = text.trim().split(/\s+/)[0]?.toLowerCase();
 		if (!word) throw new Error('Type a word first.');
 		const kind = String(options.type);
-		const rel = kind === 'ant' ? 'ant' : kind === 'rel' ? 'rel_trg' : 'syn';
+		const rel: 'rel_ant' | 'rel_trg' | 'rel_syn' = kind === 'ant' ? 'rel_ant' : kind === 'rel' ? 'rel_trg' : 'rel_syn';
 		onProgress(50, 'Searching…');
 		const r = await apiGet(`https://api.datamuse.com/words?${rel}=${encodeURIComponent(word)}&max=30`, { cacheMs: 86_400_000 });
 		const words = (Array.isArray(r) ? r : []).map((x: any) => x.word).slice(0, 30);
-		if (!words.length) throw new Error(`No ${rel === 'ant' ? 'antonyms' : rel === 'rel_trg' ? 'related words' : 'synonyms'} found for “${word}”.`);
-		return { text: words.join(', '), stats: [{ label: 'Word', value: word }, { label: 'Results', value: String(words.length) }, { label: 'Type', value: rel === 'ant' ? 'Antonyms' : rel === 'rel_trg' ? 'Related' : 'Synonyms' }], note: 'Source: Datamuse API (free, no key).' };
+		if (!words.length) throw new Error(`No ${rel === 'rel_ant' ? 'antonyms' : rel === 'rel_trg' ? 'related words' : 'synonyms'} found for “${word}”.`);
+		return { text: words.join(', '), stats: [{ label: 'Word', value: word }, { label: 'Results', value: String(words.length) }, { label: 'Type', value: rel === 'rel_ant' ? 'Antonyms' : rel === 'rel_trg' ? 'Related' : 'Synonyms' }], note: 'Source: Datamuse API (free, no key).' };
 	}
 });
 

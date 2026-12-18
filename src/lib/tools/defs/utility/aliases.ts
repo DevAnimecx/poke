@@ -1,5 +1,7 @@
 import { defineTool } from '../../engine';
 import { baseName, formatBytes, escapeHtml } from '$lib/utils/format';
+import { docxToPdf } from '../document/index';
+import { textDiff } from './index';
 
 export const wordToPdf = defineTool({
 	slug: 'word-to-pdf',
@@ -17,9 +19,7 @@ export const wordToPdf = defineTool({
 		{ q: 'Are images kept?', a: 'Headings, paragraphs and lists are typeset into the PDF; embedded images and tables are skipped to keep conversion fast and fully local.' }
 	],
 	async run(ctx) {
-		const { getTool } = await import('../../engine');
-		const t = getTool('docx-to-pdf')!;
-		return t.run(ctx);
+		return docxToPdf.run(ctx);
 	}
 });
 
@@ -138,8 +138,7 @@ export const textCompare = defineTool({
 	related: ['text-diff', 'remove-duplicate-lines', 'format-text', 'word-count'],
 	faq: [{ q: 'Is there a size limit?', a: 'Very large texts (tens of thousands of lines) may hit the diff matrix limit; split them into chunks and compare section by section.' }],
 	async run(ctx) {
-		const { getTool } = await import('../../engine');
-		return getTool('text-diff')!.run(ctx);
+		return textDiff.run(ctx);
 	}
 });
 

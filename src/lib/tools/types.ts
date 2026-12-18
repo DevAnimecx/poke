@@ -93,6 +93,8 @@ export interface ToolDef {
 		optional?: boolean;
 		/** True for option-only tools: hides the textarea and drop zone entirely. */
 		bare?: boolean;
+		/** True for short one-value text inputs (a city, domain or word) — shown as a compact field that submits on Enter. */
+		single?: boolean;
 		label?: string;
 		hint?: string;
 		accept?: string;
