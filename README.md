@@ -2,7 +2,7 @@
 
 **531 file tools that run 100% in your browser.** No uploads, no signup, no limits, no watermarks, no ads.
 
-**Live site:** https://poke-nine-omega.vercel.app — static export deployed on Vercel.
+**Live site:** https://usepoke.vercel.app — static export deployed on Vercel.
 
 > **v1.5:** **Paste text on the home page** (Ctrl/⌘+V) — Poke detects what it is (JSON, JWT, CSV, Markdown, URL, code, prose…) and suggests the right tools, carrying the text straight in. The former “Live & API Tools” category is **merged into the categories its tools belong to** (weather & time → Utility, AQI → Health, currency/crypto/gold → Calculators, DNS/IP/WHOIS/HTTP → Web & Dev, SSL/SHA → Security, dictionary/synonyms → Text) with a “Live lookup” chip. Plus **44 smarter new tools**: quiz maker, Cornell notes, BibTeX, timetable → .ics, curl builder, SQL formatter, CSP headers, JSON → C#/Rust/Java, JSON diff, regex explainer, tsconfig generator, ASCII art, pixel art, posterize, polaroid & meme makers, PDF flatten & metadata editor, password entropy, passphrase & TOTP generators, UUID/ULID inspector, Markdown TOC & table formatter, word cloud and more.
 >
@@ -35,7 +35,7 @@ vercel link --yes
 vercel deploy --prod
 ```
 
-Production URL: https://poke-nine-omega.vercel.app
+Production URL: https://usepoke.vercel.app
 
 ## Verified test suite
 

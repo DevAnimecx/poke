@@ -835,7 +835,7 @@ export const extractEmails = q({
 	name: 'Email & URL Extractor',
 	cat: 'text',
 	tag: 'Pull every email address, URL or phone number out of a wall of text.',
-	input: T('Paste text to scan…', 'Contact ravi@example.com or visit https://poke-nine-omega.vercel.app …'),
+	input: T('Paste text to scan…', 'Contact ravi@example.com or visit https://usepoke.vercel.app …'),
 	options: [{ id: 'what', label: 'Extract', type: 'select', default: 'email', options: [{ value: 'email', label: 'Email addresses' }, { value: 'url', label: 'URLs / links' }, { value: 'phone', label: 'Phone numbers' }, { value: 'all', label: 'All of the above' }] }, { id: 'unique', label: 'Unique only', type: 'checkbox', default: true }],
 	keywords: ['extract emails from text', 'email extractor', 'extract links'],
 	related: ['extract-numbers', 'regex-tester', 'url-parser', 'text-to-list'],

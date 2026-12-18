@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://poke-nine-omega.vercel.app/sitemap.xml
+Sitemap: https://usepoke.vercel.app/sitemap.xml

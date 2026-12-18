@@ -45,7 +45,7 @@
 <svelte:head>
 	<title>Pipeline Builder — chain local tools without uploading | Poke</title>
 	<meta name="description" content="Chain Poke tools into a pipeline: drop files once, then move through each step — resize → compress → convert. Everything stays on your device." />
-	<link rel="canonical" href="https://poke-nine-omega.vercel.app/pipeline" />
+	<link rel="canonical" href="https://usepoke.vercel.app/pipeline" />
 </svelte:head>
 
 <div class="mx-auto max-w-4xl px-4 pb-10 pt-12">

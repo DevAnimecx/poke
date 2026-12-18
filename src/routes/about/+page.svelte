@@ -7,7 +7,7 @@
 <svelte:head>
 	<title>About & Privacy Promise — Poke</title>
 	<meta name="description" content="Poke processes every file locally in your browser. No uploads, no servers touching your data, no accounts, no tracking. Read the privacy promise and how it works." />
-	<link rel="canonical" href="https://poke-nine-omega.vercel.app/about" />
+	<link rel="canonical" href="https://usepoke.vercel.app/about" />
 </svelte:head>
 
 <div class="mx-auto max-w-3xl px-4 py-12">

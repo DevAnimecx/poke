@@ -14,7 +14,7 @@
 <svelte:head>
 	<title>Install Poke — a native-feel offline app in one tap</title>
 	<meta name="description" content="Install Poke as an app on Android, iOS, Windows, macOS or Linux. Full-screen, offline-ready, no store and no signup — your files still never leave the device." />
-	<link rel="canonical" href="https://poke-nine-omega.vercel.app/install" />
+	<link rel="canonical" href="https://usepoke.vercel.app/install" />
 </svelte:head>
 
 <div class="mx-auto max-w-4xl px-4 pb-10 pt-12">

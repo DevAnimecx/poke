@@ -358,7 +358,7 @@ async function main() {
 	await runTest('qr-code-generator makes a PNG', async () => {
 		await p2.goto(`${BASE}/t/qr-code-generator`, { waitUntil: 'networkidle' });
 		await p2.waitForSelector('#text-input');
-		await p2.fill('#text-input', 'https://poke-nine-omega.vercel.app');
+		await p2.fill('#text-input', 'https://usepoke.vercel.app');
 		await p2.locator('button.btn-primary').last().click();
 		await p2.waitForSelector('text=Done in', { timeout: 20000 });
 		const t = await p2.locator('main').innerText();

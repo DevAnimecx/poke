@@ -290,7 +290,7 @@ export const vcardQR = q({
 		{ id: 'email', label: 'Email', type: 'text', default: 'asha@example.com' },
 		{ id: 'company', label: 'Company', type: 'text', default: 'Poke Labs' },
 		{ id: 'title', label: 'Job title', type: 'text', default: 'Founder' },
-		{ id: 'site', label: 'Website', type: 'text', default: 'https://poke-nine-omega.vercel.app' },
+		{ id: 'site', label: 'Website', type: 'text', default: 'https://usepoke.vercel.app' },
 		{ id: 'size', label: 'Size (px)', type: 'select', default: '512', options: [{ value: '256', label: '256' }, { value: '512', label: '512' }, { value: '1024', label: '1024' }] }
 	],
 	run: async ({ options }) => {
@@ -369,7 +369,7 @@ export const emailSig = q({
 		{ id: 'company', label: 'Company', type: 'text', default: 'Poke Labs' },
 		{ id: 'email', label: 'Email', type: 'text', default: 'asha@example.com' },
 		{ id: 'phone', label: 'Phone', type: 'text', default: '+91 98765 43210' },
-		{ id: 'site', label: 'Website', type: 'text', default: 'poke-nine-omega.vercel.app' },
+		{ id: 'site', label: 'Website', type: 'text', default: 'usepoke.vercel.app' },
 		{ id: 'color', label: 'Accent colour', type: 'text', default: '#8b70f0' }
 	],
 	run: async ({ options }) => {

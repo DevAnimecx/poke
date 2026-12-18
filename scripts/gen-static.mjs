@@ -9,8 +9,8 @@ import { join } from 'node:path';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const meta = JSON.parse(readFileSync(join(root, 'src/lib/generated/tool-meta.json'), 'utf8'));
-const BASE = 'https://poke-nine-omega.vercel.app';
-const today = '2026-12-14';
+const BASE = 'https://usepoke.vercel.app';
+const today = '2026-12-17';
 
 // ---------- sitemap.xml ----------
 const urls = [

@@ -18,7 +18,7 @@
 <svelte:head>
 	<title>Poke vs iLovePDF — local, no-upload file tools compared</title>
 	<meta name="description" content="How Poke compares to iLovePDF and Smallpdf: no uploads, no signup, no daily limits, no watermark. A factual comparison of local-first vs cloud file tools." />
-	<link rel="canonical" href="https://poke-nine-omega.vercel.app/compare" />
+	<link rel="canonical" href="https://usepoke.vercel.app/compare" />
 	<script type="application/ld+json">{JSON.stringify({
 		'@context': 'https://schema.org',
 		'@type': 'Article',
