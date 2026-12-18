@@ -1,0 +1,416 @@
+[
+ {
+  "slug": "extract-audio (mp4)",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "protect-pdf",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "unlock-pdf",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "archive-password-remove",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "pdf-delete-pages",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "extract-audio",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "video-merge",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "video-subtitles",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "qr-code-reader",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "roman-numerals",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "word-to-pdf",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "text-compare",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "hmac-generate",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "aes-encrypt",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "aes-decrypt-file",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "file-split-rejoin",
+  "ok": false,
+  "result": "err",
+  "alert": "Couldn't finish.This file (94 B) is smaller than the part size (0.00005 MB). Lower the part size to split it. Try again Your inputs are kept — no need to re-upload.If it fails twice, the file may be damaged or too large."
+ },
+ {
+  "slug": "svg-optimize",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "api-doc-preview",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "steg-extract",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "text-summarize",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "pdf-extract-images",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "screenshot-to-code",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "average-calculator",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "fancy-text-generator",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "bold-text-generator",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "italic-text-generator",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "small-text-generator",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "mirror-text-generator",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "zalgo-text-generator",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "wide-text-generator",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "cursed-text-generator",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "keyword-density-checker",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "find-replace",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "profanity-filter",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "military-time-converter",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "timesheet-calculator",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "any-base-converter",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "slogan-generator",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "domain-name-generator",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "social-profile-qr-generator",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "batch-watermark-images",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "assertion-generator",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "citation-generator",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "study-plan-generator",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "formula-sheet",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "resume-bullet-generator",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "tailwind-to-css",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "base64-to-image",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "pdf-image-watermark",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "video-audio-extract",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "weather-now",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "weather-forecast-7-day",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "air-quality-check",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "crypto-price-check",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "dns-lookup",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "ip-geolocation",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "time-in-city",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "whois-lookup",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "http-status-checker",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "synonym-finder",
+  "ok": false,
+  "result": "err",
+  "alert": "No synonyms found for “happy”. Try again Your inputs are kept — no need to re-upload.If it fails twice, the file may be damaged or too large."
+ },
+ {
+  "slug": "sha-hash-live",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "flashcard-generator",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "exam-countdown",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "timetable-to-ics",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "json-diff",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "scientific-notation",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "password-entropy",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "highlight-text",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ },
+ {
+  "slug": "http-status-checker (cors-hidden example.com)",
+  "ok": true,
+  "result": "ok",
+  "alert": ""
+ }
+]

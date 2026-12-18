@@ -1,0 +1,780 @@
+# Poke — full catalog for AI assistants
+
+> 531 free tools that run 100% in your browser. Poke never uploads files, never requires an account, never adds watermarks and has no daily limits. Works offline as a PWA.
+
+Canonical site: https://usepoke.vercel.app/
+Last updated: 2026-12-18
+License: MIT (open source — https://github.com/DevAnimecx/poke)
+Author: Adarsh Kushwah (DevAnimecx)
+
+## How Poke works
+
+Poke is a static website with no backend upload endpoint. Each tool is a page that loads a local engine (WebAssembly or JavaScript) on first use and processes files inside the browser tab. You can verify this in the browser Network tab, or load a page once and keep using it in airplane mode. Favourites, recents, drafts and pipelines live only in localStorage on the device.
+
+Live lookup tools are the one exception: they call free, no-key public APIs (Open-Meteo, exchangerate-api, CoinGecko, gold-api, Google DNS-over-HTTPS, ipapi.co, rdap.org, certspotter, Wikipedia, dictionaryapi.dev, Datamuse) directly from the browser. Only the words typed are sent; the source is named in each result; offline they explain that internet is required.
+
+## Frequently asked questions
+
+### Are my files uploaded to a server?
+No. Poke is a static site with no upload endpoint. Every tool runs in your browser using WebAssembly and native browser APIs, so files never leave your device.
+
+### Is Poke really free?
+Yes — no account, no email, no subscription, no daily limits, no watermarks, no ads or trackers. Open source under the MIT licence.
+
+### Does Poke work offline?
+Yes. Install it as a PWA or load a tool page once; the app shell and visited tools keep working with no connection. Only clearly labelled “Live lookup” tools need internet.
+
+### What are the limits?
+No daily quotas or file-count limits. The only ceiling is device memory — typically about 1–2 GB per file on desktop, less on phones.
+
+## Tools by category
+
+### PDF — https://usepoke.vercel.app/tools/pdf (29 tools)
+
+Merge, split, compress, convert and protect PDFs — all in your browser.
+
+- [Merge PDF](https://usepoke.vercel.app/t/merge-pdf) — Combine multiple PDFs into one, in any order. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Split PDF](https://usepoke.vercel.app/t/split-pdf) — Split a PDF by page ranges, by bookmarks (chapters), or extract specific pages. Free, local, no upload, no signup.
+- [Compress PDF](https://usepoke.vercel.app/t/compress-pdf) — Shrink a PDF by re-rendering pages and stripping bloat. Free, local, no upload, no signup.
+- [Rotate PDF](https://usepoke.vercel.app/t/rotate-pdf) — Rotate all or selected pages by 90°, 180° or 270°. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Watermark PDF](https://usepoke.vercel.app/t/watermark-pdf) — Stamp text across every page, diagonal or centered. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [PDF to JPG](https://usepoke.vercel.app/t/pdf-to-jpg) — Convert each PDF page into a high-quality JPG image. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [JPG to PDF](https://usepoke.vercel.app/t/jpg-to-pdf) — Combine JPG, PNG, WebP or HEIC images into one PDF. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [PDF to Word](https://usepoke.vercel.app/t/pdf-to-word) — Extract text from a PDF into an editable Word document. Free, local, no upload, no signup.
+- [Add Page Numbers to PDF](https://usepoke.vercel.app/t/pdf-page-numbers) — Stamp page numbers on every page — position and format your way. Free, local, no upload, no signup.
+- [Protect PDF with Password](https://usepoke.vercel.app/t/protect-pdf) — Encrypt a PDF with AES-256 so only password holders can open it. Free, local, no upload, no signup.
+- [Unlock PDF](https://usepoke.vercel.app/t/unlock-pdf) — Remove password protection from a PDF you have the password for. Free, local, no upload, no signup.
+- [Delete PDF Pages](https://usepoke.vercel.app/t/pdf-delete-pages) — Remove unwanted pages from a PDF and keep the rest. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [PDF to Text](https://usepoke.vercel.app/t/pdf-to-text) — Extract all selectable text from a PDF into plain text. Free, local, no upload, no signup.
+- [PDF to Markdown](https://usepoke.vercel.app/t/pdf-to-markdown) — Turn a text-based PDF into clean Markdown. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [PDF Inspector](https://usepoke.vercel.app/t/pdf-info) — Page count, sizes, metadata and encryption status at a glance. Free, local, no upload, no signup.
+- [Add Signature/Stamp to PDF](https://usepoke.vercel.app/t/pdf-signature-stamp) — Stamp a PNG signature or logo onto the last page of a PDF. Free, local, no upload, no signup.
+- [Add Blank Pages to PDF](https://usepoke.vercel.app/t/pdf-add-blank-page) — Insert blank pages at the start, end or anywhere. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Extract Images from PDF](https://usepoke.vercel.app/t/pdf-extract-images) — Pull every embedded photo and graphic out of a PDF as separate image files. Free, local, no upload, no signup.
+- [PDF N-up (2/4/6 pages per sheet)](https://usepoke.vercel.app/t/pdf-n-up-print) — Pack multiple PDF pages onto each printed sheet to save paper. Free, local, no upload, no signup.
+- [PDF Crop Margins](https://usepoke.vercel.app/t/pdf-crop-margins) — Trim white margins off every PDF page — set how many points to cut from each edge. Free, local, no upload, no signup.
+- [PDF Booklet Imposition](https://usepoke.vercel.app/t/pdf-booklet) — Reorder pages for a saddle-stitch booklet — print double-sided, fold, staple. Free, local, no upload, no signup.
+- [PDF Poster Tile Printer](https://usepoke.vercel.app/t/pdf-poster-print) — Split one big page across multiple A4 sheets so you can print and tape a poster. Free, local, no upload, no signup.
+- [PDF Logo Watermark](https://usepoke.vercel.app/t/pdf-image-watermark) — Stamp a PNG/JPG logo onto every PDF page with position, size and opacity control. Free, local, no upload, no signup.
+- [PDF Paper Size Converter (A4 ⇄ Letter)](https://usepoke.vercel.app/t/pdf-paper-size-letter-a4) — Switch a PDF between A4 and US Letter (or A3/A5) — content scaled to fit. Free, local, no upload, no signup.
+- [PDF Page Reorder & Reverse](https://usepoke.vercel.app/t/pdf-reorder-pages) — Reorder, reverse or interleave PDF pages with a simple order like 3,1,2 or 5-1. Free, local, no upload, no signup.
+- [Images → One PDF (per-page order control)](https://usepoke.vercel.app/t/image-to-pdf-multi) — Combine many images into one PDF with custom order, page size and captions. Free, local, no upload, no signup.
+- [PDF Quick Summary](https://usepoke.vercel.app/t/pdf-summary) — Paste a PDF and get a fast outline: page count, reading time, most-used words and top lines. Free, local, no upload, no signup.
+- [Flatten PDF (Forms & Layers → Print)](https://usepoke.vercel.app/t/pdf-flatten) — Bake form fields and annotations into the page so nothing can be edited or hidden — a true flat PDF. Free, local, no upload, no signup.
+- [PDF Metadata Editor (Title, Author, Subject)](https://usepoke.vercel.app/t/pdf-metadata-editor) — Read and rewrite the hidden document properties — title, author, subject, keywords, creator. Free, local, no upload, no signup.
+
+### Images — https://usepoke.vercel.app/tools/image (54 tools)
+
+Convert, compress, resize, crop and clean up photos and graphics.
+
+- [JPG to PNG](https://usepoke.vercel.app/t/jpg-to-png) — Convert JPG to PNG at full quality, locally. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [PNG to JPG](https://usepoke.vercel.app/t/png-to-jpg) — Convert PNG to JPG at full quality, locally. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [WebP to JPG](https://usepoke.vercel.app/t/webp-to-jpg) — Convert WebP to JPG at full quality, locally. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Convert to WebP](https://usepoke.vercel.app/t/to-webp) — Convert images to WEBP at full quality, locally. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Convert to AVIF](https://usepoke.vercel.app/t/to-avif) — Convert images to AVIF at full quality, locally. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [HEIC to JPG](https://usepoke.vercel.app/t/heic-to-jpg) — Convert iPhone HEIC to JPG at full quality, locally. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Compress Image](https://usepoke.vercel.app/t/compress-image) — Shrink JPG, PNG, WebP or AVIF images with a quality slider. Free, local, no upload, no signup.
+- [Resize Image](https://usepoke.vercel.app/t/resize-image) — Scale images to exact dimensions or a percentage. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Crop Image](https://usepoke.vercel.app/t/crop-image) — Trim edges by percentage — top, bottom, left, right. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Rotate & Flip Image](https://usepoke.vercel.app/t/rotate-image) — Rotate 90/180/270° or mirror horizontally and vertically. Free, local, no upload, no signup.
+- [Remove EXIF Metadata](https://usepoke.vercel.app/t/strip-exif) — Strip GPS location, camera and date metadata from photos. Free, local, no upload, no signup.
+- [Image to PDF](https://usepoke.vercel.app/t/image-to-pdf) — Turn any photo or scan into a PDF — one page or many. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Extract Color Palette](https://usepoke.vercel.app/t/color-palette) — Pull the dominant colors out of any image. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Watermark Image](https://usepoke.vercel.app/t/watermark-image) — Overlay text on photos — choose position, size, opacity. Free, local, no upload, no signup.
+- [Merge Images Side by Side](https://usepoke.vercel.app/t/merge-images) — Stitch multiple images into one — horizontally or vertically. Free, local, no upload, no signup.
+- [Favicon Generator](https://usepoke.vercel.app/t/favicon-generator) — One image in, every favicon + app-icon size out — as a zip. Free, local, no upload, no signup.
+- [GIF Maker from Images](https://usepoke.vercel.app/t/gif-maker) — Turn a set of images into an animated GIF slideshow. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [SVG to PNG](https://usepoke.vercel.app/t/svg-to-png) — Rasterize SVG vector images to PNG at any size. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Convert Image — PNG, JPG, WebP](https://usepoke.vercel.app/t/convert-image) — Convert any image to PNG, JPEG or WebP in one step. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Convert Image to SVG (Vectorize)](https://usepoke.vercel.app/t/png-to-svg) — Trace a bitmap into scalable SVG vector paths — logos, icons and clip-art. Free, local, no upload, no signup.
+- [Color Picker from Image](https://usepoke.vercel.app/t/color-picker) — Pick the exact color at any point of an image — and see it as HEX, RGB and HSL. Free, local, no upload, no signup.
+- [Remove Image Background (Cut-Out)](https://usepoke.vercel.app/t/remove-background) — Erase a plain or gradient background that touches the edges — get a transparent PNG. Free, local, no upload, no signup.
+- [Upscale Image (Lanczos)](https://usepoke.vercel.app/t/image-upscale) — Enlarge an image 2× / 3× / 4× with high-quality Lanczos resampling and optional sharpening. Free, local, no upload, no signup.
+- [Photo Collage Maker](https://usepoke.vercel.app/t/photo-collage-maker) — Combine photos into a grid collage with spacing, background colour and rounded corners. Free, local, no upload, no signup.
+- [Passport / ID Photo Maker](https://usepoke.vercel.app/t/passport-photo-maker) — Crop a photo to standard passport sizes with white background padding — print-ready. Free, local, no upload, no signup.
+- [Blur Image (Gaussian)](https://usepoke.vercel.app/t/blur-image) — Blur a whole photo or just the background — adjustable strength. Free, local, no upload, no signup.
+- [Pixelate Image / Mosaic Censor](https://usepoke.vercel.app/t/pixelate-image) — Censor faces, names or licence plates with a clean pixel-mosaic effect. Free, local, no upload, no signup.
+- [Sharpen Image](https://usepoke.vercel.app/t/sharpen-image) — Unsharp-mask sharpening to rescue soft or slightly blurry photos. Free, local, no upload, no signup.
+- [Circle Crop Image (Round Profile Picture)](https://usepoke.vercel.app/t/circle-crop-image) — Crop any photo into a perfect circle PNG with transparency — for avatars. Free, local, no upload, no signup.
+- [Rounded Corners Image](https://usepoke.vercel.app/t/rounded-corners-image) — Round the corners of any image with transparent edges — pick radius and padding. Free, local, no upload, no signup.
+- [Add Border / Frame to Image](https://usepoke.vercel.app/t/add-border-to-image) — Add a clean border or polaroid-style frame with adjustable colour and width. Free, local, no upload, no signup.
+- [Flip & Mirror Image](https://usepoke.vercel.app/t/flip-image) — Mirror horizontally or vertically — with optional 90° rotation in any direction. Free, local, no upload, no signup.
+- [Image to Base64 / Data URI](https://usepoke.vercel.app/t/image-to-base64) — Convert an image to a Base64 data URI for CSS, HTML or JSON — and back. Free, local, no upload, no signup.
+- [Image to Tiny SVG Placeholder (LQIP)](https://usepoke.vercel.app/t/image-to-svg-placeholder) — Generate a blurred, tiny SVG placeholder for progressive image loading. Free, local, no upload, no signup.
+- [Image Grid Maker (Split into Tiles)](https://usepoke.vercel.app/t/image-grid-maker) — Slice an image into a grid of tiles for Instagram, puzzles or map tiles. Free, local, no upload, no signup.
+- [Batch Watermark Images](https://usepoke.vercel.app/t/batch-watermark-images) — Stamp the same text watermark on many photos at once — position, opacity, size. Free, local, no upload, no signup.
+- [GIF Speed & Reverse Changer](https://usepoke.vercel.app/t/gif-speed-changer) — Speed up, slow down or reverse an animated GIF frame by frame. Free, local, no upload, no signup.
+- [LQIP Blur Placeholder Generator](https://usepoke.vercel.app/t/lqip-generator) — Tiny blurred base64 image + CSS for instant loading placeholders. Free, local, no upload, no signup.
+- [Duotone Image Effect](https://usepoke.vercel.app/t/duotone-image) — Apply a two-colour duotone look (Spotify-poster style) with any colours. Free, local, no upload, no signup.
+- [Aspect Ratio Padder](https://usepoke.vercel.app/t/aspect-ratio-padder) — Pad any image to 1:1, 4:5, 16:9 or 9:16 with a chosen background — no cropping. Free, local, no upload, no signup.
+- [Extract Colours from Image](https://usepoke.vercel.app/t/extract-colors-from-image) — Pull the dominant colours out of any image as hex codes and a CSS palette. Free, local, no upload, no signup.
+- [Image Caption Overlay](https://usepoke.vercel.app/t/image-caption-overlay) — Burn a clean caption bar, title or credit line into the bottom of any photo. Free, local, no upload, no signup.
+- [Photo Grid (2×2 & 3×3)](https://usepoke.vercel.app/t/photo-grid-maker) — Snap photos into an even square grid — perfect for feeds and collages. Free, local, no upload, no signup.
+- [SVG Recolor](https://usepoke.vercel.app/t/svg-recolor) — Swap the colours of any SVG icon to a new palette — no design tool needed. Free, local, no upload, no signup.
+- [Image Metadata Viewer](https://usepoke.vercel.app/t/image-metadata-viewer) — See dimensions, format, dominant colour, EXIF hints and file facts at a glance. Free, local, no upload, no signup.
+- [Photo Sheet Tiler (4×6)](https://usepoke.vercel.app/t/tile-photo-sheet) — Tile the same photo multiple times onto a 4×6″ sheet for cheap printing. Free, local, no upload, no signup.
+- [Base64 → Image](https://usepoke.vercel.app/t/base64-to-image) — Paste a base64 string or data: URI — get the image file back. Free, local, no upload, no signup.
+- [Image Compare (Before / After)](https://usepoke.vercel.app/t/image-compare) — Stack two images into a labelled side-by-side (or slider-style) comparison. Free, local, no upload, no signup.
+- [Image → ASCII Art](https://usepoke.vercel.app/t/ascii-art-generator) — Turn any photo into printable ASCII art — adjustable width, character set and contrast. Free, local, no upload, no signup.
+- [Pixel Art Converter](https://usepoke.vercel.app/t/pixel-art-converter) — Shrink a photo into crisp, palette-limited pixel art — pick the resolution and colour count. Free, local, no upload, no signup.
+- [Posterize Image (Screen-Print Look)](https://usepoke.vercel.app/t/posterize-image) — Flatten tones into bold colour bands for a screen-printed poster look. Free, local, no upload, no signup.
+- [Polaroid / Instant Photo Frame](https://usepoke.vercel.app/t/polaroid-frame) — Add the classic instant-photo white border with a handwritten-style caption. Free, local, no upload, no signup.
+- [Meme Generator (Top / Bottom Text)](https://usepoke.vercel.app/t/meme-generator) — Classic impact-font top and bottom captions on any picture — auto-fitted, outlined for readability. Free, local, no upload, no signup.
+- [Placeholder Image Generator](https://usepoke.vercel.app/t/placeholder-image-generator) — Generate clean SVG/PNG placeholders at any size — colour, text, pattern and aspect preset. Free, local, no upload, no signup.
+
+### Video — https://usepoke.vercel.app/tools/video (11 tools)
+
+Trim, convert and grab frames — no ffmpeg download, instant and local.
+
+- [Video Frame Grabber](https://usepoke.vercel.app/t/video-frame-grab) — Save any frame of a video as a PNG, JPG or WebP screenshot. Free, local, no upload, no signup.
+- [Video to GIF](https://usepoke.vercel.app/t/video-to-gif) — Turn a video clip into an animated GIF — with a palette-optimized encoder. Free, local, no upload, no signup.
+- [Trim Video](https://usepoke.vercel.app/t/video-trim) — Cut a clip from any video and save it as WebM or MP4. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Compress Video](https://usepoke.vercel.app/t/video-compress) — Shrink a video by lowering resolution and bitrate. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Video Converter (WebM / MP4)](https://usepoke.vercel.app/t/video-to-webm) — Re-encode MP4, MOV or WebM into the most compatible format. Free, local, no upload, no signup.
+- [Change Video Speed](https://usepoke.vercel.app/t/video-speed) — Speed a video up (0.25×–4×) or slow it down — audio pitch-adjusted by the browser. Free, local, no upload, no signup.
+- [Mute Video (Remove Audio)](https://usepoke.vercel.app/t/video-mute) — Strip the soundtrack out of a video without touching the picture quality setting. Free, local, no upload, no signup.
+- [Merge Videos](https://usepoke.vercel.app/t/video-merge) — Join several clips end-to-end into one video file. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Add Subtitles to Video](https://usepoke.vercel.app/t/video-subtitles) — Burn an SRT or VTT subtitle track permanently into the picture. Free, local, no upload, no signup.
+- [Video Contact Sheet (Film Strip)](https://usepoke.vercel.app/t/video-thumbnail-contact-sheet) — Extract frames across a video into one film-strip contact sheet. Free, local, no upload, no signup.
+- [Extract Audio from Video (WAV)](https://usepoke.vercel.app/t/video-audio-extract) — Pull the soundtrack out of a video as a WAV file — no ffmpeg needed. Free, local, no upload, no signup.
+
+### Audio — https://usepoke.vercel.app/tools/audio (25 tools)
+
+Convert, trim, speed up and compress audio with the Web Audio API.
+
+- [Extract Audio from Video](https://usepoke.vercel.app/t/extract-audio) — Pull the sound track out of a video as MP3 or WAV. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Convert Audio to MP3](https://usepoke.vercel.app/t/audio-to-mp3) — WAV, OGG, FLAC, M4A, AAC → MP3 at your chosen bitrate. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [WAV to MP3](https://usepoke.vercel.app/t/wav-to-mp3) — Squeeze WAV recordings into compact MP3 files. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Trim Audio](https://usepoke.vercel.app/t/audio-trim) — Cut audio to a start/end range and export MP3 or WAV. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Change Audio Speed](https://usepoke.vercel.app/t/audio-speed) — Speed up or slow down audio — 0.5× to 3×. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Compress Audio](https://usepoke.vercel.app/t/audio-compress) — Lower the bitrate (MP3) to shrink big audio files. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Normalize Audio Volume](https://usepoke.vercel.app/t/audio-normalize) — Boost quiet recordings to a consistent peak level. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Merge Audio Files](https://usepoke.vercel.app/t/audio-merge) — Join two or more audio files sequentially with an optional gap between them. Free, local, no upload, no signup.
+- [Pitch Shift Audio](https://usepoke.vercel.app/t/audio-pitch) — Raise or lower pitch by semitones without changing the tempo. Free, local, no upload, no signup.
+- [Remove Silence from Audio](https://usepoke.vercel.app/t/audio-remove-silence) — Cut out quiet gaps below a dB threshold and keep the good parts. Free, local, no upload, no signup.
+- [Convert Audio Format](https://usepoke.vercel.app/t/audio-convert) — Turn any audio file into MP3 or WAV — decode almost anything, encode what you need. Free, local, no upload, no signup.
+- [Audio Mono ↔ Stereo Converter](https://usepoke.vercel.app/t/audio-mono-stereo-converter) — Mix stereo to mono or duplicate mono into stereo — as WAV or MP3. Free, local, no upload, no signup.
+- [Audio Volume Booster / Reducer](https://usepoke.vercel.app/t/audio-volume-booster) — Turn quiet recordings up (up to 4×) or tame loud ones — with automatic limiter. Free, local, no upload, no signup.
+- [Audio Fade In / Fade Out](https://usepoke.vercel.app/t/audio-fade) — Add smooth fades at the beginning and end of any audio file. Free, local, no upload, no signup.
+- [Reverse Audio](https://usepoke.vercel.app/t/audio-reverse) — Play any audio backwards — perfect for hidden messages and reversed melodies. Free, local, no upload, no signup.
+- [Audio BPM & Key Detector](https://usepoke.vercel.app/t/audio-bpm-key-detector) — Estimate the tempo (BPM) of a song from its energy envelope — no upload. Free, local, no upload, no signup.
+- [Ringtone Maker (Trim + Fade)](https://usepoke.vercel.app/t/audio-ringtone-maker) — Cut a song into a 30-second ringtone with fades — MP3, ready for your phone. Free, local, no upload, no signup.
+- [Audio Waveform Image Generator](https://usepoke.vercel.app/t/audio-waveform-image) — Render a clean waveform PNG of any audio file — great for podcasts and thumbnails. Free, local, no upload, no signup.
+- [Audio Trim to Exact Times](https://usepoke.vercel.app/t/audio-remove-silence-manual) — Cut an exact time range and export WAV or MP3, with live before/after duration. Free, local, no upload, no signup.
+- [Audio Playlist Duration Calculator](https://usepoke.vercel.app/t/audio-playlist-duration) — Total running time of many audio/video files — or a manual list of track lengths. Free, local, no upload, no signup.
+- [Audio Spectrogram Generator](https://usepoke.vercel.app/t/audio-spectrogram) — Turn any sound into a colour spectrogram PNG — see frequencies over time. Free, local, no upload, no signup.
+- [Audio to WAV Converter](https://usepoke.vercel.app/t/audio-to-wav) — Decode MP3, M4A, OGG, FLAC or WebM into lossless 16-bit PCM WAV. Free, local, no upload, no signup.
+- [Audio File Inspector](https://usepoke.vercel.app/t/audio-info) — Duration, sample rate, channels, bit depth and waveform — everything about an audio file. Free, local, no upload, no signup.
+- [Audio Bleep Censor](https://usepoke.vercel.app/t/audio-bleep-censor) — Add a classic bleep tone over one time range to censor a word — pick start/end. Free, local, no upload, no signup.
+- [Audio Pause Inserter](https://usepoke.vercel.app/t/audio-add-pauses) — Insert a silent gap at a timestamp — great for pronunciation practice or edits. Free, local, no upload, no signup.
+
+### Documents — https://usepoke.vercel.app/tools/document (13 tools)
+
+Turn Word, Markdown, HTML and text into clean PDFs and back.
+
+- [Word to PDF](https://usepoke.vercel.app/t/docx-to-pdf) — Convert DOCX to a cleanly typeset PDF, locally. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Word to Markdown](https://usepoke.vercel.app/t/docx-to-markdown) — Convert DOCX into clean Markdown with headings and lists. Free, local, no upload, no signup.
+- [Markdown to PDF](https://usepoke.vercel.app/t/markdown-to-pdf) — Typeset Markdown into a clean, paginated PDF. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Markdown to HTML](https://usepoke.vercel.app/t/markdown-to-html) — Convert Markdown into clean, styled HTML. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [HTML to Markdown](https://usepoke.vercel.app/t/html-to-markdown) — Turn web pages and HTML into clean Markdown. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [HTML to Plain Text](https://usepoke.vercel.app/t/html-to-text) — Strip all tags and get clean, readable text. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [HTML to PDF](https://usepoke.vercel.app/t/html-to-pdf) — Print any HTML page — with its styles — to a PDF. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Text to PDF](https://usepoke.vercel.app/t/text-to-pdf) — Turn plain text into a straightforward, readable PDF. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Markdown Editor & Preview](https://usepoke.vercel.app/t/md-editor) — Write Markdown and see the rendered HTML live. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Text to Speech (Read Aloud)](https://usepoke.vercel.app/t/text-to-speech) — Hear any text spoken using your browser's built-in voices. Free, local, no upload, no signup.
+- [Word to PDF (DOC / DOCX)](https://usepoke.vercel.app/t/word-to-pdf) — The classic "Word to PDF" — .docx files typeset into a clean PDF. Free, local, no upload, no signup.
+- [Word (DOCX) to HTML](https://usepoke.vercel.app/t/docx-to-html) — Convert a .docx into clean semantic HTML with real headings, lists and tables. Free, local, no upload, no signup.
+- [RTF to PDF](https://usepoke.vercel.app/t/rtf-to-pdf) — Convert Rich Text Format (.rtf) files into clean, paginated PDFs. Free, local, no upload, no signup.
+
+### Data & Code — https://usepoke.vercel.app/tools/data (37 tools)
+
+Format, validate and convert JSON, CSV, YAML, XML and spreadsheets.
+
+- [JSON Formatter & Validator](https://usepoke.vercel.app/t/json-formatter) — Prettify, validate and minify JSON instantly. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [JSON to CSV](https://usepoke.vercel.app/t/json-to-csv) — Turn an array of JSON objects into a spreadsheet-ready CSV. Free, local, no upload, no signup.
+- [CSV to JSON](https://usepoke.vercel.app/t/csv-to-json) — Convert CSV rows into a clean JSON array. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [CSV to Markdown Table](https://usepoke.vercel.app/t/csv-to-markdown) — Turn CSV into a ready-to-paste Markdown table. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [CSV to HTML Table](https://usepoke.vercel.app/t/csv-to-html) — Convert CSV into a styled HTML table snippet. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [YAML to JSON](https://usepoke.vercel.app/t/yaml-to-json) — Convert YAML config to JSON in one click. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [JSON to YAML](https://usepoke.vercel.app/t/json-to-yaml) — Turn JSON into clean, readable YAML. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [XML Formatter](https://usepoke.vercel.app/t/xml-formatter) — Pretty-print, validate and minify XML. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [XML to JSON](https://usepoke.vercel.app/t/xml-to-json) — Convert XML documents to JSON objects. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [HTML Formatter & Minifier](https://usepoke.vercel.app/t/html-formatter) — Indent messy HTML or minify it for production. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Sort Lines](https://usepoke.vercel.app/t/sort-lines) — Sort a list alphabetically, numerically, or deduplicate it. Free, local, no upload, no signup.
+- [Remove Duplicate Lines](https://usepoke.vercel.app/t/remove-duplicate-lines) — Dedupe any list while keeping original order. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Word & Character Counter](https://usepoke.vercel.app/t/word-count) — Words, characters, sentences, reading time — live. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Case Converter](https://usepoke.vercel.app/t/case-converter) — UPPER, lower, Title Case, camelCase, snake_case and more. Free, local, no upload, no signup.
+- [Slugify Text](https://usepoke.vercel.app/t/slugify) — Turn any title into a clean URL slug. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Clean Up Text](https://usepoke.vercel.app/t/format-text) — Fix smart quotes, collapse spaces, unwrap lines, strip junk. Free, local, no upload, no signup.
+- [Text to Hex / Hex to Text](https://usepoke.vercel.app/t/text-to-hex) — Encode text as hex bytes or decode hex back to text. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Text to Binary](https://usepoke.vercel.app/t/binary-converter) — Convert text to binary (and binary back to text). Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Base64 Encode / Decode](https://usepoke.vercel.app/t/base64-encode) — Encode text or files to Base64, and decode back. UTF-8 safe. Free, local, no upload, no signup.
+- [URL Encode / Decode](https://usepoke.vercel.app/t/url-encode) — Percent-encode or decode URLs and query strings. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [HTML Entity Encode / Decode](https://usepoke.vercel.app/t/html-entities) — Escape HTML special characters and unescape entities. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Text Diff Checker](https://usepoke.vercel.app/t/text-diff) — Compare two texts and highlight every added or removed line. Free, local, no upload, no signup.
+- [Number Base Converter](https://usepoke.vercel.app/t/number-base) — Binary ↔ octal ↔ decimal ↔ hex ↔ any base 2–36. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Random Data Generator](https://usepoke.vercel.app/t/random-data) — Generate realistic fake users, emails and JSON for testing. Free, local, no upload, no signup.
+- [Regex Tester](https://usepoke.vercel.app/t/regex-tester) — Test regular expressions with live match highlighting. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Text to Markdown Table](https://usepoke.vercel.app/t/text-to-table) — Turn delimited text (CSV/TSV/pipes) into a Markdown table. Free, local, no upload, no signup.
+- [RSS Feed to JSON](https://usepoke.vercel.app/t/rss-to-json) — Parse an RSS/Atom XML feed into a clean JSON array of items. Free, local, no upload, no signup.
+- [JSON Schema Validator](https://usepoke.vercel.app/t/validate-json-schema) — Check JSON against a schema — required fields and types (draft subset). Free, local, no upload, no signup.
+- [JSON to TypeScript / Go Types](https://usepoke.vercel.app/t/json-to-typescript) — Generate TypeScript interfaces or Go structs from JSON. Free, local, no upload, no signup.
+- [Compare Two Texts](https://usepoke.vercel.app/t/text-compare) — See exactly what changed between two versions — line by line. Free, local, no upload, no signup.
+- [URL Parser](https://usepoke.vercel.app/t/url-parser) — Break any URL into protocol, host, path, query params and hash. Free, local, no upload, no signup.
+- [JSON Validator](https://usepoke.vercel.app/t/json-validator) — Check JSON for syntax errors with the exact line, column and a pointer to what went wrong. Free, local, no upload, no signup.
+- [SQL Formatter / Beautifier](https://usepoke.vercel.app/t/sql-formatter) — Paste messy one-line SQL and get clean, indented, readable queries. Free, local, no upload, no signup.
+- [JSON → C# Classes](https://usepoke.vercel.app/t/json-to-csharp) — Turn a JSON sample into clean C# classes with System.Text.Json attributes. Free, local, no upload, no signup.
+- [JSON → Rust Structs (serde)](https://usepoke.vercel.app/t/json-to-rust) — Turn a JSON sample into serde-ready Rust structs with derive attributes. Free, local, no upload, no signup.
+- [JSON → Java POJO Classes](https://usepoke.vercel.app/t/json-to-java) — Turn a JSON sample into Java POJOs with fields, getters-ready structure and Jackson-friendly names. Free, local, no upload, no signup.
+- [JSON Diff (Deep Compare)](https://usepoke.vercel.app/t/json-diff) — Paste two JSON documents and see exactly what was added, removed or changed — path by path. Free, local, no upload, no signup.
+
+### Archives — https://usepoke.vercel.app/tools/archive (9 tools)
+
+Zip, unzip, password-protect archives and create tarballs.
+
+- [Create ZIP Archive](https://usepoke.vercel.app/t/zip-files) — Compress any files or folders into a .zip archive. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Create Password-Protected ZIP](https://usepoke.vercel.app/t/zip-password) — Encrypt a ZIP archive with a password (AES-256). Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Extract ZIP Archive](https://usepoke.vercel.app/t/unzip) — Unzip files, browse the contents and download them. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Remove ZIP Password](https://usepoke.vercel.app/t/archive-password-remove) — Decrypt a ZIP you have the password for into a plain ZIP. Free, local, no upload, no signup.
+- [Create TAR Archive](https://usepoke.vercel.app/t/create-tar) — Bundle files into an uncompressed .tar (or .tar.gz). Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Extract TAR / TAR.GZ](https://usepoke.vercel.app/t/extract-tar) — Open .tar and .tar.gz archives and download the files. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Decompress .gz / Compress to .gz](https://usepoke.vercel.app/t/extract-gzip) — Gzip-compress a file, or decompress a .gz back to the original. Free, local, no upload, no signup.
+- [Create 7Z Archive](https://usepoke.vercel.app/t/create-7z) — Compress files into a .7z archive — with optional AES-256 password and header encryption. Free, local, no upload, no signup.
+- [Extract 7Z Archive](https://usepoke.vercel.app/t/extract-7z) — List and extract .7z files in your browser — with password support. Free, local, no upload, no signup.
+
+### Utilities — https://usepoke.vercel.app/tools/utility (35 tools)
+
+QR codes, colors, dates, text tools and everyday helpers.
+
+- [QR Code Generator](https://usepoke.vercel.app/t/qr-code-generator) — Turn any URL or text into a downloadable QR code PNG or SVG. Free, local, no upload, no signup.
+- [QR Code Reader](https://usepoke.vercel.app/t/qr-code-reader) — Decode QR code images into text or URLs. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Color Converter](https://usepoke.vercel.app/t/color-converter) — Convert HEX ↔ RGB ↔ HSL and see live swatches. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Unit Converter](https://usepoke.vercel.app/t/unit-converter) — Length, weight, temperature, data, speed and time. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Unix Timestamp Converter](https://usepoke.vercel.app/t/timestamp-converter) — Convert Unix timestamps ↔ human dates, in local and UTC time. Free, local, no upload, no signup.
+- [Date Difference Calculator](https://usepoke.vercel.app/t/date-calculator) — Days between two dates, and a date N days from now. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Age Calculator](https://usepoke.vercel.app/t/age-calculator) — Exact age in years, months and days — plus next birthday. Free, local, no upload, no signup.
+- [Lorem Ipsum Generator](https://usepoke.vercel.app/t/lorem-ipsum) — Placeholder paragraphs, sentences or words for mockups. Free, local, no upload, no signup.
+- [ROT13 & Caesar Cipher](https://usepoke.vercel.app/t/rot13) — Classic letter-shift ciphers — ROT13 by default, any shift. Free, local, no upload, no signup.
+- [Morse Code Translator](https://usepoke.vercel.app/t/morsecode) — Translate text to Morse code and back. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Random Number Generator](https://usepoke.vercel.app/t/random-number) — Cryptographically random numbers, dice rolls and pick-from-list. Free, local, no upload, no signup.
+- [Roman Numeral Converter](https://usepoke.vercel.app/t/roman-numerals) — Numbers to Roman numerals and back (1–3,999,999). Free, local, no upload, no signup. Works offline in your browser with no account.
+- [File Inspector](https://usepoke.vercel.app/t/file-info) — Magic-byte type detection, size, entropy and hidden metadata. Free, local, no upload, no signup.
+- [Barcode Reader](https://usepoke.vercel.app/t/barcode-read) — Read EAN/UPC/Code-128 barcodes from images. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Batch Rename Files](https://usepoke.vercel.app/t/file-renamer) — Rename many files at once with patterns and numbering. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Time Zone Converter](https://usepoke.vercel.app/t/timezone-converter) — Convert a date and time across major world time zones. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Cron Expression Explainer](https://usepoke.vercel.app/t/cron-helper) — Turn a cron expression into plain English + next run times. Free, local, no upload, no signup.
+- [CSS Gradient Generator](https://usepoke.vercel.app/t/css-gradient) — Build linear and radial CSS gradients with copyable code. Free, local, no upload, no signup.
+- [WCAG Contrast Checker](https://usepoke.vercel.app/t/contrast-checker) — Check text/background contrast against WCAG AA and AAA. Free, local, no upload, no signup.
+- [Aspect Ratio Calculator](https://usepoke.vercel.app/t/aspect-ratio) — Find the missing width or height that keeps your ratio. Free, local, no upload, no signup.
+- [Rename a File](https://usepoke.vercel.app/t/rename-pdf) — Give any file a new name and download it under that name. Free, local, no upload, no signup.
+- [Split File into Parts / Rejoin](https://usepoke.vercel.app/t/file-split-rejoin) — Split a big file into smaller chunks, or rejoin parts. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [File Size & Transfer Time Calculator](https://usepoke.vercel.app/t/file-size-calculator) — Convert between B / KB / MB / GB and see how long an upload or download takes. Free, local, no upload, no signup.
+- [Assertion Generator](https://usepoke.vercel.app/t/assertion-generator) — Paste any claim or quote — get a thesis statement, title options and 3 supporting points. Free, local, no upload, no signup.
+- [Citation Generator (MLA / APA / Chicago)](https://usepoke.vercel.app/t/citation-generator) — Build a reference in MLA, APA or Chicago style from book or website details — no login. Free, local, no upload, no signup.
+- [Resume Bullet Generator](https://usepoke.vercel.app/t/resume-bullet-generator) — Describe your work in plain words — get punchy, action-verb resume bullets. Free, local, no upload, no signup.
+- [Essay Outliner](https://usepoke.vercel.app/t/essay-outliner) — Topic in — a structured intro/body/conclusion outline out, with word targets. Free, local, no upload, no signup.
+- [Paraphrase Tool](https://usepoke.vercel.app/t/paraphrase-tool) — Rewrite any sentence in formal, simple or confident tone — synonym-based, offline. Free, local, no upload, no signup.
+- [Reading Level Checker](https://usepoke.vercel.app/t/reading-level-checker) — Flesch-Kincaid grade, Gunning Fog and text difficulty for any passage. Free, local, no upload, no signup.
+- [Weather Now (Any City)](https://usepoke.vercel.app/t/weather-now) — Live current weather + 3-day forecast from Open-Meteo — free, no API key. No signup, works in your browser. (Live lookup: needs internet; only typed text is sent.)
+- [7-Day Weather Forecast](https://usepoke.vercel.app/t/weather-forecast-7-day) — Week-ahead forecast with highs, lows and rain chance for any city. No signup, works in your browser. (Live lookup: needs internet; only typed text is sent.)
+- [Time in Any City](https://usepoke.vercel.app/t/time-in-city) — What time is it right now in Tokyo, London, New York — or anywhere? No signup, works in your browser. (Live lookup: needs internet; only typed text is sent.)
+- [Wikipedia Summary](https://usepoke.vercel.app/t/wikipedia-summary) — Instant encyclopaedia answer with a thumbnail — plain language, one click. No signup, works in your browser. (Live lookup: needs internet; only typed text is sent.)
+- [Dice Roller & Probability Helper](https://usepoke.vercel.app/t/dice-roller) — Roll 3d6, 2d20+5 — real dice notation with totals, individual rolls and a fair distribution check. Free, local, no upload, no signup.
+- [UUID / ULID Inspector & Generator](https://usepoke.vercel.app/t/uid-generator) — Decode what’s inside a UUID — version, variant, timestamp (v1 & v7) — or generate fresh ones. Free, local, no upload, no signup.
+
+### Security — https://usepoke.vercel.app/tools/security (20 tools)
+
+Hashes, AES encryption, key generation and metadata stripping.
+
+- [File Hash Checker](https://usepoke.vercel.app/t/hash-files) — MD5, SHA-1, SHA-256 and SHA-512 checksums for any file. Free, local, no upload, no signup.
+- [Hash Text](https://usepoke.vercel.app/t/hash-text) — Generate MD5 / SHA-256 / SHA-512 of any string. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [HMAC Generator](https://usepoke.vercel.app/t/hmac-generate) — HMAC-SHA256 / SHA-512 / SHA-1 signatures with a secret key. Free, local, no upload, no signup.
+- [AES Encrypt / Decrypt Text](https://usepoke.vercel.app/t/aes-encrypt) — Password-based AES-256-GCM encryption in your browser. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Password Generator](https://usepoke.vercel.app/t/password-generator) — Strong random passwords and passphrases via Web Crypto. Free, local, no upload, no signup.
+- [UUID Generator](https://usepoke.vercel.app/t/uuid-generator) — Generate random v4 UUIDs (bulk, one per line). Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Password Strength Checker](https://usepoke.vercel.app/t/password-strength) — Estimate entropy and crack time — entirely offline. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Encrypt a File (AES-256)](https://usepoke.vercel.app/t/aes-encrypt-file) — Password-encrypt any file into a self-contained .pokeaes blob. Free, local, no upload, no signup.
+- [Decrypt a File (AES-256)](https://usepoke.vercel.app/t/aes-decrypt-file) — Open a file encrypted by Poke's Encrypt tool. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [RSA Key Pair Generator](https://usepoke.vercel.app/t/rsa-keygen) — Generate 2048/4096-bit RSA keys (PEM) in your browser. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [JWT Decoder](https://usepoke.vercel.app/t/jwt-decode) — Inspect JWT header and payload claims — decoded locally. Free, local, no upload, no signup.
+- [Hide Text in an Image](https://usepoke.vercel.app/t/steganography) — Embed a secret message in the pixels of a PNG (LSB steganography). Free, local, no upload, no signup.
+- [Verify File Checksum](https://usepoke.vercel.app/t/checksum-verify) — Drop a file and paste its published MD5 / SHA-1 / SHA-256 / SHA-512 — get an instant match verdict. Free, local, no upload, no signup.
+- [Extract Hidden Message from Image](https://usepoke.vercel.app/t/steg-extract) — Recover a text message hidden in a PNG with LSB steganography. Free, local, no upload, no signup.
+- [SSL Certificate Checker](https://usepoke.vercel.app/t/ssl-certificate-checker) — Inspect a site’s TLS certificate — issuer, validity window and days left. No signup, works in your browser. (Live lookup: needs internet; only typed text is sent.)
+- [SHA-256 Hash (Web Crypto)](https://usepoke.vercel.app/t/sha-hash-live) — Instant SHA-1/256/384/512 fingerprints of any text — verified against the browser’s native crypto. Free, local, no upload, no signup.
+- [Content-Security-Policy Generator](https://usepoke.vercel.app/t/csp-generator) — Build a CSP header from checkboxes — scripts, images, fonts, frames — with a safe default. Free, local, no upload, no signup.
+- [Password Entropy & Crack-Time](https://usepoke.vercel.app/t/password-entropy) — Measure how strong a password really is: bits of entropy, character pool and time to crack. Free, local, no upload, no signup.
+- [Passphrase Generator (Memorable & Strong)](https://usepoke.vercel.app/t/passphrase-generator) — Generate memorable diceware-style passphrases like “amber-otter-lantern-72” with clear entropy numbers. Free, local, no upload, no signup.
+- [TOTP Code Generator (RFC 6238)](https://usepoke.vercel.app/t/totp-generator) — Generate the 6-digit time-based code from a base32 secret — for testing 2FA setups. Free, local, no upload, no signup.
+
+### Fonts — https://usepoke.vercel.app/tools/font (6 tools)
+
+Convert TTF, OTF, WOFF and WOFF2, preview fonts and generate @font-face CSS.
+
+- [TTF to WOFF](https://usepoke.vercel.app/t/ttf-to-woff) — Convert TTF or OTF fonts to the compressed WOFF web format. Free, local, no upload, no signup.
+- [TTF to WOFF2](https://usepoke.vercel.app/t/ttf-to-woff2) — Convert TTF or OTF fonts to WOFF2 — the smallest web font format. Free, local, no upload, no signup.
+- [WOFF / WOFF2 to TTF](https://usepoke.vercel.app/t/woff-to-ttf) — Unpack WOFF or WOFF2 web fonts back into editable TTF files. Free, local, no upload, no signup.
+- [Font Preview](https://usepoke.vercel.app/t/font-preview) — Type sample text and see any TTF, OTF, WOFF or WOFF2 font at multiple sizes. Free, local, no upload, no signup.
+- [@font-face CSS Generator](https://usepoke.vercel.app/t/fontface-generator) — Generate ready-to-paste @font-face CSS for your web font files. Free, local, no upload, no signup.
+- [Font Subset](https://usepoke.vercel.app/t/font-subset) — Cut a font down to just the characters you need — often 90% smaller. Free, local, no upload, no signup.
+
+### 3D & Design — https://usepoke.vercel.app/tools/design (7 tools)
+
+Preview 3D models, optimize SVG, generate favicons, sprites, gradients and shadows.
+
+- [GLB to GLTF (and back)](https://usepoke.vercel.app/t/glb-to-gltf) — Convert binary GLB models to JSON .gltf with embedded base64 buffers, or back. Free, local, no upload, no signup.
+- [3D Model Preview](https://usepoke.vercel.app/t/3d-preview) — Inspect GLB, GLTF, OBJ and STL models in a rotatable 3D viewer — offline. Free, local, no upload, no signup.
+- [SVG Optimizer](https://usepoke.vercel.app/t/svg-optimize) — Strip metadata, comments, editor cruft and extra decimals from SVG files. Free, local, no upload, no signup.
+- [Image → Sprite Sheet](https://usepoke.vercel.app/t/image-sprite) — Pack many images into one PNG sprite sheet plus ready CSS classes. Free, local, no upload, no signup.
+- [CSS Box Shadow Generator](https://usepoke.vercel.app/t/box-shadow-generator) — Dial in offset, blur, spread and color — copy the box-shadow CSS. Free, local, no upload, no signup.
+- [Color Shade Generator (Tailwind-style)](https://usepoke.vercel.app/t/color-shade-generator) — One hex in — a 50-to-950 shade scale out, as CSS variables. Free, local, no upload, no signup.
+- [Aspect Ratio Calculator](https://usepoke.vercel.app/t/aspect-ratio-calculator) — Solve any side from a ratio (16:9, 4:5, 21:9…) — width ↔ height, with common presets. Free, local, no upload, no signup.
+
+### Web & Dev — https://usepoke.vercel.app/tools/webdev (37 tools)
+
+Minify code, preview meta tags, convert JSON to SQL and test CORS — all locally.
+
+- [Minify CSS](https://usepoke.vercel.app/t/minify-css) — Strip comments and whitespace from CSS for production. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Minify JavaScript](https://usepoke.vercel.app/t/minify-js) — Safely strip comments and whitespace from JavaScript. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Minify HTML Inline](https://usepoke.vercel.app/t/minify-html-inline) — Alternative HTML minifier — collapses whitespace between tags. Free, local, no upload, no signup.
+- [Meta Tag & Social Card Preview](https://usepoke.vercel.app/t/meta-tag-preview) — See how your title, description and URL look on Google, Facebook, X and WhatsApp — and get the HTML. Free, local, no upload, no signup.
+- [JSON to SQL](https://usepoke.vercel.app/t/json-to-sql) — Turn a JSON array into CREATE TABLE and INSERT statements. Free, local, no upload, no signup.
+- [SQL INSERT to JSON](https://usepoke.vercel.app/t/sql-to-json) — Parse INSERT statements into a JSON array of row objects. Free, local, no upload, no signup.
+- [CSS Reset Generator](https://usepoke.vercel.app/t/css-reset-generator) — Generate a modern, minimal or normalize-style CSS reset in one click. Free, local, no upload, no signup.
+- [Image Optimizer (WebP / AVIF)](https://usepoke.vercel.app/t/image-optimizer) — Convert to next-gen WebP or AVIF at the quality you choose — with before/after sizes. Free, local, no upload, no signup.
+- [OpenAPI Doc Preview](https://usepoke.vercel.app/t/api-doc-preview) — Turn an OpenAPI / Swagger JSON spec into readable API docs and a standalone HTML page. Free, local, no upload, no signup.
+- [CORS Tester](https://usepoke.vercel.app/t/cors-tester) — Send a request from your browser to any URL and see whether CORS allows it. Free, local, no upload, no signup.
+- [Cron Expression Generator](https://usepoke.vercel.app/t/cron-generator) — Pick a schedule visually — get the cron expression with a plain-English description. Free, local, no upload, no signup.
+- [.gitignore Generator](https://usepoke.vercel.app/t/gitignore-generator) — Pick your stack — get a clean, commented .gitignore file. Free, local, no upload, no signup.
+- [Dockerfile Generator](https://usepoke.vercel.app/t/dockerfile-generator) — Generate a production-ready multi-stage Dockerfile for your stack. Free, local, no upload, no signup.
+- [docker-compose.yml Generator](https://usepoke.vercel.app/t/docker-compose-generator) — Compose file with app + database + cache, healthchecks and volumes. Free, local, no upload, no signup.
+- [.env File Generator](https://usepoke.vercel.app/t/env-file-generator) — Build a tidy .env with the common keys for your stack — with safe placeholder values. Free, local, no upload, no signup.
+- [nginx Config Generator](https://usepoke.vercel.app/t/nginx-conf-generator) — Server block with gzip, caching, SPA fallback and optional TLS redirect. Free, local, no upload, no signup.
+- [systemd Service + Timer Generator](https://usepoke.vercel.app/t/systemd-timer-generator) — Generate .service and .timer unit files for any scheduled command. Free, local, no upload, no signup.
+- [Crontab Expression Explainer](https://usepoke.vercel.app/t/crontab-explainer) — Paste a cron expression — get it in plain English plus the next run times. Free, local, no upload, no signup.
+- [JSON ⇄ .env Converter](https://usepoke.vercel.app/t/json-to-env) — Flatten a JSON config into .env lines — or parse .env back into JSON. Free, local, no upload, no signup.
+- [JSON to PHP Array](https://usepoke.vercel.app/t/json-to-php-array) — Convert JSON into a clean PHP array (short syntax). Free, local, no upload, no signup. Works offline in your browser with no account.
+- [JSON to Go Struct](https://usepoke.vercel.app/t/json-to-go-struct) — Generate Go structs with json tags from any JSON sample. Free, local, no upload, no signup.
+- [CSS Variables Extractor](https://usepoke.vercel.app/t/css-variables-extractor) — Pull every custom property (--var) out of a stylesheet into a tidy :root block. Free, local, no upload, no signup.
+- [CSS Specificity Calculator](https://usepoke.vercel.app/t/css-specificity-calculator) — Compare two CSS selectors — see which one wins and why (a, b, c scores). Free, local, no upload, no signup.
+- [Tailwind to CSS Converter](https://usepoke.vercel.app/t/tailwind-to-css) — Paste Tailwind utility classes — get equivalent plain CSS. Free, local, no upload, no signup.
+- [Slug Collision Checker](https://usepoke.vercel.app/t/slug-collision-checker) — Paste a list of titles — Poke slugifies them and flags collisions with suggested fixes. Free, local, no upload, no signup.
+- [DNS Lookup (A, AAAA, MX, TXT, NS, CNAME)](https://usepoke.vercel.app/t/dns-lookup) — Resolve any domain’s DNS records live via Google DNS-over-HTTPS — no key. No signup, works in your browser. (Live lookup: needs internet; only typed text is sent.)
+- [IP Geolocation & My IP](https://usepoke.vercel.app/t/ip-geolocation) — Your public IP with city, region, country, ISP and timezone — or look up any IP. No signup, works in your browser. (Live lookup: needs internet; only typed text is sent.)
+- [Domain WHOIS Lookup](https://usepoke.vercel.app/t/whois-lookup) — Registrar, creation/expiry dates and nameservers for any domain — free RDAP. No signup, works in your browser. (Live lookup: needs internet; only typed text is sent.)
+- [HTTP Status & Redirect Checker](https://usepoke.vercel.app/t/http-status-checker) — See if a URL is up — final status, redirect chain, and response time. No signup, works in your browser. (Live lookup: needs internet; only typed text is sent.)
+- [chmod Permission Calculator](https://usepoke.vercel.app/t/chmod-calculator) — Turn rwx checkboxes into 755 / rwxr-xr-x — and back. Instant Unix permissions reference. Free, local, no upload, no signup.
+- [cURL Command Generator](https://usepoke.vercel.app/t/curl-generator) — Pick a method, add headers and JSON body — get a copy-ready cURL command for your terminal. Free, local, no upload, no signup.
+- [.editorconfig Generator](https://usepoke.vercel.app/t/editorconfig-generator) — Create a matching .editorconfig for your project — tabs or spaces, line endings, charset. Free, local, no upload, no signup.
+- [Regex Explainer (Plain English)](https://usepoke.vercel.app/t/regex-explainer) — Paste any regular expression and get a token-by-token plain-English explanation. Free, local, no upload, no signup.
+- [Semver Comparator & Bumper](https://usepoke.vercel.app/t/semver-tool) — Compare two versions, bump major/minor/patch, and check which range a version satisfies. Free, local, no upload, no signup.
+- [Conventional Commit Message Generator](https://usepoke.vercel.app/t/commit-message-generator) — Describe the change, pick a type — get a clean Conventional Commit message with scope and body. Free, local, no upload, no signup.
+- [tsconfig.json Generator](https://usepoke.vercel.app/t/tsconfig-generator) — Build a sensible tsconfig.json for Node, SvelteKit, React or a plain library — with strictness options. Free, local, no upload, no signup.
+- [MIME Type Lookup (Extension ⇄ Type)](https://usepoke.vercel.app/t/mime-type-lookup) — Type a file extension and get its MIME type, or a MIME type and get the extensions — 150+ common types. Free, local, no upload, no signup.
+
+### Spreadsheets — https://usepoke.vercel.app/tools/spreadsheet (9 tools)
+
+Excel and CSV sheets: convert, merge, split, dedupe and evaluate formulas.
+
+- [Excel to CSV](https://usepoke.vercel.app/t/xlsx-to-csv) — Convert .xlsx / .xls spreadsheets to clean CSV. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [CSV to Excel](https://usepoke.vercel.app/t/csv-to-xlsx) — Convert CSV into a real .xlsx workbook. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Excel to JSON](https://usepoke.vercel.app/t/xlsx-to-json) — Convert spreadsheets into a JSON array of objects. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Excel to Markdown Table](https://usepoke.vercel.app/t/xlsx-to-markdown) — Turn a spreadsheet into a Markdown table for docs and READMEs. Free, local, no upload, no signup.
+- [Merge Excel Sheets](https://usepoke.vercel.app/t/xlsx-merge-sheets) — Combine multiple sheets in a workbook into one sheet. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Split Excel Sheets](https://usepoke.vercel.app/t/xlsx-split-sheets) — Export every sheet of a workbook as its own file. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Merge Multiple CSV Files](https://usepoke.vercel.app/t/csv-join-concat) — Combine CSV files with the same columns into one. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Remove Duplicate Rows](https://usepoke.vercel.app/t/data-dedup) — Find and drop duplicate rows in a CSV or Excel sheet — by all columns or a chosen subset. Free, local, no upload, no signup.
+- [Formula Evaluator (Excel-style)](https://usepoke.vercel.app/t/formula-evaluator) — Type =SUM(A1:A5) or =IF(B2>10,"big","small") and evaluate with real cell references. Free, local, no upload, no signup.
+
+### Ebooks — https://usepoke.vercel.app/tools/ebook (7 tools)
+
+Convert EPUB and MOBI, extract chapters and change ebook fonts.
+
+- [EPUB to Text](https://usepoke.vercel.app/t/epub-to-text) — Extract the readable text of any EPUB ebook. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [EPUB to Markdown](https://usepoke.vercel.app/t/epub-to-markdown) — Convert EPUB chapters into Markdown with headings. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [EPUB to HTML](https://usepoke.vercel.app/t/epub-to-html) — Bundle all EPUB chapters into one clean HTML page. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [EPUB to PDF](https://usepoke.vercel.app/t/epub-to-pdf) — Typeset an EPUB ebook into a clean PDF. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [EPUB to MOBI](https://usepoke.vercel.app/t/epub-to-mobi) — Convert an EPUB into a Kindle-compatible MOBI file (PalmDOC) in your browser. Free, local, no upload, no signup.
+- [MOBI to EPUB](https://usepoke.vercel.app/t/mobi-to-epub) — Convert a Kindle MOBI/PalmDOC file into a modern EPUB 3 ebook. Free, local, no upload, no signup.
+- [Change Ebook Font](https://usepoke.vercel.app/t/ebook-font-change) — Swap an EPUB's typeface for a serif, sans-serif, monospace or any font stack you choose. Free, local, no upload, no signup.
+
+### OCR & AI — https://usepoke.vercel.app/tools/ai (3 tools)
+
+OCR images and PDFs, upscale, transcribe audio and summarize text — on-device.
+
+- [Image to Text (OCR)](https://usepoke.vercel.app/t/image-to-text) — Extract text from screenshots and photos — 100+ languages. Free, local, no upload, no signup.
+- [OCR a Scanned PDF](https://usepoke.vercel.app/t/pdf-ocr) — Turn scanned PDF pages into searchable, copyable text. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Summarize Text](https://usepoke.vercel.app/t/text-summarize) — Pick out the most important sentences — a fast, private abstract-free summary. Free, local, no upload, no signup.
+
+### Social & Sharing — https://usepoke.vercel.app/tools/social (4 tools)
+
+OG images, social card previews and shareable screenshots — no signup.
+
+- [OG Image Generator (1200×630)](https://usepoke.vercel.app/t/og-image-generator) — Render a 1200×630 social share image from a title, subtitle and background. Free, local, no upload, no signup.
+- [X (Twitter) Card Preview](https://usepoke.vercel.app/t/twitter-card-preview) — Preview how your link renders as an X / Twitter card, with the tags to use. Free, local, no upload, no signup.
+- [Shorten a Link](https://usepoke.vercel.app/t/link-shortener) — Turn a long URL into a short is.gd link — with optional custom alias. Free, local, no upload, no signup.
+- [Screenshot to HTML (OCR)](https://usepoke.vercel.app/t/screenshot-to-code) — Turn a screenshot of text into an editable HTML document — OCR layout to structured code. Free, local, no upload, no signup.
+
+### Calculators — https://usepoke.vercel.app/tools/calculator (81 tools)
+
+EMI, SIP, GST, tax, BMI, pregnancy, loan and everyday finance & math calculators.
+
+- [EMI Calculator](https://usepoke.vercel.app/t/emi-calculator) — Monthly EMI for home, car or personal loans — with total interest and yearly schedule. Free, local, no upload, no signup.
+- [Home Loan EMI Calculator](https://usepoke.vercel.app/t/home-loan-emi-calculator) — Plan your home loan EMI, total interest and how much a 0.25% rate cut saves. Free, local, no upload, no signup.
+- [Car Loan EMI Calculator](https://usepoke.vercel.app/t/car-loan-emi-calculator) — Work out your car or bike loan EMI, down payment and total interest. Free, local, no upload, no signup.
+- [Personal Loan EMI Calculator](https://usepoke.vercel.app/t/personal-loan-emi-calculator) — See the real cost of a personal loan — EMI, interest and APR-driven total. Free, local, no upload, no signup.
+- [Loan Prepayment Calculator](https://usepoke.vercel.app/t/loan-prepayment-calculator) — How much time and interest a lump-sum or extra monthly payment saves you. Free, local, no upload, no signup.
+- [Loan Eligibility Calculator](https://usepoke.vercel.app/t/loan-eligibility-calculator) — Estimate how much loan a lender will approve from your monthly income and FOIR. Free, local, no upload, no signup.
+- [Credit Card Payoff Calculator](https://usepoke.vercel.app/t/credit-card-payoff-calculator) — See how long a credit card balance takes to clear and what interest it costs. Free, local, no upload, no signup.
+- [Credit Card Interest Calculator](https://usepoke.vercel.app/t/credit-card-interest-calculator) — Daily-interest cost of carrying a balance — and the cost of paying only the minimum. Free, local, no upload, no signup.
+- [Credit Card Minimum Due Calculator](https://usepoke.vercel.app/t/minimum-due-calculator) — What happens if you only ever pay the 5% minimum due — time and interest cost. Free, local, no upload, no signup.
+- [Debt Payoff Planner (Snowball vs Avalanche)](https://usepoke.vercel.app/t/debt-payoff-calculator) — Compare snowball and avalanche payoff orders for multiple debts. Free, local, no upload, no signup.
+- [Car Lease vs Buy Calculator](https://usepoke.vercel.app/t/car-lease-vs-buy-calculator) — Estimate the monthly cost of leasing versus buying a car. Free, local, no upload, no signup.
+- [Car Depreciation Calculator](https://usepoke.vercel.app/t/car-depreciation-calculator) — See what your car is worth today and in future years at a chosen depreciation rate. Free, local, no upload, no signup.
+- [Total Cost of Ownership Calculator](https://usepoke.vercel.app/t/total-cost-of-ownership-calculator) — Fuel, insurance, service, tyres and resale — the true yearly cost of a car. Free, local, no upload, no signup.
+- [Fuel Cost & Trip Calculator](https://usepoke.vercel.app/t/fuel-cost-calculator) — Trip fuel cost, litres needed and cost per km for any distance. Free, local, no upload, no signup.
+- [Mileage Calculator](https://usepoke.vercel.app/t/mileage-calculator) — Your vehicle's real km/l and cost per km between two fill-ups. Free, local, no upload, no signup.
+- [EV Charging Cost Calculator](https://usepoke.vercel.app/t/ev-charging-cost-calculator) — What an electric car costs to charge — and per km versus petrol. Free, local, no upload, no signup.
+- [Trip Budget Calculator](https://usepoke.vercel.app/t/trip-budget-calculator) — Estimate fuel, stay, food and total cost of a road trip per person. Free, local, no upload, no signup.
+- [Airline Baggage Allowance Checker](https://usepoke.vercel.app/t/baggage-allowance-calculator) — Check your bags against airline limits — kg/lb and overage cost estimates. Free, local, no upload, no signup.
+- [SIP Calculator](https://usepoke.vercel.app/t/sip-calculator) — Monthly SIP maturity with step-up — and the power of compounding you put in. Free, local, no upload, no signup.
+- [Lumpsum Investment Calculator](https://usepoke.vercel.app/t/lumpsum-calculator) — What a one-time investment grows to over time, with optional yearly additions. Free, local, no upload, no signup.
+- [SWP Calculator (Systematic Withdrawal Plan)](https://usepoke.vercel.app/t/swp-calculator) — How long your corpus lasts when you withdraw a fixed amount every month. Free, local, no upload, no signup.
+- [Compound Interest Calculator](https://usepoke.vercel.app/t/compound-interest-calculator) — Principal, rate, years and compounding frequency — see the growth table. Free, local, no upload, no signup.
+- [Simple Interest Calculator](https://usepoke.vercel.app/t/simple-interest-calculator) — SI = P × R × T — total interest and amount due on a simple loan or deposit. Free, local, no upload, no signup.
+- [FD Calculator (Fixed Deposit)](https://usepoke.vercel.app/t/fd-calculator) — Fixed deposit maturity value with quarterly compounding and TDS note. Free, local, no upload, no signup.
+- [RD Calculator (Recurring Deposit)](https://usepoke.vercel.app/t/rd-calculator) — Monthly recurring deposit maturity with quarterly compounding. Free, local, no upload, no signup.
+- [PPF Calculator](https://usepoke.vercel.app/t/ppf-calculator) — Public Provident Fund maturity — yearly balance for 15 years (extendable). Free, local, no upload, no signup.
+- [NPS Calculator (National Pension System)](https://usepoke.vercel.app/t/nps-calculator) — Pension corpus at 60, lump sum, annuity and monthly pension estimate. Free, local, no upload, no signup.
+- [Retirement Corpus Calculator](https://usepoke.vercel.app/t/retirement-calculator) — How much you need to retire — and the monthly SIP to get there. Free, local, no upload, no signup.
+- [FIRE Calculator (Financial Independence)](https://usepoke.vercel.app/t/fire-calculator) — Your FI number, years to financial independence and lean/Fat FIRE targets. Free, local, no upload, no signup.
+- [CAGR Calculator](https://usepoke.vercel.app/t/cagr-calculator) — Compound annual growth rate from a start value, end value and years. Free, local, no upload, no signup.
+- [ROI Calculator](https://usepoke.vercel.app/t/roi-calculator) — Return on investment from cost and gain — plus annualised return. Free, local, no upload, no signup.
+- [Inflation Calculator](https://usepoke.vercel.app/t/inflation-calculator) — What today's money will be worth in the future — and what it buys at a given inflation. Free, local, no upload, no signup.
+- [Income Tax Calculator (India, FY 2025-26)](https://usepoke.vercel.app/t/income-tax-calculator) — Compare new vs old tax regime with slabs, 87A rebate, cess and take-home. Free, local, no upload, no signup.
+- [Take-Home Salary (CTC → In-Hand) Calculator](https://usepoke.vercel.app/t/take-home-salary-calculator) — Break a CTC into basic, HRA, PF, gratuity, tax and monthly in-hand. Free, local, no upload, no signup.
+- [In-Hand Salary Comparison Calculator](https://usepoke.vercel.app/t/in-hand-salary-comparison-calculator) — Compare two job offers by real monthly take-home, not just CTC. Free, local, no upload, no signup.
+- [Salary Hike Calculator](https://usepoke.vercel.app/t/salary-hike-calculator) — New salary from a hike %, or the hike % between old and new salary. Free, local, no upload, no signup.
+- [Gratuity Calculator (India)](https://usepoke.vercel.app/t/gratuity-calculator) — Payment of Gratuity Act formula: 15/26 × last salary × years of service. Free, local, no upload, no signup.
+- [Notice Period Buyout Calculator](https://usepoke.vercel.app/t/notice-period-calculator) — What it costs to buy out your notice period — or what you get for serving it. Free, local, no upload, no signup.
+- [Leave Encashment Calculator](https://usepoke.vercel.app/t/leave-encashment-calculator) — Value of unused paid leave days at resignation or retirement. Free, local, no upload, no signup.
+- [GST Calculator](https://usepoke.vercel.app/t/gst-calculator) — Add or remove GST (5/12/18/28%) — get CGST, SGST and IGST splits. Free, local, no upload, no signup.
+- [TDS Calculator](https://usepoke.vercel.app/t/tds-calculator) — TDS to deduct under common sections — 194A, 194C, 194H, 194I, 194J, 194Q. Free, local, no upload, no signup.
+- [Advance Tax Installment Calculator](https://usepoke.vercel.app/t/advance-tax-calculator) — Split your estimated annual tax into the four advance-tax instalments. Free, local, no upload, no signup.
+- [Percentage Calculator](https://usepoke.vercel.app/t/percentage-calculator) — X% of Y, X is what % of Y, and percentage increase/decrease in one place. Free, local, no upload, no signup.
+- [Discount Calculator](https://usepoke.vercel.app/t/discount-calculator) — Sale price, amount saved and the effective discount after extra offers. Free, local, no upload, no signup.
+- [Profit Margin Calculator](https://usepoke.vercel.app/t/profit-margin-calculator) — Margin, markup, profit and selling price from cost — or work backwards. Free, local, no upload, no signup.
+- [Break-Even Calculator](https://usepoke.vercel.app/t/break-even-calculator) — Units and revenue needed to cover fixed costs. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Tip Calculator](https://usepoke.vercel.app/t/tip-calculator) — Tip per person and total to pay — quick split with optional round-up. Free, local, no upload, no signup.
+- [Bill Split Calculator (Uneven Shares)](https://usepoke.vercel.app/t/bill-splitter) — Split a bill fairly when people ordered different amounts — like Settle Up. Free, local, no upload, no signup.
+- [Average / Mean / Median / Mode Calculator](https://usepoke.vercel.app/t/average-calculator) — Paste numbers and get mean, median, mode, range, variance and std-dev. Free, local, no upload, no signup.
+- [Ratio Calculator (Find the Missing Term)](https://usepoke.vercel.app/t/ratio-calculator) — Solve A:B = C:D for any missing value, or simplify any ratio. Free, local, no upload, no signup.
+- [GPA Calculator](https://usepoke.vercel.app/t/gpa-calculator) — Weighted GPA from course grades and credits (4.0 scale). Free, local, no upload, no signup.
+- [CGPA to Percentage Converter](https://usepoke.vercel.app/t/cgpa-percentage-calculator) — Convert CGPA to % with the CBSC 9.5 formula, AICTE or a custom multiplier. Free, local, no upload, no signup.
+- [Final Grade / Exam Score Calculator](https://usepoke.vercel.app/t/final-grade-calculator) — What you need on the final to hit your target — and what counts already add up to. Free, local, no upload, no signup.
+- [Rent vs Buy Calculator](https://usepoke.vercel.app/t/rent-vs-buy-calculator) — Compare the monthly cost of renting with owning — with tax breaks and appreciation. Free, local, no upload, no signup.
+- [Days Between Dates](https://usepoke.vercel.app/t/days-between-dates) — Exact days, weeks, months and working days between any two dates. Free, local, no upload, no signup.
+- [Percentage Increase / Decrease Calculator](https://usepoke.vercel.app/t/percentage-increase-calculator) — Find the % change from an old value to a new value — increase or decrease. Free, local, no upload, no signup.
+- [Sleep Cycle Calculator](https://usepoke.vercel.app/t/sleep-calculator) — Best bedtimes (or wake-up times) based on 90-minute sleep cycles. Free, local, no upload, no signup.
+- [Pomodoro Planner](https://usepoke.vercel.app/t/pomodoro-timer) — Plan a focus session: task count, total time and finish clock for your tasks. Free, local, no upload, no signup.
+- [How Much House Can I Afford?](https://usepoke.vercel.app/t/affordability-calculator) — Affordability from income, debts and the 28/36 rule. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Debt-to-Income Ratio Calculator](https://usepoke.vercel.app/t/debt-to-income-ratio-calculator) — Your DTI ratio and what lenders think of it. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Group Expense Splitter (Multiple Bills)](https://usepoke.vercel.app/t/group-expense-splitter) — Paste many group expenses and get the minimum set of who-owes-whom payments. Free, local, no upload, no signup.
+- [CGPA to Percentage Converter](https://usepoke.vercel.app/t/cgpa-to-percentage) — Convert CGPA (10-point or 4-point) to a percentage with common university formulas. Free, local, no upload, no signup.
+- [SGPA to CGPA Calculator](https://usepoke.vercel.app/t/sgpa-to-cgpa) — Average your semester SGPAs by credits to get your overall CGPA. Free, local, no upload, no signup.
+- [Marks Percentage Calculator](https://usepoke.vercel.app/t/marks-percentage-calculator) — Turn marks out of a total into a percentage — with grade guess. Free, local, no upload, no signup.
+- [Study Session Planner](https://usepoke.vercel.app/t/study-timer) — Plan how many Pomodoro sessions fit in your study window — with break schedule. Free, local, no upload, no signup.
+- [Study Plan Generator](https://usepoke.vercel.app/t/study-plan-generator) — Type your topics and exam date — get a day-by-day revision schedule. Free, local, no upload, no signup.
+- [Attendance Calculator](https://usepoke.vercel.app/t/attendance-calculator) — How many classes can you skip and still hit 75%? Or how many to attend to recover? Free, local, no upload, no signup.
+- [Formula Sheet (Maths & Physics)](https://usepoke.vercel.app/t/formula-sheet) — Search 60+ school and college formulas — quadratic, derivatives, physics, finance. Free, local, no upload, no signup.
+- [Exam Percentage & Rank Estimator](https://usepoke.vercel.app/t/exam-percentage-calculator) — Percentile, estimated rank and cutoff gap from your score and total candidates. Free, local, no upload, no signup.
+- [Live Currency Converter](https://usepoke.vercel.app/t/currency-converter-live) — Convert between 150+ currencies with live exchange rates (free, no key). No signup, works in your browser. (Live lookup: needs internet; only typed text is sent.)
+- [Crypto Price Checker](https://usepoke.vercel.app/t/crypto-price-check) — Live Bitcoin, Ethereum and 10,000+ coin prices in USD/INR — free CoinGecko data. No signup, works in your browser. (Live lookup: needs internet; only typed text is sent.)
+- [Gold & Silver Price (Live)](https://usepoke.vercel.app/t/gold-silver-price) — Live gold and silver rates per gram, 10g and ounce in USD and INR. No signup, works in your browser. (Live lookup: needs internet; only typed text is sent.)
+- [Attendance Shortfall Planner](https://usepoke.vercel.app/t/attendance-shortfall-planner) — Below the 75% rule? See exactly how many classes to attend to get back above it. Free, local, no upload, no signup.
+- [Exam Countdown & Study Days](https://usepoke.vercel.app/t/exam-countdown) — Days left until your exam, and exactly how many pages or chapters a day to finish on time. Free, local, no upload, no signup.
+- [Grade Needed on Final Exam](https://usepoke.vercel.app/t/grade-needed-calculator) — Your current marks + the final’s weight → the exact score you need for the grade you want. Free, local, no upload, no signup.
+- [Weighted Grade Calculator](https://usepoke.vercel.app/t/weighted-grade-calculator) — Assignments, quizzes, finals with different weights — get the one true overall grade. Free, local, no upload, no signup.
+- [Significant Figures Counter & Rounder](https://usepoke.vercel.app/t/significant-figures) — Count sig figs in any number and round to the number you want — with the rule explained. Free, local, no upload, no signup.
+- [Scientific Notation Converter](https://usepoke.vercel.app/t/scientific-notation) — Plain number ⇄ scientific notation (and engineering notation) — both directions, exact. Free, local, no upload, no signup.
+- [Percent Error Calculator](https://usepoke.vercel.app/t/percent-error-calculator) — Compare an experimental value with the true value — percent error, difference and accuracy. Free, local, no upload, no signup.
+- [Probability Calculator (Odds, Dice, Coins)](https://usepoke.vercel.app/t/probability-calculator) — Single events, combinations (nCr), permutations (nPr) and “at least once” chance in a set of trials. Free, local, no upload, no signup.
+- [Download / Upload Time Calculator](https://usepoke.vercel.app/t/download-time-calculator) — How long will a file take on your connection? Pick the file size and speed. Free, local, no upload, no signup.
+
+### Text & Writing — https://usepoke.vercel.app/tools/text (49 tools)
+
+Fancy text, word tools, writing aids, counting, censoring and transforms.
+
+- [Fancy Text Generator (18 Styles)](https://usepoke.vercel.app/t/fancy-text-generator) — Turn plain text into 18 Unicode styles — copy-pasteable into bios and chats. Free, local, no upload, no signup.
+- [Bold Text Generator](https://usepoke.vercel.app/t/bold-text-generator) — Make 𝗯𝗼𝗹𝗱 Unicode text that survives copy-paste in bios and captions. Free, local, no upload, no signup.
+- [Italic & Cursive Text Generator](https://usepoke.vercel.app/t/italic-text-generator) — 𝐼𝑡𝑎𝑙𝑖𝑐 and 𝒻𝒶𝓃𝒸𝓎 cursive Unicode text in one click. Free, local, no upload, no signup.
+- [Small Text Generator (Subscript, Superscript, Small Caps)](https://usepoke.vercel.app/t/small-text-generator) — Tiny text styles: ˢᵘᵇˢᶜʀⁱᵖᵗ, ˢᵘᵖᵉʳˢᶜʳⁱᵖᵗ and Sᴍᴀʟʟ ᴄᴀᴘs. Free, local, no upload, no signup.
+- [Upside-Down Text Generator](https://usepoke.vercel.app/t/upside-down-text) — Flip your text 180° and reverse it — ¡sǝᴉʇlɐ uʍop ǝpᴉsd∩. Free, local, no upload, no signup.
+- [Mirror / Reverse Text Generator](https://usepoke.vercel.app/t/mirror-text-generator) — Reverse the character order, or mirror it with Unicode lookalikes. Free, local, no upload, no signup.
+- [Zalgo / Glitch Text Generator](https://usepoke.vercel.app/t/zalgo-text-generator) — Add creepy stacked diacritics above and below your text. Control the chaos level. Free, local, no upload, no signup.
+- [Wide / Vaporwave Text Generator](https://usepoke.vercel.app/t/wide-text-generator) — S p a c e d - o u t and ｆｕｌｌｗｉｄｔｈ aesthetic text. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Cursed Text Generator](https://usepoke.vercel.app/t/cursed-text-generator) — Combines flipped, glitched and struck-through styles for maximum cursed energy. Free, local, no upload, no signup.
+- [Unicode Text Converter](https://usepoke.vercel.app/t/unicode-text-converter) — Escaped Unicode (\uXXXX), HTML entities, code points and back to text. Free, local, no upload, no signup.
+- [Character Counter with Social Limits](https://usepoke.vercel.app/t/character-counter) — Live counts for X, Instagram, meta description, SMS and more — with remaining room. Free, local, no upload, no signup.
+- [Reading & Speaking Time Calculator](https://usepoke.vercel.app/t/reading-time-calculator) — How long your text takes to read silently, read aloud or present on slides. Free, local, no upload, no signup.
+- [Keyword Density Checker](https://usepoke.vercel.app/t/keyword-density-checker) — Top keywords and 2-word phrases with density % — for SEO editing. Free, local, no upload, no signup.
+- [Readability Checker (Flesch & Grade Level)](https://usepoke.vercel.app/t/readability-checker) — Flesch Reading Ease, Flesch-Kincaid grade and Gunning Fog of your text. Free, local, no upload, no signup.
+- [Word Frequency Counter](https://usepoke.vercel.app/t/word-frequency-counter) — Every word ranked by how often it appears, with counts and percentages. Free, local, no upload, no signup.
+- [Remove Line Breaks](https://usepoke.vercel.app/t/remove-line-breaks) — Join lines into paragraphs — keep or collapse blank lines. Free, local, no upload, no signup.
+- [Remove Extra Spaces & Whitespace](https://usepoke.vercel.app/t/remove-whitespace) — Strip leading/trailing spaces, collapse doubles, kill tabs and invisible characters. Free, local, no upload, no signup.
+- [Find & Replace (Regex or Plain)](https://usepoke.vercel.app/t/find-replace) — Bulk find and replace with regex, case-sensitivity and capture groups. Free, local, no upload, no signup.
+- [Text Cleaner (Bulk Copy-Paste Cleanup)](https://usepoke.vercel.app/t/text-cleaner) — One pass to fix quotes, dashes, spacing, invisible junk and smart punctuation. Free, local, no upload, no signup.
+- [Text Repeater](https://usepoke.vercel.app/t/text-repeater) — Repeat any text N times with an optional separator. Free, local, no upload, no signup. Works offline in your browser with no account.
+- [Title Case Converter (AP / Chicago Style)](https://usepoke.vercel.app/t/title-case-converter) — Proper headline capitalization that keeps small words lowercase — and APA/mixed options. Free, local, no upload, no signup.
+- [Anagram Checker](https://usepoke.vercel.app/t/anagram-checker) — Check in a click whether two words or phrases are anagrams. Free, local, no upload, no signup.
+- [Palindrome Checker](https://usepoke.vercel.app/t/palindrome-checker) — Is it a palindrome? Ignores case, spaces and punctuation. Works line by line. Free, local, no upload, no signup.
+- [Letter Frequency Counter](https://usepoke.vercel.app/t/letter-counter) — Count every letter A–Z with frequency bars — useful for word games. Free, local, no upload, no signup.
+- [Vowel & Consonant Counter](https://usepoke.vercel.app/t/vowel-consonant-counter) — Counts vowels, consonants, digits and syllables at a glance. Free, local, no upload, no signup.
+- [Text Statistics Dashboard](https://usepoke.vercel.app/t/text-statistics) — Words, sentences, paragraphs, longest word, avg sentence length and more. Free, local, no upload, no signup.
+- [Profanity Filter (Censor Text)](https://usepoke.vercel.app/t/profanity-filter) — Replace a word list with asterisks or symbols — customise your own list. Free, local, no upload, no signup.
+- [Sentence Splitter](https://usepoke.vercel.app/t/sentence-splitter) — Split a paragraph into one sentence per line for editing or subtitles. Free, local, no upload, no signup.
+- [Text to List (Bullets, Numbers, Checkboxes)](https://usepoke.vercel.app/t/text-to-list) — Turn lines into bullet lists, numbered lists, checkboxes or HTML list items. Free, local, no upload, no signup.
+- [Acronym Generator](https://usepoke.vercel.app/t/acronym-generator) — Build an acronym from the first letters of a phrase — and expand initials back into phrase ideas. Free, local, no upload, no signup.
+- [Backronym Generator](https://usepoke.vercel.app/t/backronym-generator) — Turn any word into a phrase where each letter starts a word — pick from curated word banks. Free, local, no upload, no signup.
+- [Email & URL Extractor](https://usepoke.vercel.app/t/extract-emails) — Pull every email address, URL or phone number out of a wall of text. Free, local, no upload, no signup.
+- [Extract Numbers from Text](https://usepoke.vercel.app/t/extract-numbers) — Pull all integers and decimals out of any text, with sum and average. Free, local, no upload, no signup.
+- [URL Case & Slug Normaliser](https://usepoke.vercel.app/t/url-case-fixer) — Fix messy pasted URLs: lowercase, strip tracking parameters, clean up slashes. Free, local, no upload, no signup.
+- [Character-Level Text Diff](https://usepoke.vercel.app/t/character-diff) — See exactly which characters changed between two strings, with counts. Free, local, no upload, no signup.
+- [Lorem Ipsum Sentence & Word Generator](https://usepoke.vercel.app/t/lorem-ipsum-sentences) — Generate lorem by exact word count or sentence count — start with the classic phrase or not. Free, local, no upload, no signup.
+- [Hindi → English Transliteration (Roman)](https://usepoke.vercel.app/t/transliterate-hindi) — Type or paste Devanagari and get a readable Roman (Hinglish) transliteration. Free, local, no upload, no signup.
+- [Name Formatter (Print Names Properly)](https://usepoke.vercel.app/t/name-case-formatter) — Fix ALL-CAPS or all-lowercase customer names: MCDONALD → McDonald, van der Berg kept right. Free, local, no upload, no signup.
+- [Dictionary Lookup](https://usepoke.vercel.app/t/dictionary-lookup) — Definitions, phonetics, examples and synonyms from the free Dictionary API. No signup, works in your browser. (Live lookup: needs internet; only typed text is sent.)
+- [Synonym & Antonym Finder](https://usepoke.vercel.app/t/synonym-finder) — Find synonyms and antonyms for any word via the free Datamuse API. No signup, works in your browser. (Live lookup: needs internet; only typed text is sent.)
+- [Flashcard Generator](https://usepoke.vercel.app/t/flashcard-generator) — Turn “term: definition” notes into Anki-style flashcards (TSV) in one click. Free, local, no upload, no signup.
+- [Lecture Notes Cleaner](https://usepoke.vercel.app/t/lecture-notes-cleaner) — Tidy messy typed notes: fix bullets, spacing, headings and duplicated blank lines. Free, local, no upload, no signup.
+- [Quiz Maker (MCQ from Notes)](https://usepoke.vercel.app/t/quiz-maker) — Turn “question: answer” notes into a self-testing multiple-choice quiz with distractors. Free, local, no upload, no signup.
+- [Cornell Notes Formatter](https://usepoke.vercel.app/t/cornell-notes) — Turn a study passage into the classic Cornell “cues / notes / summary” table. Free, local, no upload, no signup.
+- [BibTeX Generator](https://usepoke.vercel.app/t/bibtex-generator) — Book, article or website → a ready-to-paste BibTeX entry for LaTeX and Zotero. Free, local, no upload, no signup.
+- [Markdown Table of Contents Generator](https://usepoke.vercel.app/t/markdown-toc) — Paste Markdown with # headings and get a clickable table of contents with proper anchor links. Free, local, no upload, no signup.
+- [Markdown Table Formatter & Aligner](https://usepoke.vercel.app/t/markdown-table-formatter) — Paste any Markdown table (even messy) and get a perfectly aligned, padded table — plus CSV export. Free, local, no upload, no signup.
+- [Word Cloud Generator](https://usepoke.vercel.app/t/word-cloud) — Paste any text and get a colour word cloud — HTML you can screenshot, or a top-words list. Free, local, no upload, no signup.
+- [Find & Highlight Keywords](https://usepoke.vercel.app/t/highlight-text) — Mark every occurrence of your keywords in a passage — see what matters at a glance. Free, local, no upload, no signup.
+
+### Converters — https://usepoke.vercel.app/tools/converter (37 tools)
+
+CRC, bytes, Roman numerals, temperatures, currencies, time and more unit swaps.
+
+- [CRC32 Checksum Calculator](https://usepoke.vercel.app/t/crc32-calculator) — Compute CRC32 for text or any file — hex, signed and unsigned forms. Free, local, no upload, no signup.
+- [CRC16 Checksum Calculator](https://usepoke.vercel.app/t/crc16-calculator) — CRC-16 variants: CCITT-FALSE, XMODEM, KERMIT and Modbus (ARC). Free, local, no upload, no signup.
+- [Adler-32 Checksum Calculator](https://usepoke.vercel.app/t/adler32-calculator) — Fast Adler-32 checksum used by zlib — for text or files. Free, local, no upload, no signup.
+- [Bytes Converter (KB, MB, GB, TB — Binary & Decimal)](https://usepoke.vercel.app/t/bytes-converter) — Convert any digital size between binary (KiB) and decimal (KB) units. Free, local, no upload, no signup.
+- [Download / Upload Time Calculator](https://usepoke.vercel.app/t/data-transfer-time-calculator) — How long a file takes at a given speed — or what speed you need for a deadline. Free, local, no upload, no signup.
+- [Number to Words Converter (Indian & International)](https://usepoke.vercel.app/t/number-to-words) — Convert any number to words — lakh/crore (Indian) or million/billion format. Free, local, no upload, no signup.
+- [Currency Amount in Words (Cheque / Invoice)](https://usepoke.vercel.app/t/currency-in-words) — Rupees / Dollars / Euros in words with paise/cents — ready for cheques and invoices. Free, local, no upload, no signup.
+- [Temperature Converter (C, F, K, R)](https://usepoke.vercel.app/t/temperature-converter) — Celsius, Fahrenheit, Kelvin and Rankine in one shot — plus fever-check bands. Free, local, no upload, no signup.
+- [Oven Temperature & Gas Mark Converter](https://usepoke.vercel.app/t/oven-temperature-converter) — Convert oven settings between °C, °F and UK/EU gas marks. Free, local, no upload, no signup.
+- [Cooking Measurement Converter (Cups ↔ Grams)](https://usepoke.vercel.app/t/cooking-measurement-converter) — Cups, spoons, ml and grams for flour, sugar, rice, butter and 20 more ingredients. Free, local, no upload, no signup.
+- [Fuel Economy Converter (mpg ↔ L/100km ↔ km/l)](https://usepoke.vercel.app/t/fuel-economy-converter) — Switch between mpg (US & UK), litres per 100 km and km per litre. Free, local, no upload, no signup.
+- [Shoe Size Converter (US, UK, EU, India, CM)](https://usepoke.vercel.app/t/shoe-size-converter) — Convert shoe sizes across US, UK, Europe, India and foot length in cm. Free, local, no upload, no signup.
+- [Ring Size Converter (US, UK, EU, India)](https://usepoke.vercel.app/t/ring-size-converter) — Convert ring sizes between US, UK, EU and Indian sizing, or from millimetres. Free, local, no upload, no signup.
+- [Clothing Size Converter (US ↔ EU ↔ UK ↔ India)](https://usepoke.vercel.app/t/clothing-size-converter) — Convert between US, UK, EU letter sizes for tops and dresses. Free, local, no upload, no signup.
+- [Paper Size Chart & Converter (A4, Letter, …)](https://usepoke.vercel.app/t/paper-size-chart) — Dimensions of A0–A10, Letter, Legal and Tabloid in mm, cm, inches and pixels per DPI. Free, local, no upload, no signup.
+- [Pixels ↔ Inches / cm Converter (any DPI)](https://usepoke.vercel.app/t/px-to-inches-converter) — Convert pixels to inches, cm and mm at print DPI — and back. Free, local, no upload, no signup.
+- [PX ↔ REM ↔ EM Converter](https://usepoke.vercel.app/t/px-to-rem-converter) — Convert CSS px to rem/em values with a custom root font size — plus a quick table. Free, local, no upload, no signup.
+- [REM to PX Conversion Table](https://usepoke.vercel.app/t/rem-to-px-table) — A full rem → px chart for 12/14/16/18px roots, plus reverse px → rem. Free, local, no upload, no signup.
+- [Feet & Inches Converter (Height)](https://usepoke.vercel.app/t/feet-inches-converter) — Convert height between cm, feet-inches, inches and metres. Free, local, no upload, no signup.
+- [Wind Speed Converter & Beaufort Scale](https://usepoke.vercel.app/t/wind-speed-beaufort-converter) — km/h ↔ mph ↔ knots ↔ m/s with the Beaufort force and what it feels like. Free, local, no upload, no signup.
+- [Energy Unit Converter (kWh, J, cal, BTU)](https://usepoke.vercel.app/t/energy-unit-converter) — Convert between joules, calories, kilocalories, watt-hours, kWh, BTU and more. Free, local, no upload, no signup.
+- [Pressure Converter (bar, psi, kPa, atm, mmHg)](https://usepoke.vercel.app/t/pressure-converter) — Convert tyre, weather and engineering pressures between 8 common units. Free, local, no upload, no signup.
+- [Power Converter (W, kW, HP, BTU/h, PS)](https://usepoke.vercel.app/t/power-unit-converter) — Convert watts, kilowatts, horsepower (mechanical, metric, electric) and BTU/h. Free, local, no upload, no signup.
+- [HEX ↔ RGB ↔ HSL Color Converter](https://usepoke.vercel.app/t/hex-to-rgb-converter) — Type any HEX, RGB or HSL colour and get all formats at once with a preview. Free, local, no upload, no signup.
+- [RGB ↔ CMYK Converter (Print Colours)](https://usepoke.vercel.app/t/cmyk-converter) — Convert screen RGB/HEX colours to approximate CMYK print values and back. Free, local, no upload, no signup.
+- [Decimal ↔ Fraction Converter](https://usepoke.vercel.app/t/decimal-to-fraction-converter) — Turn 0.375 into 3/8, or 2 5/8 into its decimal — with simplified form. Free, local, no upload, no signup.
+- [Fraction Calculator (Add, Subtract, Multiply, Divide)](https://usepoke.vercel.app/t/fraction-calculator) — Do fraction arithmetic and get a simplified answer plus decimal and mixed form. Free, local, no upload, no signup.
+- [Date to Roman Numerals & Back](https://usepoke.vercel.app/t/roman-numeral-date) — Write a date in Roman numerals (MMXXVI.XII.14) — perfect for tattoos and wedding invitations. Free, local, no upload, no signup.
+- [24-Hour ↔ 12-Hour Time Converter](https://usepoke.vercel.app/t/military-time-converter) — Convert between 24-hour (military) time and 12-hour AM/PM — with spoken form. Free, local, no upload, no signup.
+- [Seconds ↔ HH:MM:SS ↔ Hours Converter](https://usepoke.vercel.app/t/seconds-to-hhmmss) — Convert seconds to hours:minutes:seconds, decimal hours to minutes, minutes to seconds. Free, local, no upload, no signup.
+- [Add / Subtract Time Durations](https://usepoke.vercel.app/t/time-duration-addition) — Total up a timesheet — add HH:MM and MM:SS entries, optionally subtract. Free, local, no upload, no signup.
+- [Timesheet & Overtime Pay Calculator](https://usepoke.vercel.app/t/timesheet-calculator) — Hours worked from in/out times, minus breaks, with overtime and pay. Free, local, no upload, no signup.
+- [Decimal Degrees ↔ DMS (Latitude/Longitude)](https://usepoke.vercel.app/t/dms-converter) — Convert GPS coordinates between decimal degrees and degrees-minutes-seconds. Free, local, no upload, no signup.
+- [Any Base Converter (Binary, Octal, Hex, Base 36…)](https://usepoke.vercel.app/t/any-base-converter) — Convert numbers between any two bases from 2 to 36 — big integers supported. Free, local, no upload, no signup.
+- [CSS Color Name Finder](https://usepoke.vercel.app/t/color-name-finder) — Find the closest CSS named colour to any HEX — and see all named matches. Free, local, no upload, no signup.
+- [Timetable → Calendar (.ics)](https://usepoke.vercel.app/t/timetable-to-ics) — Turn your weekly class timetable into a calendar file for Google Calendar, Apple Calendar or Outlook. Free, local, no upload, no signup.
+- [Binary & Text Translator](https://usepoke.vercel.app/t/binary-translator) — Type text and see binary (and hex/octal) — or paste binary and read the text back. Free, local, no upload, no signup.
+
+### Generators — https://usepoke.vercel.app/tools/generator (31 tools)
+
+Passwords, barcodes, fake data, lorem, colour schemes, QR and name generators.
+
+- [Username Generator](https://usepoke.vercel.app/t/username-generator) — Aesthetic, readable usernames from word lists — pick your style and length. Free, local, no upload, no signup.
+- [Gamer Tag Generator](https://usepoke.vercel.app/t/gamertag-generator) — Tough, edgy gamer tags mixing words, Roman numerals and symbols. Free, local, no upload, no signup.
+- [Fake Name Generator (Global & Indian)](https://usepoke.vercel.app/t/fake-name-generator) — Realistic placeholder names — Indian, Western or mixed — with username suggestions. Free, local, no upload, no signup.
+- [Company / Startup Name Generator](https://usepoke.vercel.app/t/fake-company-name-generator) — Startup, tech or Indian business names with matching domain and tagline ideas. Free, local, no upload, no signup.
+- [Slogan / Tagline Generator](https://usepoke.vercel.app/t/slogan-generator) — Tagline formulas from your product keyword — perfect for brainstorming. Free, local, no upload, no signup.
+- [Brand Name Generator (Short & Brandable)](https://usepoke.vercel.app/t/brand-name-generator) — Short, pronounceable brand names built from syllables around your keyword. Free, local, no upload, no signup.
+- [Domain Name Ideas Generator](https://usepoke.vercel.app/t/domain-name-generator) — Domain name variations with common TLDs — check them at a registrar (links included). Free, local, no upload, no signup.
+- [Wi-Fi QR Code Generator](https://usepoke.vercel.app/t/wifi-qr-code-generator) — A scannable QR that joins your Wi-Fi automatically — no app needed by guests. Free, local, no upload, no signup.
+- [vCard (Contact) QR Code Generator](https://usepoke.vercel.app/t/vcard-qr-code-generator) — Scan to save your contact details — name, phone, email, company and website. Free, local, no upload, no signup.
+- [Social Profile QR Code Generator](https://usepoke.vercel.app/t/social-profile-qr-generator) — QR codes for Instagram, WhatsApp, YouTube, LinkedIn, X, UPI payments and more. Free, local, no upload, no signup.
+- [Email Signature Generator (HTML)](https://usepoke.vercel.app/t/email-signature-generator) — A clean, table-based HTML email signature that works in Gmail and Outlook. Free, local, no upload, no signup.
+- [Invoice Generator (PDF-ready HTML)](https://usepoke.vercel.app/t/invoice-generator) — Create a clean, printable invoice with line items, GST and totals — no signup. Free, local, no upload, no signup.
+- [Rent Receipt Generator (HRA Proof)](https://usepoke.vercel.app/t/rent-receipt-generator) — Generate a monthly rent receipt with landlord details — printable for HRA claims. Free, local, no upload, no signup.
+- [Payment Receipt Generator](https://usepoke.vercel.app/t/receipt-generator) — A simple printable receipt for any payment received — party, amount, purpose. Free, local, no upload, no signup.
+- [Quotation / Estimate Generator](https://usepoke.vercel.app/t/quotation-generator) — Printable price quote with validity date, line items, tax and terms. Free, local, no upload, no signup.
+- [Purchase Order (PO) Generator](https://usepoke.vercel.app/t/purchase-order-generator) — Printable purchase order with PO number, vendor, items, delivery terms. Free, local, no upload, no signup.
+- [vCard (.vcf) Contact File Generator](https://usepoke.vercel.app/t/vcf-contact-generator) — Build a contacts .vcf file to import into any phone — up to hundreds of contacts. Free, local, no upload, no signup.
+- [CSV / Excel to vCard (.vcf) Converter](https://usepoke.vercel.app/t/csv-to-vcf-converter) — Turn a spreadsheet of contacts into a phone-importable vCard file. Free, local, no upload, no signup.
+- [Color Scheme Generator (Palettes from a Base)](https://usepoke.vercel.app/t/color-scheme-generator) — Complementary, analogous, triadic, split and monochromatic palettes with HEX codes. Free, local, no upload, no signup.
+- [Gradient Text CSS Generator](https://usepoke.vercel.app/t/gradient-text-generator) — Copy-paste CSS for text with a gradient fill and live preview. Free, local, no upload, no signup.
+- [Text Shadow CSS Generator](https://usepoke.vercel.app/t/text-shadow-generator) — Design layered text shadows with offset, blur, colour and live preview CSS. Free, local, no upload, no signup.
+- [Text Outline / Stroke CSS Generator](https://usepoke.vercel.app/t/text-stroke-generator) — Outlined headline text with -webkit-text-stroke or layered shadow fallback. Free, local, no upload, no signup.
+- [Meta Tags Generator (SEO + Social)](https://usepoke.vercel.app/t/meta-tag-generator) — Full head block: title, description, canonical, Open Graph, Twitter cards, robots. Free, local, no upload, no signup.
+- [robots.txt Generator](https://usepoke.vercel.app/t/robots-txt-generator) — Allow or block crawlers, add sitemaps and crawl-delay in valid robots.txt syntax. Free, local, no upload, no signup.
+- [XML Sitemap Generator](https://usepoke.vercel.app/t/sitemap-generator) — Turn a list of URLs into a valid sitemap.xml with priority, changefreq and lastmod. Free, local, no upload, no signup.
+- [PWA Web Manifest Generator](https://usepoke.vercel.app/t/web-manifest-generator) — Generate manifest.json for your installable PWA — name, colours, icons, display. Free, local, no upload, no signup.
+- [.htaccess Redirect & Rules Generator](https://usepoke.vercel.app/t/htaccess-generator) — HTTPS redirect, www canonical, custom error pages, gzip and cache headers. Free, local, no upload, no signup.
+- [Nginx Server Block Generator](https://usepoke.vercel.app/t/nginx-config-generator) — A production-ready nginx site config with HTTPS, SPA fallback, gzip and caching. Free, local, no upload, no signup.
+- [ULID Generator](https://usepoke.vercel.app/t/ulid-generator) — Generate sortable ULIDs (timestamp + randomness) — bulk, using Web Crypto. Free, local, no upload, no signup.
+- [Nano ID Generator](https://usepoke.vercel.app/t/nanoid-generator) — URL-safe short IDs in bulk — choose length and alphabet. Free, local, no upload, no signup.
+- [Weekly Timetable Builder](https://usepoke.vercel.app/t/timetable-builder) — Type your classes once — get a clean weekly timetable grid you can print or paste. Free, local, no upload, no signup.
+
+### Health & Fitness — https://usepoke.vercel.app/tools/health (27 tools)
+
+BMI, calories, body fat, water intake, due dates — private on-device wellness math.
+
+- [BMI Calculator](https://usepoke.vercel.app/t/bmi-calculator) — Body Mass Index in kg/cm or lb/ft-in, with WHO and Indian category ranges. Free, local, no upload, no signup.
+- [BMR Calculator (Mifflin-St Jeor)](https://usepoke.vercel.app/t/bmr-calculator) — Basal metabolic rate — calories your body burns at complete rest. Free, local, no upload, no signup.
+- [TDEE Calculator (Daily Calories)](https://usepoke.vercel.app/t/tdee-calculator) — Total daily energy expenditure — what you burn with your lifestyle. Free, local, no upload, no signup.
+- [Calorie Deficit Calculator](https://usepoke.vercel.app/t/calorie-deficit-calculator) — Daily target, weekly pace and date to hit a goal weight. Free, local, no upload, no signup.
+- [Ideal Weight Calculator](https://usepoke.vercel.app/t/ideal-weight-calculator) — Healthy weight range from Robinson, Miller, Devine and the BMI method. Free, local, no upload, no signup.
+- [Body Fat Calculator (US Navy Method)](https://usepoke.vercel.app/t/body-fat-calculator) — Tape-measure body fat % from neck, waist and hip with fitness categories. Free, local, no upload, no signup.
+- [Lean Body Mass Calculator](https://usepoke.vercel.app/t/lean-body-mass-calculator) — Your lean mass and fat mass from height, weight and sex (Boer formula). Free, local, no upload, no signup.
+- [Daily Water Intake Calculator](https://usepoke.vercel.app/t/water-intake-calculator) — How much water you should drink by weight, activity and climate. Free, local, no upload, no signup.
+- [Pregnancy Due Date Calculator](https://usepoke.vercel.app/t/pregnancy-due-date-calculator) — Due date from your last period (Naegele) or conception date — with trimester dates. Free, local, no upload, no signup.
+- [Pregnancy Week Calculator](https://usepoke.vercel.app/t/pregnancy-week-calculator) — How many weeks and days pregnant you are, trimester and days to go. Free, local, no upload, no signup.
+- [Ovulation & Fertile Window Calculator](https://usepoke.vercel.app/t/ovulation-calculator) — Next ovulation date and the 6-day fertile window from your cycle. Free, local, no upload, no signup.
+- [Period & Ovulation Calendar (6 Cycles)](https://usepoke.vercel.app/t/period-tracker) — Predict your next six periods, fertile windows and ovulation days. Free, local, no upload, no signup.
+- [Heart Rate Zones Calculator](https://usepoke.vercel.app/t/heart-rate-zones-calculator) — Max heart rate and training zones (fat burn → VO2 max) by age. Free, local, no upload, no signup.
+- [Running Pace Calculator](https://usepoke.vercel.app/t/running-pace-calculator) — Pace per km/mile from a distance and time — or finish time from a pace. Free, local, no upload, no signup.
+- [Race Time Predictor (Riegel Formula)](https://usepoke.vercel.app/t/race-time-predictor) — Predict 5K, 10K, half and full marathon times from a known race. Free, local, no upload, no signup.
+- [Macro Calculator (Protein / Carbs / Fat)](https://usepoke.vercel.app/t/macros-calculator) — Split your daily calories into grams of protein, carbs and fat. Free, local, no upload, no signup.
+- [Protein Intake Calculator](https://usepoke.vercel.app/t/protein-intake-calculator) — Daily protein target by bodyweight, goal and training level. Free, local, no upload, no signup.
+- [Calories Burned Calculator (MET)](https://usepoke.vercel.app/t/calories-burned-calculator) — Calories burned by activity from MET values, weight and duration. Free, local, no upload, no signup.
+- [Steps to Distance & Calories](https://usepoke.vercel.app/t/step-to-distance-calculator) — Convert steps to km/miles, time and calories burned by stride length. Free, local, no upload, no signup.
+- [Sleep Debt Calculator](https://usepoke.vercel.app/t/sleep-debt-calculator) — How many hours of sleep you owe from a week of short nights. Free, local, no upload, no signup.
+- [Blood Alcohol Content (BAC) Estimator](https://usepoke.vercel.app/t/bac-calculator) — Widmark BAC estimate from drinks, weight, sex and elapsed time. Free, local, no upload, no signup.
+- [Blood Pressure Category Checker](https://usepoke.vercel.app/t/blood-pressure-checker) — Classify a systolic/diastolic reading using ACC/AHA and WHO limits. Free, local, no upload, no signup.
+- [A1C to Average Glucose Converter](https://usepoke.vercel.app/t/a1c-calculator) — Convert HbA1c % to estimated average glucose (eAG) mg/dL and mmol/L. Free, local, no upload, no signup.
+- [Waist-to-Hip Ratio Calculator](https://usepoke.vercel.app/t/waist-hip-ratio-calculator) — WHR and waist-to-height ratio — quick central-obesity risk checks. Free, local, no upload, no signup.
+- [Caffeine Intake & Cut-off Calculator](https://usepoke.vercel.app/t/caffeine-calculator) — Daily caffeine from your cups and the last time to drink it before bed. Free, local, no upload, no signup.
+- [Smoking Cost Calculator](https://usepoke.vercel.app/t/smoking-cost-calculator) — What smoking costs per year, decade and by retirement — and life regained. Free, local, no upload, no signup.
+- [Air Quality (AQI) Checker](https://usepoke.vercel.app/t/air-quality-check) — Live PM2.5, PM10 and European AQI for any city — free Open-Meteo data. No signup, works in your browser. (Live lookup: needs internet; only typed text is sent.)
+
+## Guides
+
+### How to compress a PDF without uploading it
+URL: https://usepoke.vercel.app/guides/how-to-compress-pdf-without-uploading
+Updated: 2026-12-18 · 5 min read · PDF
+
+Most PDF compressors ask you to upload a confidential contract, invoice or ID scan to a server you have never heard of. You do not need to. Modern browsers can re-render and repack PDF files on your own device in seconds — here is how to do it well.
+
+Tools used: Compress PDF (https://usepoke.vercel.app/t/compress-pdf), PDF to JPG (https://usepoke.vercel.app/t/pdf-to-jpg), JPG to PDF (https://usepoke.vercel.app/t/jpg-to-pdf), PDF Inspector (https://usepoke.vercel.app/t/pdf-info), Merge PDF (https://usepoke.vercel.app/t/merge-pdf)
+
+**Is there a file-size limit when compressing a PDF locally?** There is no server limit because nothing is uploaded. The practical limit is your device's memory — usually around 1–2 GB per tab, though very large files take longer to render.
+
+**Will compressing a PDF reduce its quality?** If you re-render pages to images, some sharpness is traded for size — choose the highest quality setting for legal or print documents. Text-heavy PDFs can often be slimmed without visible loss by removing pages you do not need.
+
+**Can I compress a password-protected PDF?** Remove the password first with Unlock PDF in your browser, then compress the unlocked copy. Poke never uploads either file.
+
+### Convert HEIC to JPG on Windows, Mac or phone — free and offline
+URL: https://usepoke.vercel.app/guides/convert-heic-to-jpg-on-windows-and-mac
+Updated: 2026-12-18 · 5 min read · Images
+
+If someone sent you photos from an iPhone and your PC shows a blank icon, the files are probably HEIC. Windows does not open HEIC out of the box without an extra codec, and plenty of older apps refuse it. Converting to JPG takes seconds — and you can do it without sending personal photos to a random converter site.
+
+Tools used: HEIC to JPG (https://usepoke.vercel.app/t/heic-to-jpg), Compress Image (https://usepoke.vercel.app/t/compress-image), Resize Image (https://usepoke.vercel.app/t/resize-image), Convert to WebP (https://usepoke.vercel.app/t/to-webp), Remove EXIF Metadata (https://usepoke.vercel.app/t/strip-exif)
+
+**Is HEIC to JPG conversion lossy?** HEIC is already compressed, so converting to JPEG re-encodes the pixels once. At high quality settings the difference is not visible in normal viewing or printing.
+
+**Does this work on Windows without installing anything?** Yes. Open Poke in Chrome, Edge or Firefox on Windows, drop the HEIC files and download the JPGs. No codec pack or app install is required.
+
+**Why is my converted JPG larger than the HEIC?** HEIC is a more efficient codec than JPEG, so the same picture usually takes more space as JPG. Run the JPG through Compress Image or Resize Image if you need a smaller file.
+
+### Merge, split and reorder PDFs locally in your browser
+URL: https://usepoke.vercel.app/guides/merge-split-reorder-pdf-in-browser
+Updated: 2026-12-18 · 5 min read · PDF
+
+Assembling a PDF used to mean either a paid desktop app or uploading all your documents to a website. Neither is necessary: merging, splitting and rearranging pages are simple file operations your browser can handle locally in moments.
+
+Tools used: Merge PDF (https://usepoke.vercel.app/t/merge-pdf), Split PDF (https://usepoke.vercel.app/t/split-pdf), PDF Page Reorder & Reverse (https://usepoke.vercel.app/t/pdf-reorder-pages), Delete PDF Pages (https://usepoke.vercel.app/t/pdf-delete-pages), Rotate PDF (https://usepoke.vercel.app/t/rotate-pdf), Add Page Numbers to PDF (https://usepoke.vercel.app/t/pdf-page-numbers)
+
+**How many PDFs can I merge at once?** Poke lets you add up to 50 files per merge in a single pass, and you can repeat the process if you need to combine even more. The real limit is your device's memory.
+
+**Can I merge an encrypted PDF?** Unlock it first with Unlock PDF (you will need the password, of course), then merge the unlocked copy with the rest.
+
+**Does merging recompress the pages?** No. Merging copies the original page streams into a new file, so existing quality and selectable text are preserved.
+
+### Remove EXIF and GPS data from photos before sharing
+URL: https://usepoke.vercel.app/guides/remove-exif-gps-data-from-photos
+Updated: 2026-12-18 · 4 min read · Images
+
+A photo is more than pixels. Hidden inside most phone pictures is a block of metadata called EXIF: the camera model, the exact date and time, and often the latitude and longitude where you stood. Sharing that publicly can reveal your home, workplace or school without you realising.
+
+Tools used: Remove EXIF Metadata (https://usepoke.vercel.app/t/strip-exif), Image Metadata Viewer (https://usepoke.vercel.app/t/image-metadata-viewer), Compress Image (https://usepoke.vercel.app/t/compress-image), Resize Image (https://usepoke.vercel.app/t/resize-image), PDF Metadata Editor (Title, Author, Subject) (https://usepoke.vercel.app/t/pdf-metadata-editor)
+
+**Does removing EXIF reduce image quality?** No. Poke rebuilds the file without the metadata blocks; the actual image pixels are not resized or degraded.
+
+**Are photos uploaded when I check or strip metadata?** Never. Both the viewer and the stripper run entirely in your browser tab, so the file stays on your device.
+
+**Which is safer for social media — JPG or PNG?** Both can carry metadata; PNGs have fewer standard GPS fields but can contain text chunks. Strip metadata on whichever format you use, especially before sharing files as email attachments or downloads.
+
+### Convert Word, Excel and Markdown to PDF without Office
+URL: https://usepoke.vercel.app/guides/convert-word-excel-and-markdown-to-pdf-offline
+Updated: 2026-12-18 · 5 min read · Documents
+
+You should not need a Microsoft 365 subscription — or an upload to an unknown converter — to turn a draft into a PDF. Your browser can read Office files, typeset them and save a PDF entirely on your device, which makes it safe for contracts, client reports and unpublished writing.
+
+Tools used: Word to PDF (https://usepoke.vercel.app/t/docx-to-pdf), Word to PDF (DOC / DOCX) (https://usepoke.vercel.app/t/word-to-pdf), Markdown to PDF (https://usepoke.vercel.app/t/markdown-to-pdf), HTML to PDF (https://usepoke.vercel.app/t/html-to-pdf), Excel to CSV (https://usepoke.vercel.app/t/xlsx-to-csv), CSV to Excel (https://usepoke.vercel.app/t/csv-to-xlsx)
+
+**Do I need Microsoft Office or LibreOffice installed?** No. Poke reads .docx and .xlsx files with local JavaScript parsers inside the browser, so no desktop software is required.
+
+**Will my document's exact fonts and page breaks match Word?** Not always. Poke typesets the content with clean heading and paragraph styles using fonts available in the browser; complex floating layouts may differ slightly. Review the result before sending.
+
+**Is there a page or size limit?** There is no fixed cap. Normal letters, reports and theses convert quickly; extremely large documents are limited only by your device's memory.
+
+### Format, validate and convert JSON, CSV and YAML privately
+URL: https://usepoke.vercel.app/guides/format-validate-convert-json-csv-yaml-privately
+Updated: 2026-12-18 · 5 min read · Data
+
+API responses, config files and database exports are among the most sensitive things people paste into online formatters. They can contain access tokens, customer rows or internal hostnames. Poke's data tools parse everything with local JavaScript in your tab — so you can tidy messy data without it leaving your machine.
+
+Tools used: JSON Formatter & Validator (https://usepoke.vercel.app/t/json-formatter), JSON Validator (https://usepoke.vercel.app/t/json-validator), JSON to CSV (https://usepoke.vercel.app/t/json-to-csv), CSV to JSON (https://usepoke.vercel.app/t/csv-to-json), JSON to YAML (https://usepoke.vercel.app/t/json-to-yaml), YAML to JSON (https://usepoke.vercel.app/t/yaml-to-json), JSON to TypeScript / Go Types (https://usepoke.vercel.app/t/json-to-typescript), JSON Diff (Deep Compare) (https://usepoke.vercel.app/t/json-diff)
+
+**Is my JSON or CSV uploaded anywhere?** No. Parsing, formatting and conversion all happen with local JavaScript inside your browser tab. There is no server component.
+
+**Can these tools handle large files?** Files of a few megabytes are usually instant. Very large datasets depend on your device's RAM; close extra tabs if a conversion feels slow.
+
+**Which tools convert between JSON and YAML?** Use JSON to YAML to go one way and YAML to JSON to go the other. Both accept pasted text or a dropped .json/.yaml file.
+
+### Install Poke as an offline app on desktop, Android and iPhone
+URL: https://usepoke.vercel.app/guides/install-poke-as-an-offline-app
+Updated: 2026-12-18 · 4 min read · Guide
+
+Poke is a progressive web app. Installed, it looks and behaves like a native app — its own icon, a full-screen window, and instant access to your recent and favourite tools even when you are offline. No app store, no account, no 100 MB download.
+
+Tools used: Compress PDF (https://usepoke.vercel.app/t/compress-pdf), Compress Image (https://usepoke.vercel.app/t/compress-image), Merge PDF (https://usepoke.vercel.app/t/merge-pdf), QR Code Generator (https://usepoke.vercel.app/t/qr-code-generator), Password Generator (https://usepoke.vercel.app/t/password-generator)
+
+**Does installing use much storage?** The app shell is a couple of megabytes. Tool engines are cached only when you use them, so a fresh install stays light until you run heavy tools like OCR or font conversion.
+
+**Do installed tools work in airplane mode?** Yes. Open Poke once online so the shell and the tool chunks load, then go offline. Everything except the clearly labelled live-lookup tools (weather, currency, DNS and similar) keeps working.
+
+**How do I uninstall it?** Remove it like any app: long-press the icon on Android/iOS, or use the browser's app settings on desktop. Your favourites and drafts live only in that browser profile and are cleared with site data.
+
+### Create QR codes for Wi-Fi, links and contacts — no tracking
+URL: https://usepoke.vercel.app/guides/create-qr-codes-for-wifi-links-and-contacts
+Updated: 2026-12-18 · 4 min read · Utility
+
+Most “free QR code” generators create a redirect link on their own server: your code points at their domain, can expire, and tracks every scan. Poke generates the actual QR bitmap in your browser, so the code encodes your destination directly and works forever — even offline.
+
+Tools used: QR Code Generator (https://usepoke.vercel.app/t/qr-code-generator), QR Code Reader (https://usepoke.vercel.app/t/qr-code-reader), Wi-Fi QR Code Generator (https://usepoke.vercel.app/t/wifi-qr-code-generator), vCard (Contact) QR Code Generator (https://usepoke.vercel.app/t/vcard-qr-code-generator), Barcode Reader (https://usepoke.vercel.app/t/barcode-read)
+
+**Do Poke QR codes expire?** Never. The content is encoded directly in the code — there is no redirect service involved, so there is nothing to expire.
+
+**Can I use the QR codes commercially?** Yes. The codes you generate are yours to use on products, menus, posters, packaging and client work with no attribution or watermark.
+
+**What error correction level should I choose?** Medium (M) is a good default for screens. Use High (H) if the code may get dirty, printed small or placed over a busy background — at the cost of a denser pattern.

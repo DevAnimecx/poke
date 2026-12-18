@@ -3,7 +3,7 @@
  * Looks at the *shape* of the text (JSON? CSV? URL? code? prose?) and returns
  * the text-mode tools that actually fit — most useful first.
  */
-import { TOOLS, type ToolMeta } from '$lib/meta';
+import { TOOLS, type ToolIndexEntry } from '$lib/meta';
 
 export interface TextKind {
 	id: string;
@@ -12,11 +12,11 @@ export interface TextKind {
 	tools: string[];
 }
 
-const pick = (slugs: string[]): ToolMeta[] =>
-	slugs.map((s) => TOOLS.find((t) => t.slug === s)).filter((t): t is ToolMeta => Boolean(t));
+const pick = (slugs: string[]): ToolIndexEntry[] =>
+	slugs.map((s) => TOOLS.find((t) => t.slug === s)).filter((t): t is ToolIndexEntry => Boolean(t));
 
 /** Classify pasted text and rank the best-fitting tools for it. */
-export function suggestForText(raw: string): { kind: TextKind; tools: ToolMeta[] } {
+export function suggestForText(raw: string): { kind: TextKind; tools: ToolIndexEntry[] } {
 	const text = raw.trim();
 	const firstLine = text.split(/\r?\n/)[0] ?? '';
 	const lines = text.split(/\r?\n/).filter(Boolean);

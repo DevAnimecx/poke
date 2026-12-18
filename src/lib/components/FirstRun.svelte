@@ -50,13 +50,13 @@
 {#if step >= 0 && step < STEPS.length}
 	{@const s = STEPS[step]}
 	<div class="pointer-events-none fixed inset-x-3 bottom-[88px] z-[65] flex justify-center lg:inset-x-auto lg:bottom-6 lg:right-6 lg:justify-end" role="dialog" aria-label="Welcome tour" aria-live="polite">
-		<div class="fade-up pointer-events-auto relative w-full max-w-[324px] rounded-[22px] border-[1.5px] p-4 pr-9" style="border-color: var(--ink); background: var(--surface); box-shadow: var(--shadow-hard), 0 24px 48px -24px rgba(0,0,0,.35); {leaving ? 'opacity: 0; transform: translateY(8px); transition: opacity 160ms ease-out, transform 160ms ease-out;' : ''}">
+		<div class="fade-up pointer-events-auto relative w-full max-w-[324px] rounded-[22px] border p-4 pr-9" style="border-color: var(--border); background: var(--surface); box-shadow: var(--shadow-pop); {leaving ? 'opacity: 0; transform: translateY(8px); transition: opacity 160ms ease-out, transform 160ms ease-out;' : ''}">
 			<button onclick={done} class="absolute right-2.5 top-2.5 grid h-7 w-7 place-items-center rounded-full transition-colors hover:bg-[var(--surface-2)]" aria-label="Close tour"><Icon name="x" size={13} /></button>
 			<div class="flex items-start gap-3">
 				<span class="tile-ink grid h-10 w-10 shrink-0 place-items-center pastel-sky" style="border-radius: 13px; color: var(--ink)"><Icon name={s.icon} size={19} /></span>
 				<div class="min-w-0 flex-1">
 					<p class="text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--accent-strong)">Quick tour · {step + 1} of {STEPS.length}</p>
-					<p class="mt-0.5 text-sm font-bold leading-snug" style="color: var(--ink)">{s.title}</p>
+					<p class="mt-0.5 text-sm font-semibold leading-snug" style="color: var(--ink)">{s.title}</p>
 					<p class="mt-1 text-xs leading-relaxed muted">{s.body}</p>
 				</div>
 			</div>
@@ -65,7 +65,7 @@
 				<button class="btn btn-ghost !min-h-8 !px-2.5 !text-xs" onclick={done}>Skip</button>
 				<span class="ml-auto flex gap-1" aria-hidden="true">
 					{#each STEPS as _, i}
-						<span class="h-1.5 rounded-full transition-all" style="width: {i === step ? '14px' : '6px'}; background: {i === step ? 'var(--ink)' : 'var(--border)'}"></span>
+						<span class="h-1.5 rounded-full transition-all" style="width: {i === step ? '14px' : '6px'}; background: {i === step ? 'var(--accent)' : 'var(--border)'}"></span>
 					{/each}
 				</span>
 			</div>

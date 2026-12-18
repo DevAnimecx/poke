@@ -6,6 +6,10 @@ node_modules/
 build/
 vite.config.ts.timestamp-*
 
+# generated OG share cards + PWA screenshots (built by scripts/gen-og.mjs during prebuild)
+static/og/
+static/screenshots/
+
 # local / OS / editor files
 .DS_Store
 Thumbs.db

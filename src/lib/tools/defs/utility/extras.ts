@@ -149,38 +149,85 @@ export const barcodeRead = defineTool({
 	name: 'Barcode Reader',
 	category: 'utility',
 	tagline: 'Read EAN/UPC/Code-128 barcodes from images',
-	description: 'Scan barcodes from images in your browser. Supports EAN, UPC, Code-128 and more — nothing is uploaded.',
-	answer: "Poke's Barcode Reader scans product barcodes (EAN, UPC, Code-128 and other common symbologies) from an image using your browser's built-in BarcodeDetector where available, with a QR fallback. Nothing is uploaded — free.",
+	description: 'Scan barcodes from images in your browser. Reads EAN, UPC, Code-128, Code-39, QR and more — nothing is uploaded.',
+	answer: "Poke's Barcode Reader scans product barcodes (EAN, UPC, Code-128, Code-39, ITF, Codabar), QR codes and more from an image entirely in your browser. It uses the browser's built-in BarcodeDetector where available, with a bundled ZXing decoder as a local fallback so it works in every browser. Nothing is uploaded — free.",
 	keywords: ['barcode reader', 'scan barcode from image', 'barcode scanner online', 'ean upc reader'],
 	input: { accept: 'image/*', label: 'Drop an image containing a barcode' },
 	related: ['qr-code-reader', 'qr-code-generator', 'file-info', 'image-to-text'],
-	faq: [{ q: 'Which browsers support barcode detection?', a: 'Chrome and Edge on desktop and Android expose the native BarcodeDetector API. In other browsers, Poke scans for QR codes as a fallback and will tell you if native scanning is unavailable.' }],
+	faq: [{ q: 'Which barcode formats are supported?', a: 'EAN-8, EAN-13, UPC-A, UPC-E, Code 128, Code 39, Code 93, ITF, Codabar, QR, Data Matrix, PDF417 and Aztec. Chrome and Edge on desktop and Android use the native BarcodeDetector API; every other browser uses the bundled local ZXing decoder.' }],
 	async run({ file, onProgress }) {
 		const { decodeImage } = await import('$lib/utils/images');
 		const { source, width, height } = await decodeImage(file, file.name);
-		const BD = (window as any).BarcodeDetector;
+		const BD = (typeof window !== 'undefined' ? (window as any).BarcodeDetector : null);
 		if (BD) {
 			try {
+				onProgress(35, 'Scanning with the browser barcode detector…');
 				const detector = new BD();
 				const results = await detector.detect(source);
 				if (results.length) {
 					const out = results.map((r: any) => `${r.format}: ${r.rawValue}`).join('\n');
 					return { text: out, stats: results.map((r: any) => ({ label: r.format, value: r.rawValue })) };
 				}
-			} catch {}
+			} catch { /* fall through to the local ZXing decoder */ }
 		}
-		// fallback: QR
+		// Local fallback (all browsers): ZXing decodes 1D product codes, Code-128/39/93, ITF, QR, Data Matrix, PDF417 and Aztec.
 		try {
-			const jsQR = (await import('jsqr')).default as any;
+			onProgress(55, 'Scanning with the local barcode decoder…');
+			const { MultiFormatReader, BarcodeFormat, DecodeHintType, RGBLuminanceSource, BinaryBitmap, HybridBinarizer } = await import('@zxing/library');
+			const formats = [
+				BarcodeFormat.EAN_13, BarcodeFormat.EAN_8, BarcodeFormat.UPC_A, BarcodeFormat.UPC_E,
+				BarcodeFormat.CODE_128, BarcodeFormat.CODE_39, BarcodeFormat.CODE_93, BarcodeFormat.ITF,
+				BarcodeFormat.CODABAR, BarcodeFormat.QR_CODE, BarcodeFormat.DATA_MATRIX,
+				BarcodeFormat.PDF_417, BarcodeFormat.AZTEC
+			];
+			const hints = new Map();
+			hints.set(DecodeHintType.POSSIBLE_FORMATS, formats);
+			hints.set(DecodeHintType.TRY_HARDER, true);
+			const reader = new MultiFormatReader();
+			reader.setHints(hints as any);
 			const canvas = document.createElement('canvas');
-			canvas.width = Math.min(width, 1400); canvas.height = Math.round((height / width) * canvas.width);
 			const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
-			ctx.drawImage(source as CanvasImageSource, 0, 0, canvas.width, canvas.height);
-			const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
-			const code = jsQR(img.data, img.width, img.height);
-			if (code?.data) return { text: code.data, stats: [{ label: 'QR', value: code.data }] };
-		} catch {}
-		throw new Error(BD ? 'No barcode found in this image. Crop tightly around the barcode and try again.' : 'Your browser does not support native barcode detection (try Chrome or Edge). Poke also found no QR code in this image.');
+			const tryDecode = (src: CanvasImageSource, sw: number, sh: number, dw: number, dh: number, rotate: boolean): { text: string; format: string } | null => {
+				canvas.width = rotate ? dh : dw;
+				canvas.height = rotate ? dw : dh;
+				ctx.save();
+				ctx.translate(canvas.width / 2, canvas.height / 2);
+				if (rotate) ctx.rotate(Math.PI / 2);
+				ctx.drawImage(src, 0, 0, sw, sh, -dw / 2, -dh / 2, dw, dh);
+				ctx.restore();
+				const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+				const { data, width: cw, height: ch } = img;
+				const gray = new Uint8ClampedArray(cw * ch);
+				for (let i = 0, j = 0; j < gray.length; i += 4, j++) gray[j] = (data[i] * 77 + data[i + 1] * 150 + data[i + 2] * 29) >> 8;
+				try {
+					const luminance = new RGBLuminanceSource(gray, cw, ch);
+					const bitmap = new BinaryBitmap(new HybridBinarizer(luminance));
+					const res = reader.decode(bitmap);
+					const format = String((BarcodeFormat as any)[res.getBarcodeFormat()] ?? 'Barcode').replace(/_/g, ' ');
+					return { text: String(res.getText()), format };
+				} catch { return null; }
+			};
+			const maxSide = 1800;
+			const scale = Math.min(1, maxSide / Math.max(width, height));
+			const w = Math.max(1, Math.round(width * scale)), h = Math.max(1, Math.round(height * scale));
+			const src = source as CanvasImageSource;
+			for (const rotate of [false, true]) {
+				const hit = tryDecode(src, width, height, w, h, rotate);
+				if (hit) return { text: `${hit.format}: ${hit.text}`, stats: [{ label: 'Format', value: hit.format }, { label: 'Decoded value', value: hit.text }] };
+			}
+			// Second pass: upscale the centre 70% of the image — helps small or off-centre barcodes.
+			const cropW = Math.max(1, Math.round(width * 0.7)), cropH = Math.max(1, Math.round(height * 0.7));
+			const crop = document.createElement('canvas');
+			crop.width = cropW; crop.height = cropH;
+			crop.getContext('2d')!.drawImage(src, Math.round((width - cropW) / 2), Math.round((height - cropH) / 2), cropW, cropH, 0, 0, cropW, cropH);
+			const up = Math.min(2.5, maxSide / Math.max(cropW, cropH));
+			const uw = Math.max(1, Math.round(cropW * up)), uh = Math.max(1, Math.round(cropH * up));
+			for (const rotate of [false, true]) {
+				const hit = tryDecode(crop, cropW, cropH, uw, uh, rotate);
+				if (hit) return { text: `${hit.format}: ${hit.text}`, stats: [{ label: 'Format', value: hit.format }, { label: 'Decoded value', value: hit.text }] };
+			}
+		} catch { /* report the friendly error below */ }
+		throw new Error('No barcode found in this image. Crop tightly around the barcode, keep it sharp and try again.');
 	}
 });
 

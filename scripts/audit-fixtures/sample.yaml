@@ -1,0 +1,5 @@
+name: poke
+features:
+  - local
+  - fast
+enabled: true

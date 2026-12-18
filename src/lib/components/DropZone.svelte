@@ -71,13 +71,13 @@
 	ondrop={onDrop}
 >
 	<input bind:this={inputEl} type="file" class="sr-only" {accept} {multiple} tabindex="-1" aria-hidden="true" onchange={(e) => { emit(e.currentTarget.files); e.currentTarget.value = ''; }} />
-	<div class="dropzone-inner flex flex-col items-center justify-center gap-4 rounded-[30px] border-2 border-dashed text-center transition-all {compact ? 'px-4 py-9' : 'px-6 py-16 sm:py-20'}" style="border-color: color-mix(in srgb, var(--ink) 55%, transparent); background: var(--surface)">
-		<div class="tile-ink grid {compact ? 'h-12 w-12' : 'h-[64px] w-[64px]'} place-items-center pastel-lilac" style="border-radius: {compact ? '14px' : '20px'}; color: var(--ink)">
+	<div class="dropzone-inner flex flex-col items-center justify-center gap-4 text-center transition-all {compact ? 'rounded-[22px] border border-dashed px-4 py-9' : 'rounded-[30px] border-2 border-dashed px-6 py-14 sm:py-16'}" style="border-color: color-mix(in srgb, var(--accent) 32%, var(--border-strong)); background: linear-gradient(180deg, var(--surface) 0%, color-mix(in srgb, var(--accent-soft) 36%, var(--surface)) 100%); box-shadow: var(--shadow-card)">
+		<div class="grid place-items-center {compact ? 'h-12 w-12' : 'h-[68px] w-[68px]'} rounded-[20px] text-white" style="background: linear-gradient(145deg, var(--accent) 0%, var(--accent-strong) 100%); box-shadow: 0 14px 28px -12px color-mix(in srgb, var(--accent) 75%, transparent)">
 			<Icon name="upload" size={compact ? 22 : 28} />
 		</div>
 		<div>
-			<p class="font-bold {compact ? 'text-base' : 'text-2xl sm:text-3xl'}" style="color: var(--ink); font-family: var(--font-display)" >{dragging ? 'Release to drop' : label}</p>
-			<p class="muted mt-1.5 text-sm">{hint}</p>
+			<p class="font-semibold {compact ? 'text-lg' : 'text-2xl sm:text-[2rem]'}" style="color: var(--ink); font-family: var(--font-display); letter-spacing: -0.02em">{dragging ? 'Release to drop' : label}</p>
+			{#if hint}<p class="muted mx-auto mt-1.5 max-w-md text-sm">{hint}</p>{/if}
 		</div>
 		{#if !compact}
 			<span class="btn btn-cyan pointer-events-none px-7" aria-hidden="true">

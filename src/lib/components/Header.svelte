@@ -50,67 +50,74 @@
 	const links = [
 		{ href: '/tools', label: 'All tools' },
 		{ href: '/pipeline', label: 'Pipeline' },
+		{ href: '/guides', label: 'Guides' },
 		{ href: '/about', label: 'Privacy' }
 	];
-	const isActive = (href: string) => (href === '/tools' ? page.url.pathname === '/tools' || page.url.pathname.startsWith('/tools/') || page.url.pathname.startsWith('/t/') : page.url.pathname === href);
+	const isActive = (href: string) =>
+		href === '/tools'
+			? page.url.pathname === '/tools' || page.url.pathname.startsWith('/tools/') || page.url.pathname.startsWith('/t/')
+			: href === '/guides'
+				? page.url.pathname.startsWith('/guides') || page.url.pathname === '/faq'
+				: page.url.pathname === href;
 </script>
 
-<header class="sticky top-0 z-50 border-b" style="background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-color: color-mix(in srgb, var(--ink) 9%, transparent)">
+<header class="sticky top-0 z-50 border-b" style="background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(1.4) blur(14px); border-color: color-mix(in srgb, var(--ink) 8%, transparent)">
 	<div class="mx-auto grid h-[72px] max-w-6xl grid-cols-[1fr_auto] items-center gap-3 px-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr]">
 		<!-- Logo -->
-		<a href="/" class="flex w-fit shrink-0 items-center gap-2 text-[21px] font-extrabold tracking-tight" aria-label="Poke home" style:font-family="var(--font-display)">
-			<span class="tile-ink h-9 w-9 pastel-lilac text-[color:var(--ink)]" aria-hidden="true" style:border-radius="12px">
+		<a href="/" class="flex w-fit shrink-0 items-center gap-2.5 text-[22px] font-bold tracking-tight" aria-label="Poke home" style:font-family="var(--font-display)">
+			<span class="grid h-9 w-9 place-items-center rounded-[12px] text-white" style="background: linear-gradient(145deg, var(--accent) 0%, var(--accent-strong) 100%); box-shadow: 0 8px 16px -8px color-mix(in srgb, var(--accent) 80%, transparent), 0 1px 0 rgba(255,255,255,.35) inset" aria-hidden="true">
 				<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
 			</span>
 			<span style:color="var(--ink)">Poke</span>
+			<span class="mt-0.5 hidden rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wide sm:inline" style="background: var(--accent-soft); color: var(--accent-strong)">{allToolCount} tools</span>
 		</a>
 
 		<!-- Center pill nav (lg+) -->
-		<nav class="hidden items-center gap-0.5 justify-self-center rounded-full border-[1.5px] py-1.5 pl-2 pr-1.5 lg:flex" style="border-color: var(--ink); background: var(--surface); box-shadow: var(--shadow-card)" aria-label="Main">
+		<nav class="hidden items-center gap-0.5 justify-self-center rounded-full border p-1.5 lg:flex" style="border-color: var(--border); background: color-mix(in srgb, var(--surface) 88%, transparent); box-shadow: var(--shadow-card)" aria-label="Main">
 			{#each links as l}
 				{@const active = isActive(l.href)}
-				<a href={l.href} aria-current={active ? 'page' : undefined} class="rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors hover:bg-[var(--surface-2)] xl:px-3.5 xl:text-sm" style:color={active ? 'var(--ink)' : 'var(--muted)'} style:background={active ? 'var(--surface-2)' : 'transparent'}>{l.label}</a>
+				<a href={l.href} aria-current={active ? 'page' : undefined} class="rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors hover:text-[color:var(--ink)] xl:px-4" style:color={active ? 'var(--ink)' : 'var(--muted)'} style:background={active ? 'var(--surface-2)' : 'transparent'}>{l.label}</a>
 			{/each}
 			<a href="/tools" class="btn btn-primary ml-1.5 !min-h-9 !px-4 !text-[13px]">Try now</a>
 		</nav>
 
 		<div class="flex items-center gap-2 justify-self-end">
 			{#if onSearch}
-				<button onclick={onSearch} class="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border-[1.5px] px-3.5 py-2 text-sm muted transition-colors hover:border-[color:var(--ink)] hover:text-[color:var(--ink)]" style="border-color: var(--border); background: var(--surface); box-shadow: var(--shadow-card)" aria-label="Search tools" aria-keyshortcuts="Control+K">
+				<button onclick={onSearch} class="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-2 text-sm muted transition-all hover:text-[color:var(--ink)]" style="border-color: var(--border); background: var(--surface); box-shadow: var(--shadow-xs)" aria-label="Search tools" aria-keyshortcuts="Control+K">
 					<Icon name="search" size={15} />
 					<span class="hidden xl:inline">Search {allToolCount} tools…</span>
-					<kbd class="hidden rounded-md border px-1.5 py-0.5 text-[10px] xl:inline" style="border-color: var(--border); background: var(--surface-2)">Ctrl K</kbd>
+					<kbd class="hidden rounded-md border px-1.5 py-0.5 text-[10px] font-semibold xl:inline" style="border-color: var(--border); background: var(--surface-2); color: var(--muted)">Ctrl K</kbd>
 				</button>
 			{/if}
 
 			{#if !pwa.installed}
-				<button onclick={quickInstall} class="hidden items-center gap-1.5 rounded-full border-[1.5px] px-3.5 py-2 text-xs font-bold transition-transform hover:-translate-y-0.5 sm:flex" style="border-color: var(--ink); background: var(--accent); color: #0c1c22; box-shadow: 2px 3px 0 0 var(--ink)" aria-label="Install Poke app">
+				<button onclick={quickInstall} class="hidden items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all hover:-translate-y-px sm:flex" style="border-color: color-mix(in srgb, var(--accent) 28%, var(--border)); background: var(--accent-soft); color: var(--accent-strong)" aria-label="Install Poke app">
 					<Icon name="install" size={14} /> <span>Install</span>
 				</button>
 			{/if}
 
 			<!-- Light / Dark segmented pill -->
-			<div class="flex items-center rounded-full border-[1.5px] p-1" style="border-color: var(--border); background: var(--surface); box-shadow: var(--shadow-card)" role="group" aria-label="Colour theme">
-				<button onclick={() => setTheme(false)} class="flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-bold transition-all" class:text-[color:var(--bg)]={!theme.dark} class:muted={theme.dark} style:background={!theme.dark ? 'var(--ink)' : 'transparent'} aria-label="Switch to light mode" aria-pressed={!theme.dark}>
+			<div class="flex items-center rounded-full border p-1" style="border-color: var(--border); background: var(--surface); box-shadow: var(--shadow-xs)" role="group" aria-label="Colour theme">
+				<button onclick={() => setTheme(false)} class="flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition-all" class:text-[color:var(--bg)]={!theme.dark} class:muted={theme.dark} style:background={!theme.dark ? 'var(--ink)' : 'transparent'} aria-label="Switch to light mode" aria-pressed={!theme.dark}>
 					<Icon name="sun" size={13} /> <span class="hidden sm:inline">Light</span>
 				</button>
-				<button onclick={() => setTheme(true)} class="flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-bold transition-all" class:text-[color:var(--bg)]={theme.dark} class:muted={!theme.dark} style:background={theme.dark ? 'var(--ink)' : 'transparent'} aria-label="Switch to dark mode" aria-pressed={theme.dark}>
+				<button onclick={() => setTheme(true)} class="flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition-all" class:text-[color:var(--bg)]={theme.dark} class:muted={!theme.dark} style:background={theme.dark ? 'var(--ink)' : 'transparent'} aria-label="Switch to dark mode" aria-pressed={theme.dark}>
 					<Icon name="moon" size={13} /> <span class="hidden sm:inline">Dark</span>
 				</button>
 			</div>
 
 			<span class="lg:hidden">
-				<button bind:this={toggleEl} onclick={() => (menuOpen = !menuOpen)} class="tile-ink grid h-10 w-10 place-items-center" style="background: var(--surface); color: var(--ink); border-radius: 14px" aria-label="Menu" aria-expanded={menuOpen} aria-controls="mobile-menu">
+				<button bind:this={toggleEl} onclick={() => (menuOpen = !menuOpen)} class="grid h-10 w-10 place-items-center rounded-[13px] border transition-colors" style="background: var(--surface); border-color: var(--border); color: var(--ink)" aria-label="Menu" aria-expanded={menuOpen} aria-controls="mobile-menu">
 					<Icon name={menuOpen ? 'x' : 'menu'} size={18} />
 				</button>
 			</span>
 		</div>
 	</div>
 	{#if menuOpen}
-		<div bind:this={menuEl} id="mobile-menu" class="fade-up relative z-50 mx-4 mb-3 rounded-2xl border-[1.5px] p-2 lg:hidden" style="border-color: var(--ink); background: var(--surface); box-shadow: var(--shadow-hard)">
+		<div bind:this={menuEl} id="mobile-menu" class="fade-up relative z-50 mx-4 mb-3 rounded-[22px] border p-2 lg:hidden" style="border-color: var(--border); background: var(--surface); box-shadow: var(--shadow-pop)">
 			{#each links as l}
 				{@const active = isActive(l.href)}
-				<a href={l.href} onclick={() => (menuOpen = false)} class="flex items-center justify-between rounded-xl px-3 py-3 text-sm font-semibold transition-colors hover:bg-[var(--surface-2)]" style:background={active ? 'var(--surface-2)' : 'transparent'} style:color={active ? 'var(--ink)' : 'var(--text)'} aria-current={active ? 'page' : undefined}>
+				<a href={l.href} onclick={() => (menuOpen = false)} class="flex items-center justify-between rounded-2xl px-3.5 py-3 text-sm font-semibold transition-colors hover:bg-[var(--surface-2)]" style:background={active ? 'var(--surface-2)' : 'transparent'} style:color={active ? 'var(--ink)' : 'var(--text)'} aria-current={active ? 'page' : undefined}>
 					{l.label}
 					<Icon name="arrow-right" size={14} class="muted" />
 				</a>

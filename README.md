@@ -4,6 +4,8 @@
 
 **Live site:** https://usepoke.vercel.app — static export deployed on Vercel.
 
+> **v1.6:** **Premium redesign + full SEO / AEO / GEO layer.** A calmer, lilac editorial UI with floating panels, pill navigation and the self-hosted Fraunces headline face; **8 in-depth guides** (`/guides`) and a dedicated **FAQ hub** (`/faq`); per-tool editorial metadata (unique titles, descriptions, FAQs, steps), prerendered **JSON-LD** (SoftwareApplication, HowTo, FAQPage, BreadcrumbList, CollectionPage, WebSite/SearchAction), generated **Open Graph / Twitter cards** for all 531 tools + 21 categories + guides, `sitemap.xml` with `lastmod`, AI-crawler-friendly `robots.txt`, `llms.txt` + `llms-full.txt` + `/ai/tools.json` machine catalog, RSS `feed.xml`, full PWA manifest (screenshots + shortcuts), versioned service worker with a friendly offline fallback, security/cache headers, old-domain 301s, and self-hosted font preloading. Every tool is verified by the 531-tool Chromium audit.
+>
 > **v1.5:** **Paste text on the home page** (Ctrl/⌘+V) — Poke detects what it is (JSON, JWT, CSV, Markdown, URL, code, prose…) and suggests the right tools, carrying the text straight in. The former “Live & API Tools” category is **merged into the categories its tools belong to** (weather & time → Utility, AQI → Health, currency/crypto/gold → Calculators, DNS/IP/WHOIS/HTTP → Web & Dev, SSL/SHA → Security, dictionary/synonyms → Text) with a “Live lookup” chip. Plus **44 smarter new tools**: quiz maker, Cornell notes, BibTeX, timetable → .ics, curl builder, SQL formatter, CSP headers, JSON → C#/Rust/Java, JSON diff, regex explainer, tsconfig generator, ASCII art, pixel art, posterize, polaroid & meme makers, PDF flatten & metadata editor, password entropy, passphrase & TOTP generators, UUID/ULID inspector, Markdown TOC & table formatter, word cloud and more.
 >
 > **v1.4:** **Self-healing** (blank-page recovery card, stale-chunk reload, error-burst recovery, memory relief, retry on failed runs) and **77 new tools** including 18 live-lookup tools built on free, no-key public APIs.
@@ -22,7 +24,12 @@ npm run preview    # serve ./build on :4173
 ```
 
 `npm run gen` (auto-run via `predev`/`prebuild`) regenerates the tool metadata,
-lazy-load registry, `sitemap.xml` and `llms.txt` from the tool definitions.
+lazy-load registry, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`,
+`ai/tools.json`, RSS feed, web manifest, service worker and the Open Graph
+cards/screenshots (`scripts/gen-og.mjs`, hash-cached in `static/og/.manifest.json`;
+`npm run gen -- --force` rebuilds all cards). `npm run build` also runs
+`scripts/postbuild.mjs`, which marks the SPA fallback `noindex` and verifies every
+sitemap URL exists.
 
 ## Deploying to Vercel
 
@@ -41,10 +48,11 @@ Production URL: https://usepoke.vercel.app
 
 | Layer | Command | Result |
 | --- | --- | --- |
-| Registry / engine / self-heal unit tests (vitest) | `npm test` | 78/78 pass |
-| Type + a11y check | `npm run check` | 0 errors |
+| Registry / engine / SEO / self-heal unit tests (vitest) | `npm test` | 92/92 pass |
+| Type + a11y check | `npm run check` | 0 errors, 0 warnings |
 | End-to-end smoke (real Chromium, built site) | `npm run smoke` (needs preview server on :4173) | 129/129 pass |
-| Static build | `npm run build` | 531 tool pages + 21 category pages + 7 core pages, 63 MB incl. 23 MB self-hosted OCR models |
+| Full tool audit (real Chromium, all 531 tools with on-device fixtures) | `npm run audit` (needs preview server on :4173) | 531/531 pass |
+| Static build | `npm run build` | 531 tool pages + 21 category pages + 8 guides + core pages, 571 HTML files; OG cards are generated during `prebuild` |
 
 The smoke test (`scripts/smoke.mjs`, fixtures built by `scripts/smoke-fixtures.py`)
 drives the *built* site with headless Chromium and asserts real outputs: magic-byte
@@ -70,6 +78,9 @@ status, robots/sitemap/llms, and 360 px mobile overflow.
 - `/pipeline` — the pipeline builder: queue tools, reorder steps, drop files once and let output flow step to step
 - `/install` — install hub with Android / iOS / desktop instructions and one-tap install when the browser offers it
 - `/about` — the privacy promise · `/compare` — Poke vs upload-based converters · `/changelog` · `/self-check` — on-device health check & recovery
+- `/guides` + `/guides/:slug` — 8 practical file-privacy guides with HowTo/Article JSON-LD and per-guide OG cards · `/faq` — searchless FAQ hub (FAQPage JSON-LD)
+- Machine-readable SEO/AEO files: `/sitemap.xml`, `/robots.txt` (AI crawlers explicitly allowed), `/llms.txt`, `/llms-full.txt`, `/ai/tools.json`, `/feed.xml`, `/manifest.webmanifest`
+- Every tool, category and guide page declares its own canonical URL, Open Graph/Twitter card image and structured data; legacy `poke-nine-omega.vercel.app` URLs 301 to `usepoke.vercel.app` in `vercel.json`
 
 ## Self-healing layer (v1.4)
 
@@ -177,21 +188,27 @@ src/lib/tools/defs/*      531 tool definitions across 50 modules (one defineTool
 src/lib/tools/defs/extra/ v1.4 wave: tpl.ts (t2 factory) + student-dev / media / api-tools / final7 / stats / api-helpers
 src/lib/tools/engine.ts   run helper, progress, output types
 src/lib/tools/types.ts    ToolContext { buffer, file, files, text, options, onProgress } → ToolOutput
-src/lib/generated/        DO NOT EDIT — meta json + lazy runner map (npm run gen)
-src/lib/components/       ToolRunner (shared UI + "What next?" chips), DropZone, SearchModal (command
-                          palette), BottomNav, SmartBar (offline/update/install toasts), Header/Footer, icons
+src/lib/generated/        DO NOT EDIT — meta json, tool index/details, lazy runner map (npm run gen)
+src/lib/content/          guides.json (8 editorial guides) + guides.ts loader
+src/lib/components/       ToolRunner (shared UI + "What next?" chips), ToolCard, DropZone, SearchModal (command
+                          palette), BottomNav, SmartBar (offline/update/install toasts), Header/Footer, Seo
+                          (canonical/OG/JSON-LD), FirstRun tour, icons
 src/lib/stores/           prefs (favourites/recents/pipeline), pwa (install/offline/update),
                           handoff (multi-file hand-off), session, eco (runs/undo),
                           toast (notifications)
 src/lib/smart.ts          invisible smart layer: batch/combine engine, draft + drop guards,
                           memory watchdog, provenance stamp, OPFS result helpers
 src/lib/meta.ts           searchTools + smartSuggest (stop-words, synonyms, fuzzy)
+src/lib/site.ts           canonical origin, publisher/WebSite JSON-LD nodes, absUrl helpers
 src/lib/utils/            detect.ts (magic bytes), pdfrender.ts (pdf.js legacy build), images.ts,
                           units.ts, ocr.ts (self-hosted Tesseract paths), errors.ts, download.ts
-src/routes/               SvelteKit routes (all prerendered)
-static/                   sitemap.xml, llms.txt, robots.txt, sw.js, manifest, favicon,
-                          icons/, fonts/ (Inter woff2), tesseract/ (worker + LSTM cores + 10 lang models)
-scripts/                  gen-meta.mjs, gen-static.mjs, smoke.mjs, smoke-fixtures.py
+src/routes/               SvelteKit routes (all prerendered): home, tools, tools/[cat], t/[slug],
+                          guides, guides/[slug], faq, about, compare, pipeline, install, changelog, self-check
+static/                   generated sitemap.xml, robots.txt, llms.txt, llms-full.txt, ai/tools.json,
+                          feed.xml, manifest.webmanifest, sw.js; favicon, icons/, fonts/ (Inter + Fraunces),
+                          tesseract/ (worker + LSTM cores + 10 lang models), og/ + screenshots/ (build-generated)
+scripts/                  gen-meta.mjs, gen-static.mjs, gen-og.mjs + og-worker.mjs, postbuild.mjs,
+                          audit-tools.mjs (+ audit-fixtures/), smoke.mjs, smoke-fixtures.py
 ```
 
 ### Key decisions
@@ -215,21 +232,37 @@ Devanagari transliteration, fancy-text Unicode, number-to-words, meta-tag & SQL
 generators, invoice HTML, passport photo crop, image→Base64, audio→WAV, audio
 inspector, blur and circle-crop images.
 
-## Design
+## Design (v1.6)
 
-Editorial, playful aesthetic: the whole app sits in a floating cream "window"
-(`.app-frame` in `src/app.css`) on a dotted lavender canvas. Display headlines
-use the self-hosted **Fraunces** variable serif (with italic accents); UI copy uses
-**Inter**. Category cards use the pastel palette (lilac / mint / butter / blush /
-sky / peach) with ink borders and hard offset shadows, pill nav and pill buttons —
-black primary with a cyan (`#35c9e8`) accent, both themes supported through CSS
-custom properties in `:root` / `.dark`. On phones the header collapses and a
-native-style bottom tab bar appears; safe-area insets, `overscroll-behavior` and
-`touch-action: manipulation` keep it feeling like an installed app.
+Soft, premium editorial aesthetic: a lilac gradient canvas with faint dot texture, floating
+rounded white "panels" (`.panel` in `src/app.css`) with hairline borders and layered soft
+shadows. Oversized **Fraunces** display headlines with italic accent words pair with **Inter**
+UI copy (both self-hosted variable fonts, preloaded). Pastel tile cards (lilac / mint / butter /
+blush / sky / peach), pill navigation and chips, an ink-on-white primary button, a calm
+light/dark token set, visible focus rings and AA-checked muted text. On phones the header
+collapses and a native-style pill bottom bar appears; safe-area insets,
+`overscroll-behavior` and `touch-action: manipulation` keep it feeling like an installed app.
+
+## SEO / AEO / GEO (v1.6)
+
+- **Metadata** — every route sets a unique title (≤ 60 chars), description (≤ 158), canonical,
+  Open Graph + Twitter tags and a generated 1200×630 card (`og/tools/<slug>.png`,
+  `og/categories/<id>.png`, `og/guides/<slug>.png`, `og/default.png`).
+- **Structured data** — Home: WebSite (with SearchAction), Organization, WebApplication.
+  Tool pages: SoftwareApplication + FAQPage + HowTo + BreadcrumbList. Category pages:
+  CollectionPage/ItemList + FAQPage + BreadcrumbList. Guides: Article + FAQPage + BreadcrumbList.
+  FAQ hub: FAQPage. All rendered server-side as parseable `application/ld+json`.
+- **Answer-engine files** — `llms.txt`, `llms-full.txt` (every tool + guide in plain Markdown),
+  `ai/tools.json` (machine catalog) and an RSS `feed.xml`; `robots.txt` explicitly allows 15
+  major search + AI crawlers and points at the sitemap (570 URLs with `lastmod`).
+- **Technical** — old-domain 301 redirects, security headers (nosniff, referrer policy, frame
+  options, permissions policy), immutable asset caching, no-cache for `sw.js`/SEO text files,
+  versioned service worker with an inline offline HTML fallback.
 
 ## Known notes
 
-- OCR language models (~23 MB for 10 languages) are in the static bundle; they
-  are only fetched the first time OCR is used and then cached by the browser.
-- The full build output is 54 MB (37 MB is OCR models). Everything else,
-  including all 531 tool pages, is ~28 MB.
+- OCR language models (~37 MB for 10 languages) are in the static bundle; they are
+  only fetched the first time OCR is used and then cached by the browser.
+- The full build is ~133 MB, of which ~53 MB is generated social cards and ~37 MB is OCR
+  models. `static/og/` and `static/screenshots/` are gitignored and rebuilt at build time
+  (hash-cached on repeat runs).

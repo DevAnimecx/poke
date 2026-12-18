@@ -1,0 +1,19 @@
+{
+  "name": "Poke",
+  "count": 531,
+  "tags": [
+    "fast",
+    "local"
+  ],
+  "items": [
+    {
+      "id": 1,
+      "price": 12.5
+    },
+    {
+      "id": 2,
+      "price": 7
+    }
+  ],
+  "active": true
+}

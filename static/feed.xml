@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Poke — guides &amp; releases</title>
+    <link>https://usepoke.vercel.app/</link>
+    <atom:link href="https://usepoke.vercel.app/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Practical, private file guides and release notes from Poke — 531 free tools that run in your browser.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 18 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <image>
+      <url>https://usepoke.vercel.app/icons/icon-512.png</url>
+      <title>Poke — guides &amp; releases</title>
+      <link>https://usepoke.vercel.app/</link>
+    </image>
+    <item>
+      <title>How to compress a PDF without uploading it</title>
+      <link>https://usepoke.vercel.app/guides/how-to-compress-pdf-without-uploading</link>
+      <guid isPermaLink="true">https://usepoke.vercel.app/guides/how-to-compress-pdf-without-uploading</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Guides · PDF</category>
+      <description>Shrink a PDF locally in your browser — no upload, no signup, no watermark. Learn when to compress, re-render or downsample, and how to verify the result.</description>
+    </item>
+    <item>
+      <title>Convert HEIC to JPG on Windows, Mac or phone — free and offline</title>
+      <link>https://usepoke.vercel.app/guides/convert-heic-to-jpg-on-windows-and-mac</link>
+      <guid isPermaLink="true">https://usepoke.vercel.app/guides/convert-heic-to-jpg-on-windows-and-mac</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Guides · Images</category>
+      <description>iPhones save photos as HEIC, which many Windows apps can&apos;t open. Convert HEIC to JPG locally at full quality — no upload, no signup.</description>
+    </item>
+    <item>
+      <title>Merge, split and reorder PDFs locally in your browser</title>
+      <link>https://usepoke.vercel.app/guides/merge-split-reorder-pdf-in-browser</link>
+      <guid isPermaLink="true">https://usepoke.vercel.app/guides/merge-split-reorder-pdf-in-browser</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Guides · PDF</category>
+      <description>Combine PDFs, extract page ranges and reorder pages on your own device. A walkthrough to everyday PDF assembly — privately, offline and free.</description>
+    </item>
+    <item>
+      <title>Remove EXIF and GPS data from photos before sharing</title>
+      <link>https://usepoke.vercel.app/guides/remove-exif-gps-data-from-photos</link>
+      <guid isPermaLink="true">https://usepoke.vercel.app/guides/remove-exif-gps-data-from-photos</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Guides · Images</category>
+      <description>Phone photos reveal where and when they were taken. See what EXIF metadata hides and strip GPS, camera and date data locally before posting or sending.</description>
+    </item>
+    <item>
+      <title>Convert Word, Excel and Markdown to PDF without Office</title>
+      <link>https://usepoke.vercel.app/guides/convert-word-excel-and-markdown-to-pdf-offline</link>
+      <guid isPermaLink="true">https://usepoke.vercel.app/guides/convert-word-excel-and-markdown-to-pdf-offline</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Guides · Documents</category>
+      <description>Turn DOCX, spreadsheets and Markdown into clean PDFs without Office or uploads. A local browser workflow for confidential drafts, reports and invoices.</description>
+    </item>
+    <item>
+      <title>Format, validate and convert JSON, CSV and YAML privately</title>
+      <link>https://usepoke.vercel.app/guides/format-validate-convert-json-csv-yaml-privately</link>
+      <guid isPermaLink="true">https://usepoke.vercel.app/guides/format-validate-convert-json-csv-yaml-privately</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Guides · Data</category>
+      <description>Clean up API responses, config files and spreadsheet exports without a stranger&apos;s server. A practical guide to local JSON, CSV and YAML tooling.</description>
+    </item>
+    <item>
+      <title>Install Poke as an offline app on desktop, Android and iPhone</title>
+      <link>https://usepoke.vercel.app/guides/install-poke-as-an-offline-app</link>
+      <guid isPermaLink="true">https://usepoke.vercel.app/guides/install-poke-as-an-offline-app</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Guides · Guide</category>
+      <description>Put all 531 local tools on your home screen or dock. Install Poke as a PWA on Chrome, Edge, Android or iPhone and keep working with no internet connection.</description>
+    </item>
+    <item>
+      <title>Create QR codes for Wi-Fi, links and contacts — no tracking</title>
+      <link>https://usepoke.vercel.app/guides/create-qr-codes-for-wifi-links-and-contacts</link>
+      <guid isPermaLink="true">https://usepoke.vercel.app/guides/create-qr-codes-for-wifi-links-and-contacts</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Guides · Utility</category>
+      <description>Generate QR codes for URLs, Wi-Fi networks, contact cards and social profiles as PNG or SVG. Made in your browser — no signup, no expiry, no trackers.</description>
+    </item>
+    <item>
+      <title>Poke v1.6.0 — calmer UI, sharper SEO, 531/531 tools verified</title>
+      <link>https://usepoke.vercel.app/changelog</link>
+      <guid isPermaLink="true">https://usepoke.vercel.app/changelog</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Releases</category>
+      <description>A premium redesign on a lilac canvas, rich truthful metadata for all 531 tools, a Guides hub with 8 in-depth walkthroughs, a full FAQ, structured data on every template, per-tool OG cards, offline fallback and more.</description>
+    </item>
+  </channel>
+</rss>

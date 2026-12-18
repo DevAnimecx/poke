@@ -430,11 +430,11 @@
 
 {#if loading}
 	<div class="surface flex items-center gap-3 p-6" aria-live="polite">
-		<span class="h-5 w-5 animate-spin rounded-full border-2 border-[color:var(--ink)] border-t-transparent" aria-hidden="true"></span>
+		<span class="h-5 w-5 animate-spin rounded-full border-2 border-[color:var(--accent)] border-t-transparent" aria-hidden="true"></span>
 		<span class="text-sm muted">Loading {meta.name}…</span>
 	</div>
 {:else if loadError}
-	<div class="surface p-6 text-sm" style:color="#b91c1c">{loadError}</div>
+	<div class="alert-error rounded-[18px] border p-5 text-sm" role="alert">{loadError}</div>
 {:else if runner}
 	<!-- ============ INPUT ============ -->
 	{#if !output}
@@ -540,14 +540,14 @@
 			{/if}
 
 			{#if recoveredDrop && files.length}
-				<div class="fade-up flex items-center gap-2 rounded-2xl border-[1.5px] px-3.5 py-2 text-xs font-semibold" style="border-color: var(--ink); background: color-mix(in srgb, var(--mint) 55%, var(--surface)); color: var(--ink)" role="status">
-					<Icon name="history" size={14} /> Your file came back — we saved it before the page reloaded. Nothing lost.
+				<div class="fade-up flex items-center gap-2 rounded-2xl border px-3.5 py-2 text-xs font-semibold" style="border-color: color-mix(in srgb, var(--accent) 22%, var(--border)); background: color-mix(in srgb, var(--mint) 42%, var(--surface)); color: var(--ink)" role="status">
+					<Icon name="history" size={14} style="color: var(--accent-strong)" /> Your file came back — we saved it before the page reloaded. Nothing lost.
 					<button class="ml-auto hover:opacity-70" onclick={() => (recoveredDrop = false)} aria-label="Dismiss"><Icon name="x" size={12} /></button>
 				</div>
 			{/if}
 
 			{#if validation.bad.length}
-				<div class="fade-up flex items-start gap-2.5 rounded-2xl border-[1.5px] px-3.5 py-2.5 text-xs" style="border-color: #f5c26b; background: color-mix(in srgb, var(--butter) 45%, var(--surface)); color: var(--ink)" role="status">
+				<div class="fade-up flex items-start gap-2.5 rounded-2xl border px-3.5 py-2.5 text-xs" style="border-color: #f1cf8a; background: color-mix(in srgb, var(--butter) 45%, var(--surface)); color: var(--ink)" role="status">
 					<Icon name="info" size={15} class="mt-0.5 shrink-0" />
 					<span>
 						<strong>{validation.bad.length} file{validation.bad.length > 1 ? 's' : ''} may not be the right type for this tool{validation.bad.length === 1 ? ` (${validation.bad[0].name})` : ''}.</strong>
@@ -558,9 +558,9 @@
 			{/if}
 
 			{#if files.length > 1 && (combineOk || autoBatch)}
-				<div class="fade-up flex flex-wrap items-center gap-2 rounded-2xl border-[1.5px] px-3.5 py-2.5" style="border-color: var(--ink); background: color-mix(in srgb, var(--accent) 12%, var(--surface))">
+				<div class="fade-up flex flex-wrap items-center gap-2 rounded-2xl border px-3.5 py-2.5" style="border-color: color-mix(in srgb, var(--accent) 24%, var(--border)); background: color-mix(in srgb, var(--accent-soft) 60%, var(--surface))">
 					<span class="flex items-center gap-1.5 text-xs font-bold" style="color: var(--ink)">
-						<Icon name="sparkles" size={14} style="color: var(--pop)" />
+						<Icon name="sparkles" size={14} style="color: var(--accent)" />
 						Smart batch — {files.length} files, one pass, one zip
 					</span>
 					<span class="ml-auto text-[11px] muted">{autoBatch ? 'Each file is processed and bundled together' : 'Same settings applied to every file'}</span>
@@ -588,7 +588,7 @@
 						<div class={opt.type === 'textarea' || opt.type === 'text' || opt.type === 'range' ? 'sm:col-span-2' : ''}>
 							{#if opt.type === 'checkbox'}
 								<label for={id} class="flex cursor-pointer items-center gap-2.5 py-1.5">
-									<input id={id} type="checkbox" bind:checked={options[opt.id]} class="h-5 w-5 rounded accent-[#8b70f0]" />
+									<input id={id} type="checkbox" bind:checked={options[opt.id]} class="h-5 w-5 rounded accent-[color:var(--accent)]" />
 									<span class="text-sm font-medium">{opt.label}</span>
 								</label>
 							{:else if opt.type === 'select'}
@@ -601,9 +601,9 @@
 							{:else if opt.type === 'range'}
 								<div class="flex items-center justify-between">
 									<label class="field-label !mb-0" for={id}>{opt.label}</label>
-									<span class="rounded-md px-2 py-0.5 text-xs font-bold" style:background="var(--surface-2)">{options[opt.id]}</span>
+									<span class="chip !py-0.5 !text-xs font-bold">{options[opt.id]}</span>
 								</div>
-								<input id={id} type="range" bind:value={options[opt.id]} min={opt.min ?? 0} max={opt.max ?? 100} step={opt.step ?? 1} class="mt-2 w-full accent-[#8b70f0]" />
+								<input id={id} type="range" bind:value={options[opt.id]} min={opt.min ?? 0} max={opt.max ?? 100} step={opt.step ?? 1} class="mt-2 w-full accent-[color:var(--accent)]" />
 							{:else if opt.type === 'textarea'}
 								<label class="field-label" for={id}>{opt.label}</label>
 								<textarea id={id} class="input" rows="4" bind:value={options[opt.id]} placeholder={opt.placeholder ?? ''} spellcheck="false"></textarea>
@@ -629,7 +629,7 @@
 			{/if}
 
 			{#if memState.level !== 'ok' && !running}
-				<div class="flex items-start gap-2.5 rounded-2xl border-[1.5px] px-3.5 py-2.5 text-xs" style="border-color: #f5c26b; background: color-mix(in srgb, var(--butter) 40%, var(--surface)); color: var(--ink)" role="status">
+				<div class="flex items-start gap-2.5 rounded-2xl border px-3.5 py-2.5 text-xs" style="border-color: #f1cf8a; background: color-mix(in srgb, var(--butter) 40%, var(--surface)); color: var(--ink)" role="status">
 					<Icon name="info" size={15} class="mt-0.5 shrink-0" />
 					<span><strong>Memory is {memState.level === 'critical' ? 'very full' : 'getting full'}.</strong> Close a few tabs for the smoothest experience on big files — Poke still works.</span>
 				</div>
@@ -640,7 +640,7 @@
 			{/if}
 
 			{#if error}
-				<div class="alert-error fade-up rounded-[18px] border-[1.5px] p-4 text-sm" role="alert">
+				<div class="alert-error fade-up rounded-[20px] border p-4 text-sm" role="alert">
 					<div class="flex items-start gap-3">
 						<Icon name="info" size={18} class="mt-0.5 shrink-0" />
 						<div class="min-w-0 flex-1">{#if !isText}<strong>Couldn't finish.</strong> {/if}{error}</div>
@@ -683,11 +683,11 @@
 	{:else}
 		<div class="fade-up space-y-5">
 			<!-- Success banner -->
-			<div class="flex flex-wrap items-center gap-3 rounded-[22px] border-[1.5px] p-4" style="border-color: var(--ink); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); box-shadow: var(--shadow-hard)">
-				<span class="tile-ink grid h-11 w-11 place-items-center" style="background: var(--accent); color: #0c1c22; border-radius: 14px"><Icon name="check" size={22} strokeWidth={3} /></span>
+			<div class="flex flex-wrap items-center gap-4 rounded-[24px] border p-4 sm:p-5" style="border-color: color-mix(in srgb, var(--accent) 24%, var(--border)); background: linear-gradient(135deg, color-mix(in srgb, var(--accent-soft) 78%, var(--surface)), var(--surface) 70%); box-shadow: var(--shadow-card)">
+				<span class="grid h-12 w-12 shrink-0 place-items-center rounded-[15px] text-white" style="background: linear-gradient(145deg, var(--accent), var(--accent-strong)); box-shadow: var(--shadow-accent)"><Icon name="check" size={22} strokeWidth={2.6} /></span>
 				<div class="min-w-0 flex-1">
-					<p class="font-bold">Done in {formatDuration(runMs)} · zero bytes uploaded</p>
-					<p class="text-xs muted">{artifacts.length ? `${artifacts.length} file${artifacts.length > 1 ? 's' : ''} ready · ${formatBytes(totalOut)}` : 'Result is ready below'}</p>
+					<p class="text-base font-bold tracking-tight" style="color: var(--ink)">Done in {formatDuration(runMs)} · zero bytes uploaded</p>
+					<p class="mt-0.5 text-xs muted">{artifacts.length ? `${artifacts.length} file${artifacts.length > 1 ? 's' : ''} ready · ${formatBytes(totalOut)}` : 'Result is ready below'}</p>
 				</div>
 				<div class="flex flex-wrap gap-2">
 					{#if artifacts.length === 1}
@@ -704,9 +704,9 @@
 			<!-- Smart chain: take this result into the next tool -->
 			{#if artifacts.length && chainTargets.length}
 				<div class="flex flex-wrap items-center gap-2 rounded-2xl px-1">
-					<span class="flex items-center gap-1.5 text-xs font-bold" style="color: var(--ink)"><Icon name="sparkles" size={14} style="color: var(--pop)" /> What next?</span>
+					<span class="flex items-center gap-1.5 text-xs font-bold" style="color: var(--ink)"><Icon name="sparkles" size={14} style="color: var(--accent)" /> What next?</span>
 					{#each chainTargets as ct}
-						<button onclick={() => chainTo(ct.slug)} class="chip cursor-pointer !py-1.5 transition-all hover:-translate-y-0.5 hover:border-[color:var(--ink)] hover:!bg-[var(--surface)]" title="Send this result to {ct.name}">
+						<button onclick={() => chainTo(ct.slug)} class="chip chip-btn cursor-pointer !py-1.5" title="Send this result to {ct.name}">
 							{ct.name} <Icon name="arrow-right" size={11} />
 						</button>
 					{/each}
@@ -730,8 +730,8 @@
 				<div class="space-y-3">
 					{#each artifacts as a, i (i)}
 						<div class="surface flex flex-wrap items-center gap-3 p-3.5">
-							<span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style:background="var(--surface-2)">
-								<Icon name={a.kind === 'image' ? 'image' : a.kind === 'audio' ? 'audio' : a.kind === 'video' ? 'video' : a.kind === 'pdf' ? 'pdf' : a.kind === 'text' ? 'file-text' : 'archive'} size={18} style="color: var(--pop)" />
+							<span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl pastel-lilac" style="color: var(--ink)">
+								<Icon name={a.kind === 'image' ? 'image' : a.kind === 'audio' ? 'audio' : a.kind === 'video' ? 'video' : a.kind === 'pdf' ? 'pdf' : a.kind === 'text' ? 'file-text' : 'archive'} size={18} />
 							</span>
 							<div class="min-w-0 flex-1">
 								<p class="truncate text-sm font-semibold">{a.name}</p>

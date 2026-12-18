@@ -303,9 +303,9 @@ export async function zipOutputs(items: { name: string; blob: Blob }[]): Promise
 // ---------------------------------------------------------------------------
 // 8. Multi-file combine — whole-file tools become "drop many, get one merge"
 // ---------------------------------------------------------------------------
-export function canCombine(slug: string, meta: ReturnType<typeof metaOf>): boolean {
-	if (!meta || meta.input.mode === 'text' || meta.input.bare) return false;
-	if (meta.input.multiple) return false;
+export function canCombine(slug: string, meta: { input?: { mode?: string; bare?: boolean; multiple?: boolean } } | null | undefined): boolean {
+	if (!meta || meta.input?.mode === 'text' || meta.input?.bare) return false;
+	if (meta.input?.multiple) return false;
 	const bits = slug.split('-');
 	const verb = bits[0];
 	return /^(compress|resize|rotate|convert|flatten|optimize)$/.test(verb) || /-to-/.test(slug);

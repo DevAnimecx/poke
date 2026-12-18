@@ -1,8 +1,10 @@
 <script lang="ts">
 	import ToolCard from '$lib/components/ToolCard.svelte';
 	import Icon from '$lib/components/Icon.svelte';
+	import Seo from '$lib/components/Seo.svelte';
 	import { TOOLS, CATS, searchTools } from '$lib/meta';
 	import { prefs } from '$lib/stores/prefs.svelte';
+	import { SITE, absUrl, publisherNode } from '$lib/site';
 	import { afterNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
 
@@ -111,23 +113,55 @@
 		return `${toolCount} tools across ${CATS.length} categories`;
 	});
 	const SUGGESTIONS = ['compress pdf', 'resize image', 'json', 'qr code', 'merge video'];
+
+	const title = `All ${toolCount} tools — Free, Local, No Upload | Poke`;
+	const description = `Browse all ${toolCount} free Poke tools — PDF, image, video, audio, document, data, archive and security utilities that run in your browser. No uploads, no signup.`;
+	const jsonLd = [
+		{
+			'@context': 'https://schema.org',
+			'@type': 'CollectionPage',
+			'@id': absUrl('/tools#page'),
+			name: `All ${toolCount} tools — Poke`,
+			description,
+			url: absUrl('/tools'),
+			inLanguage: 'en',
+			isPartOf: { '@type': 'WebSite', name: SITE.name, url: `${SITE.url}/` },
+			publisher: publisherNode(),
+			mainEntity: {
+				'@type': 'ItemList',
+				name: `All ${toolCount} Poke tools`,
+				numberOfItems: toolCount,
+				itemListOrder: 'https://schema.org/ItemListUnordered',
+				itemListElement: TOOLS.map((t, i) => ({
+					'@type': 'ListItem',
+					position: i + 1,
+					url: absUrl(`/t/${t.slug}`),
+					name: t.name
+				}))
+			}
+		},
+		{
+			'@context': 'https://schema.org',
+			'@type': 'BreadcrumbList',
+			itemListElement: [
+				{ '@type': 'ListItem', position: 1, name: 'Poke', item: `${SITE.url}/` },
+				{ '@type': 'ListItem', position: 2, name: 'All tools', item: absUrl('/tools') }
+			]
+		}
+	];
 </script>
 
-<svelte:head>
-	<title>All {toolCount} tools — Free, Local, No Upload | Poke</title>
-	<meta name="description" content="Browse all {toolCount} free Poke file tools: PDF, image, video, audio, documents, data, archives, security and utilities. Everything runs in your browser — no uploads, no signup." />
-	<link rel="canonical" href="https://usepoke.vercel.app/tools" />
-</svelte:head>
+<Seo {title} {description} path="/tools" {jsonLd} />
 
 <div class="mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-6 sm:pt-12">
 	<header class="mb-6">
 		<div class="flex flex-wrap items-end justify-between gap-4">
 			<div>
-				<p class="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest" style="color: var(--accent-strong)">
+				<p class="eyebrow mb-2 flex items-center gap-2">
 					<Icon name="grid" size={13} /> Tool directory
 				</p>
-				<h1 class="text-4xl font-black tracking-tight sm:text-5xl" style="color: var(--ink)">All {toolCount} tools</h1>
-				<p class="muted mt-2.5 max-w-2xl text-[15px] sm:text-base">Every tool runs 100% in your browser. No uploads, no accounts, no daily limits, no watermarks. Pick a category or search.</p>
+				<h1 class="text-balance text-[2.35rem] leading-[1.04] tracking-tight sm:text-[3.25rem]" style="color: var(--ink)">All {toolCount} tools</h1>
+				<p class="muted mt-3 max-w-2xl text-[15px] leading-relaxed sm:text-base">Every tool runs 100% in your browser. No uploads, no accounts, no daily limits, no watermarks. Pick a category or search.</p>
 			</div>
 			<div class="hidden items-center gap-2 md:flex">
 				<span class="chip"><Icon name="lock" size={12} /> 0 uploads</span>
@@ -161,7 +195,7 @@
 		</div>
 		<div class="chip-scroll mt-2.5" role="group" aria-label="Filter by category">
 			<button onclick={() => setCat('all')} class="chip chip-btn" class:chip-active={activeCat === 'all'} aria-pressed={activeCat === 'all'}>All · {toolCount}</button>
-			<button onclick={toggleFav} class="chip chip-btn" class:!bg-[var(--butter)]={onlyFav} class:!border-[color:var(--ink)]={onlyFav} aria-pressed={onlyFav} aria-label="Show favourites only"><Icon name="favorite" size={12} /> Favourites{prefs.favorites.length ? ` · ${prefs.favorites.length}` : ''}</button>
+			<button onclick={toggleFav} class="chip chip-btn" class:!bg-[var(--butter)]={onlyFav} class:!border-[color:var(--accent)]={onlyFav} aria-pressed={onlyFav} aria-label="Show favourites only"><Icon name="favorite" size={12} /> Favourites{prefs.favorites.length ? ` · ${prefs.favorites.length}` : ''}</button>
 			{#each CATS as c}
 				<button onclick={() => setCat(c.id)} class="chip chip-btn" class:chip-active={activeCat === c.id} aria-pressed={activeCat === c.id} aria-label="Show {c.name} tools">
 					<Icon name={c.icon} size={13} /> {c.name} · {TOOLS.filter((t) => t.category === c.id).length}
@@ -186,14 +220,14 @@
 				<Icon name={onlyFav && !searching ? 'favorite' : 'search'} size={24} />
 			</span>
 			{#if onlyFav && !searching}
-				<h2 class="mt-4 text-2xl font-black" style="color: var(--ink)">{prefs.favorites.length ? 'No favourites match these filters' : 'No favourites yet'}</h2>
+				<h2 class="mt-4 text-2xl tracking-tight" style="color: var(--ink)">{prefs.favorites.length ? 'No favourites match these filters' : 'No favourites yet'}</h2>
 				<p class="muted mx-auto mt-1.5 max-w-md text-sm">{prefs.favorites.length ? 'Try another category or clear the filters.' : 'Tap the Favourite chip on any tool page and it will show up here for one-tap access.'}</p>
 				<div class="mt-5 flex flex-wrap justify-center gap-2">
 					{#if prefs.favorites.length}<button class="btn btn-primary !min-h-10" onclick={() => setCat('all')}>Show all favourites</button>{/if}
 					<a href="/tools/pdf" class="btn btn-secondary !min-h-10">Browse PDF tools <Icon name="arrow-right" size={14} /></a>
 				</div>
 			{:else}
-				<h2 class="mt-4 text-2xl font-black" style="color: var(--ink)">No tools match “{query.trim() || matchLabel}”</h2>
+				<h2 class="mt-4 text-2xl tracking-tight" style="color: var(--ink)">No tools match “{query.trim() || matchLabel}”</h2>
 				<p class="muted mx-auto mt-1.5 max-w-md text-sm">Try a simpler phrase, or start from one of these popular searches.</p>
 				<div class="mt-4 flex flex-wrap justify-center gap-2">
 					{#each SUGGESTIONS as s}
@@ -206,7 +240,7 @@
 	{:else if searching}
 		<section aria-label="Search results" aria-live="polite">
 			<div class="mb-4 flex flex-wrap items-baseline gap-2">
-				<h2 class="text-2xl font-black" style="color: var(--ink)">Results for “{query.trim()}”</h2>
+				<h2 class="text-2xl tracking-tight" style="color: var(--ink)">Results for “{query.trim()}”</h2>
 				<span class="chip">{resultCount} tool{resultCount === 1 ? '' : 's'}</span>
 			</div>
 			<div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -232,7 +266,7 @@
 			<section class="mb-9" aria-labelledby="cat-{g.cat.id}">
 				<div class="mb-3 flex items-center gap-2.5">
 					<span class="tile-ink grid h-9 w-9 place-items-center pastel-lilac" style="color: var(--ink); border-radius: 11px"><Icon name={g.cat.icon} size={16} /></span>
-					<h2 id="cat-{g.cat.id}" class="text-xl font-black sm:text-2xl" style="color: var(--ink)">{g.cat.name}</h2>
+					<h2 id="cat-{g.cat.id}" class="text-xl tracking-tight sm:text-2xl" style="color: var(--ink)">{g.cat.name}</h2>
 					<span class="chip">{g.tools.length}</span>
 					<a href="/tools/{g.cat.id}" class="ml-auto text-xs font-bold hover:underline" style="color: var(--accent-strong)">Category page <span aria-hidden="true">→</span></a>
 				</div>

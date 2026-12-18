@@ -1,21 +1,28 @@
-import data from '$lib/generated/tool-meta.json';
+import data from '$lib/generated/tool-index.json';
 
-export interface ToolMeta {
+/** Lightweight tool record available everywhere (cards, search, navigation). */
+export interface ToolIndexEntry {
 	slug: string;
 	name: string;
 	category: string;
 	tagline: string;
-	description: string;
-	answer: string;
 	keywords: string[];
-	faq: { q: string; a: string }[];
-	steps: [string, string, string] | null;
-	input: { mode?: 'file' | 'text'; optional?: boolean; bare?: boolean; single?: boolean; label?: string; hint?: string; accept?: string; multiple?: boolean; minFiles?: number; maxFiles?: number; placeholder?: string };
-	options: { id: string; label: string; type: string; default: any; options?: { value: string; label: string }[] | 'UNIT_DYNAMIC'; placeholder?: string; suffix?: string; min?: number; max?: number; step?: number | string; hint?: string }[];
 	related: string[];
 	heavy: boolean;
 	/** True when the tool calls a free public API (weather, DNS, Wikipedia…). */
 	live?: boolean;
+}
+
+/** Full per-tool metadata, loaded only on that tool's page. */
+export interface ToolMeta extends ToolIndexEntry {
+	description: string;
+	answer: string;
+	seoTitle: string;
+	seoDescription: string;
+	faq: { q: string; a: string }[];
+	steps: string[] | null;
+	input: { mode?: 'file' | 'text'; optional?: boolean; bare?: boolean; single?: boolean; label?: string; hint?: string; accept?: string; multiple?: boolean; minFiles?: number; maxFiles?: number; placeholder?: string };
+	options: { id: string; label: string; type: string; default: any; options?: { value: string; label: string }[] | 'UNIT_DYNAMIC'; placeholder?: string; suffix?: string; min?: number; max?: number; step?: number | string; hint?: string }[];
 }
 
 export interface CategoryMeta {
@@ -23,23 +30,25 @@ export interface CategoryMeta {
 	name: string;
 	blurb: string;
 	icon: string;
+	intro?: string;
+	faqs?: { q: string; a: string }[];
 }
 
-export const META: { count: number; categories: CategoryMeta[]; tools: ToolMeta[] } = data as any;
-export const TOOLS: ToolMeta[] = META.tools;
+export const META: { count: number; categories: CategoryMeta[]; tools: ToolIndexEntry[] } = data as any;
+export const TOOLS: ToolIndexEntry[] = META.tools;
 export const CATS: CategoryMeta[] = META.categories;
 
 const bySlug = new Map(TOOLS.map((t) => [t.slug, t]));
-export function metaOf(slug: string): ToolMeta | undefined {
+export function metaOf(slug: string): ToolIndexEntry | undefined {
 	return bySlug.get(slug);
 }
 export function catOf(id: string): CategoryMeta {
 	return CATS.find((c) => c.id === id) ?? { id, name: id, blurb: '', icon: 'tool' };
 }
-export function toolsIn(cat: string): ToolMeta[] {
+export function toolsIn(cat: string): ToolIndexEntry[] {
 	return TOOLS.filter((t) => t.category === cat);
 }
-export interface SearchHit { tool: ToolMeta; score: number }
+export interface SearchHit { tool: ToolIndexEntry; score: number }
 
 /**
  * Smart synonyms: everyday words → words that appear in tool names/keywords.
@@ -106,7 +115,7 @@ function fuzzyHit(hayWords: string[], term: string): boolean {
  * Understands synonyms ("shrink pdf" → Compress PDF), handles small typos
  * ("compreess" → Compress PDF) and weighs exact/prefix name hits highest.
  */
-export function searchTools(q: string, limit = 30): ToolMeta[] {
+export function searchTools(q: string, limit = 30): ToolIndexEntry[] {
 	const query = q.trim().toLowerCase();
 	if (!query) return [];
 	const STOP = new Set(['a', 'an', 'the', 'my', 'me', 'i', 'to', 'in', 'of', 'for', 'with', 'and', 'or', 'how', 'can', 'do', 'get', 'make', 'make', 'created', 'create', 'want', 'need', 'online', 'free', 'best', 'tool', 'tools']);
@@ -157,7 +166,7 @@ export function searchTools(q: string, limit = 30): ToolMeta[] {
 }
 
 /** Natural-language helper for the command palette: what does this query look like the user wants? */
-export function smartSuggest(q: string): { tools: ToolMeta[]; retyped?: string } {
+export function smartSuggest(q: string): { tools: ToolIndexEntry[]; retyped?: string } {
 	const query = q.trim().toLowerCase();
 	if (!query) return { tools: [] };
 	// "png to jpg", "mp4 → mp3", "x->y" → try the canonical slug first

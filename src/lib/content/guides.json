@@ -1,0 +1,375 @@
+{
+  "updated": "2026-12-18",
+  "guides": [
+    {
+      "slug": "how-to-compress-pdf-without-uploading",
+      "title": "How to compress a PDF without uploading it",
+      "seoTitle": "Compress a PDF Without Uploading It — Free Guide | Poke",
+      "description": "Shrink a PDF locally in your browser — no upload, no signup, no watermark. Learn when to compress, re-render or downsample, and how to verify the result.",
+      "category": "PDF",
+      "date": "2026-12-18",
+      "updated": "2026-12-18",
+      "readMinutes": 5,
+      "lede": "Most PDF compressors ask you to upload a confidential contract, invoice or ID scan to a server you have never heard of. You do not need to. Modern browsers can re-render and repack PDF files on your own device in seconds — here is how to do it well.",
+      "tools": ["compress-pdf", "pdf-to-jpg", "jpg-to-pdf", "pdf-info", "merge-pdf"],
+      "sections": [
+        {
+          "h": "Why PDFs get so large",
+          "body": [
+            "<p>A PDF is a container. Inside it are page descriptions, embedded fonts, images, annotations and sometimes leftover editing data. A three-page scan can weigh 20 MB because each scanned page is stored as a full-resolution photo. A text-heavy report can weigh 10 MB because of unused font subsets or duplicate image streams.</p>",
+            "<p>That means there are three different ways to make a PDF smaller, and the right one depends on what is inside:</p>",
+            "<ul><li><strong>Re-render the pages</strong> — turns each page into a clean image at your chosen quality. This shrinks almost everything, including scans, but text is no longer selectable.</li><li><strong>Strip bloat</strong> — removes unused objects and metadata while keeping text and vectors intact.</li><li><strong>Split or extract</strong> — if you only need to email two pages of a 200-page manual, extract those pages instead of compressing everything.</li></ul>"
+          ]
+        },
+        {
+          "h": "Compress locally in three steps",
+          "body": [
+            "<ol><li>Open the <a href=\"/t/compress-pdf\">Compress PDF</a> tool. Nothing is uploaded — the page runs the PDF engine inside your browser tab.</li><li>Drop your PDF and choose the quality level. Higher quality keeps small text crisp; lower quality makes a much smaller file for email.</li><li>Preview the result size and download. If the first pass is not small enough, run the output through again at a lower setting.</li></ol>",
+            "<p>Because the file never leaves your device, this also works offline: load Poke once, switch on airplane mode and compress as many files as you like.</p>"
+          ]
+        },
+        {
+          "h": "Keep text selectable when it matters",
+          "body": [
+            "<p>If the PDF is a document you will still edit, search or copy text from, avoid turning it into images. Instead, first remove pages you do not need with <a href=\"/t/split-pdf\">Split PDF</a> or <a href=\"/t/pdf-delete-pages\">Delete PDF Pages</a>, or merge only the relevant excerpts with <a href=\"/t/merge-pdf\">Merge PDF</a>. For scanned documents where text is already an image, re-rendering loses nothing that was not already flat.</p>"
+          ]
+        },
+        {
+          "h": "Check what you are sending",
+          "body": [
+            "<p>Before sharing any document, run it through <a href=\"/t/pdf-info\">PDF Info</a> to see the page count, dimensions and embedded details. If you are converting pages to images, <a href=\"/t/pdf-to-jpg\">PDF to JPG</a> lets you inspect quality first, and <a href=\"/t/jpg-to-pdf\">JPG to PDF</a> rebuilds a compact PDF from the pictures you actually need.</p>"
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "Is there a file-size limit when compressing a PDF locally?", "a": "There is no server limit because nothing is uploaded. The practical limit is your device's memory — usually around 1–2 GB per tab, though very large files take longer to render." },
+        { "q": "Will compressing a PDF reduce its quality?", "a": "If you re-render pages to images, some sharpness is traded for size — choose the highest quality setting for legal or print documents. Text-heavy PDFs can often be slimmed without visible loss by removing pages you do not need." },
+        { "q": "Can I compress a password-protected PDF?", "a": "Remove the password first with Unlock PDF in your browser, then compress the unlocked copy. Poke never uploads either file." }
+      ]
+    },
+    {
+      "slug": "convert-heic-to-jpg-on-windows-and-mac",
+      "title": "Convert HEIC to JPG on Windows, Mac or phone — free and offline",
+      "seoTitle": "Convert HEIC to JPG Free — No Upload, Any Device | Poke",
+      "description": "iPhones save photos as HEIC, which many Windows apps can't open. Convert HEIC to JPG locally at full quality — no upload, no signup.",
+      "category": "Images",
+      "date": "2026-12-18",
+      "updated": "2026-12-18",
+      "readMinutes": 5,
+      "lede": "If someone sent you photos from an iPhone and your PC shows a blank icon, the files are probably HEIC. Windows does not open HEIC out of the box without an extra codec, and plenty of older apps refuse it. Converting to JPG takes seconds — and you can do it without sending personal photos to a random converter site.",
+      "tools": ["heic-to-jpg", "compress-image", "resize-image", "to-webp", "strip-exif"],
+      "sections": [
+        {
+          "h": "What is HEIC?",
+          "body": [
+            "<p>HEIC (High Efficiency Image Container) is the format iPhones use by default for photos. It is based on the HEVC video codec and is roughly half the size of a comparable JPG at the same visual quality. The catch is compatibility: browsers, upload forms and desktop photo viewers often expect JPEG or PNG.</p>",
+            "<p>Converting HEIC to JPG makes the photo openable everywhere. JPEG is larger than HEIC, but quality can stay effectively identical for sharing, printing and editing.</p>"
+          ]
+        },
+        {
+          "h": "Convert without uploading your photos",
+          "body": [
+            "<ol><li>Open <a href=\"/t/heic-to-jpg\">HEIC to JPG</a> on your phone or computer.</li><li>Drop one or more .heic files. Everything is decoded locally in the browser tab with a WebAssembly HEIC decoder — photos are never sent to a server.</li><li>Download the JPG files. On desktop the browser saves them to your Downloads folder; on mobile you can also share them straight into another app.</li></ol>",
+            "<p>You can convert an entire batch at once. If you select several photos, Poke processes them one by one and offers the results individually or as a zip.</p>"
+          ]
+        },
+        {
+          "h": "Shrink the JPG before you send it",
+          "body": [
+            "<p>Converted JPGs are full resolution, which is great for your archive but heavy for email or a web form. Two quick follow-ups keep upload forms happy:</p>",
+            "<ul><li><a href=\"/t/resize-image\">Resize Image</a> — scale to exact pixel dimensions or a percentage, keeping the aspect ratio.</li><li><a href=\"/t/compress-image\">Compress Image</a> — drag the quality slider (80–85% is visually indistinguishable for most photos) and watch the size drop.</li></ul>",
+            "<p>For websites and app assets, <a href=\"/t/to-webp\">Convert to WebP</a> usually beats JPG by another 25–35% at the same quality.</p>"
+          ]
+        },
+        {
+          "h": "A note on privacy: EXIF and GPS",
+          "body": [
+            "<p>Phone photos often carry EXIF metadata: the camera model, the date, and sometimes the exact GPS coordinates of where the picture was taken. Before posting a photo publicly, run it through <a href=\"/t/strip-exif\">Remove EXIF Metadata</a>. It runs locally and removes location and camera details without touching image quality.</p>"
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "Is HEIC to JPG conversion lossy?", "a": "HEIC is already compressed, so converting to JPEG re-encodes the pixels once. At high quality settings the difference is not visible in normal viewing or printing." },
+        { "q": "Does this work on Windows without installing anything?", "a": "Yes. Open Poke in Chrome, Edge or Firefox on Windows, drop the HEIC files and download the JPGs. No codec pack or app install is required." },
+        { "q": "Why is my converted JPG larger than the HEIC?", "a": "HEIC is a more efficient codec than JPEG, so the same picture usually takes more space as JPG. Run the JPG through Compress Image or Resize Image if you need a smaller file." }
+      ]
+    },
+    {
+      "slug": "merge-split-reorder-pdf-in-browser",
+      "title": "Merge, split and reorder PDFs locally in your browser",
+      "seoTitle": "Merge & Split PDFs Without Uploading — Free Guide | Poke",
+      "description": "Combine PDFs, extract page ranges and reorder pages on your own device. A walkthrough to everyday PDF assembly — privately, offline and free.",
+      "category": "PDF",
+      "date": "2026-12-18",
+      "updated": "2026-12-18",
+      "readMinutes": 5,
+      "lede": "Assembling a PDF used to mean either a paid desktop app or uploading all your documents to a website. Neither is necessary: merging, splitting and rearranging pages are simple file operations your browser can handle locally in moments.",
+      "tools": ["merge-pdf", "split-pdf", "pdf-reorder-pages", "pdf-delete-pages", "rotate-pdf", "pdf-page-numbers"],
+      "sections": [
+        {
+          "h": "Merge several PDFs into one",
+          "body": [
+            "<p>Open <a href=\"/t/merge-pdf\">Merge PDF</a> and drop every file you want to combine. The order you see is the order you get: drag cards or use the up and down arrows to move chapters, invoices or scanned sections into place. Click the merge button and one combined PDF downloads immediately.</p>",
+            "<p>There is no upload, so large files stay quick — the whole operation happens in the tab. You can also drop folders of PDFs onto the tool page, and Poke will pull in the files it finds.</p>"
+          ]
+        },
+        {
+          "h": "Split a PDF by range or chapter",
+          "body": [
+            "<p>Use <a href=\"/t/split-pdf\">Split PDF</a> when you only need part of a document or want to break a large file into chapters. Three modes cover most needs:</p>",
+            "<ul><li><strong>Page ranges</strong> — type ranges like <code>1-3, 7, 10-12</code> to extract exactly those pages.</li><li><strong>By bookmarks</strong> — if the PDF has chapters, split at each one.</li><li><strong>Every N pages</strong> — useful for batching statements or print jobs.</li></ul>",
+            "<p>The output is shown as separate files you can download one by one or bundle as a zip.</p>"
+          ]
+        },
+        {
+          "h": "Fix page order, orientation and numbering",
+          "body": [
+            "<p>Scanned packets often arrive with a page upside down, a cover sheet in the wrong place or no page numbers. These fix-ups each take one pass and can be chained in a <a href=\"/pipeline\">pipeline</a>:</p>",
+            "<ul><li><a href=\"/t/pdf-reorder-pages\">PDF Page Reorder &amp; Reverse</a> — write the new order like <code>3,1,2</code> or reverse the whole file.</li><li><a href=\"/t/pdf-delete-pages\">Delete PDF Pages</a> — remove blank pages or internal notes in one go.</li><li><a href=\"/t/rotate-pdf\">Rotate PDF</a> — turn all pages or only selected ones by 90°, 180° or 270°.</li><li><a href=\"/t/pdf-page-numbers\">Add Page Numbers</a> — stamp consistent numbering with your chosen position and format.</li></ul>"
+          ]
+        },
+        {
+          "h": "Finish with a watermark or compression",
+          "body": [
+            "<p>If the assembled PDF is going to a client, add a light text watermark with <a href=\"/t/watermark-pdf\">Watermark PDF</a>, or a signature image with <a href=\"/t/pdf-signature-stamp\">Add Signature/Stamp</a>. Finally, run it through <a href=\"/t/compress-pdf\">Compress PDF</a> before emailing, since merged files are often larger than either original.</p>"
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "How many PDFs can I merge at once?", "a": "Poke lets you add up to 50 files per merge in a single pass, and you can repeat the process if you need to combine even more. The real limit is your device's memory." },
+        { "q": "Can I merge an encrypted PDF?", "a": "Unlock it first with Unlock PDF (you will need the password, of course), then merge the unlocked copy with the rest." },
+        { "q": "Does merging recompress the pages?", "a": "No. Merging copies the original page streams into a new file, so existing quality and selectable text are preserved." }
+      ]
+    },
+    {
+      "slug": "remove-exif-gps-data-from-photos",
+      "title": "Remove EXIF and GPS data from photos before sharing",
+      "seoTitle": "Remove EXIF & GPS Data From Photos — Free Guide | Poke",
+      "description": "Phone photos reveal where and when they were taken. See what EXIF metadata hides and strip GPS, camera and date data locally before posting or sending.",
+      "category": "Images",
+      "date": "2026-12-18",
+      "updated": "2026-12-18",
+      "readMinutes": 4,
+      "lede": "A photo is more than pixels. Hidden inside most phone pictures is a block of metadata called EXIF: the camera model, the exact date and time, and often the latitude and longitude where you stood. Sharing that publicly can reveal your home, workplace or school without you realising.",
+      "tools": ["strip-exif", "image-metadata-viewer", "compress-image", "resize-image", "pdf-metadata-editor"],
+      "sections": [
+        {
+          "h": "What is hidden in a typical phone photo?",
+          "body": [
+            "<p>EXIF (Exchangeable Image File Format) is a standard for storing information alongside an image. Typical fields include:</p>",
+            "<ul><li><strong>Camera details</strong> — make, model, lens and exposure settings.</li><li><strong>Timestamps</strong> — when the photo was taken and sometimes when it was edited.</li><li><strong>GPS coordinates</strong> — latitude, longitude, altitude and direction, when location access is enabled.</li><li><strong>Thumbnails</strong> — a preview image that can persist even after edits.</li></ul>",
+            "<p>Social networks usually strip metadata when you upload, but email attachments, cloud drive links, chat apps (as documents) and your own website keep it intact.</p>"
+          ]
+        },
+        {
+          "h": "Inspect before you strip",
+          "body": [
+            "<p>Open <a href=\"/t/image-metadata-viewer\">Image Metadata Viewer</a> and drop a photo. You will see dimensions, format, file size and hints found in the file's metadata, all read locally in the browser. It is a quick way to check whether a picture contains GPS data before sending it anywhere.</p>"
+          ]
+        },
+        {
+          "h": "Strip metadata in one pass",
+          "body": [
+            "<ol><li>Open <a href=\"/t/strip-exif\">Remove EXIF Metadata</a>.</li><li>Drop one or more photos. Poke re-encodes the image data without the metadata segments — nothing is uploaded.</li><li>Download the cleaned copies and share those instead of the originals.</li></ol>",
+            "<p>The pixel quality is preserved — only the hidden metadata is removed. For PNGs the tool also drops text chunks that can carry software and timestamp details.</p>"
+          ]
+        },
+        {
+          "h": "Don't forget PDFs and screenshots",
+          "body": [
+            "<p>PDFs can hold author names, software stamps and creation dates too. Use <a href=\"/t/pdf-metadata-editor\">PDF Metadata Editor</a> to clear or edit them before sharing a document. Screenshots are usually safe from GPS data, but they may still show notification pop-ups, your name or a browser tab — crop first if needed.</p>"
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "Does removing EXIF reduce image quality?", "a": "No. Poke rebuilds the file without the metadata blocks; the actual image pixels are not resized or degraded." },
+        { "q": "Are photos uploaded when I check or strip metadata?", "a": "Never. Both the viewer and the stripper run entirely in your browser tab, so the file stays on your device." },
+        { "q": "Which is safer for social media — JPG or PNG?", "a": "Both can carry metadata; PNGs have fewer standard GPS fields but can contain text chunks. Strip metadata on whichever format you use, especially before sharing files as email attachments or downloads." }
+      ]
+    },
+    {
+      "slug": "convert-word-excel-and-markdown-to-pdf-offline",
+      "title": "Convert Word, Excel and Markdown to PDF without Office",
+      "seoTitle": "Convert Word & Excel to PDF Offline, Free | Poke Guide",
+      "description": "Turn DOCX, spreadsheets and Markdown into clean PDFs without Office or uploads. A local browser workflow for confidential drafts, reports and invoices.",
+      "category": "Documents",
+      "date": "2026-12-18",
+      "updated": "2026-12-18",
+      "readMinutes": 5,
+      "lede": "You should not need a Microsoft 365 subscription — or an upload to an unknown converter — to turn a draft into a PDF. Your browser can read Office files, typeset them and save a PDF entirely on your device, which makes it safe for contracts, client reports and unpublished writing.",
+      "tools": ["docx-to-pdf", "word-to-pdf", "markdown-to-pdf", "html-to-pdf", "xlsx-to-csv", "csv-to-xlsx"],
+      "sections": [
+        {
+          "h": "Word documents (.docx) to PDF",
+          "body": [
+            "<p>Open <a href=\"/t/docx-to-pdf\">Word to PDF</a> and drop your <code>.docx</code> file. Poke parses the document locally, keeps headings, lists, bold and italic runs, tables and images, then lays the content out as pages in a PDF you can download straight away.</p>",
+            "<p>If your file is an older <code>.doc</code> saved by an ancient version of Word, try <a href=\"/t/word-to-pdf\">Word to PDF (DOC / DOCX)</a> or re-save it as .docx first. Complex page-floating layouts or tracked changes may look simpler than in Word — always check the preview for print-critical documents.</p>"
+          ]
+        },
+        {
+          "h": "Markdown, HTML and plain text to PDF",
+          "body": [
+            "<p>Writers and developers often prefer Markdown. Three tools cover the whole path:</p>",
+            "<ul><li><a href=\"/t/markdown-to-pdf\">Markdown to PDF</a> — headings, lists, code blocks, tables and blockquotes become a paginated document.</li><li><a href=\"/t/html-to-pdf\">HTML to PDF</a> — renders an HTML file with its styles; handy for invoices, letters and export templates.</li><li><a href=\"/t/text-to-pdf\">Text to PDF</a> — a clean, readable PDF from any plain text or notes dump.</li></ul>",
+            "<p>Convert in the other direction with <a href=\"/t/pdf-to-word\">PDF to Word</a> or <a href=\"/t/pdf-to-markdown\">PDF to Markdown</a> when you need an editable copy.</p>"
+          ]
+        },
+        {
+          "h": "Spreadsheets without Excel",
+          "body": [
+            "<p>For <code>.xlsx</code> and <code>.xls</code> files, start by turning the sheet into something portable. <a href=\"/t/xlsx-to-csv\">Excel to CSV</a> extracts a worksheet to clean comma-separated values, and <a href=\"/t/csv-to-xlsx\">CSV to Excel</a> builds a real workbook from a CSV. Need a printable PDF of tabular data? Convert the sheet to HTML or Markdown and then use <a href=\"/t/html-to-pdf\">HTML to PDF</a> or <a href=\"/t/markdown-to-pdf\">Markdown to PDF</a>.</p>"
+          ]
+        },
+        {
+          "h": "Why local conversion is safe for confidential drafts",
+          "body": [
+            "<p>Contracts, salary sheets and unpublished manuscripts are exactly the files people should not upload. Poke is a static site with no upload endpoint: the Office parser and the PDF generator both run in the tab. Turn off Wi-Fi after loading the tool and it still works. After conversion, finish with <a href=\"/t/pdf-metadata-editor\">PDF Metadata Editor</a> to remove author details and <a href=\"/t/compress-pdf\">Compress PDF</a> if the file needs to be emailed.</p>"
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "Do I need Microsoft Office or LibreOffice installed?", "a": "No. Poke reads .docx and .xlsx files with local JavaScript parsers inside the browser, so no desktop software is required." },
+        { "q": "Will my document's exact fonts and page breaks match Word?", "a": "Not always. Poke typesets the content with clean heading and paragraph styles using fonts available in the browser; complex floating layouts may differ slightly. Review the result before sending." },
+        { "q": "Is there a page or size limit?", "a": "There is no fixed cap. Normal letters, reports and theses convert quickly; extremely large documents are limited only by your device's memory." }
+      ]
+    },
+    {
+      "slug": "format-validate-convert-json-csv-yaml-privately",
+      "title": "Format, validate and convert JSON, CSV and YAML privately",
+      "seoTitle": "Format & Convert JSON, CSV, YAML Locally | Poke Guide",
+      "description": "Clean up API responses, config files and spreadsheet exports without a stranger's server. A practical guide to local JSON, CSV and YAML tooling.",
+      "category": "Data",
+      "date": "2026-12-18",
+      "updated": "2026-12-18",
+      "readMinutes": 5,
+      "lede": "API responses, config files and database exports are among the most sensitive things people paste into online formatters. They can contain access tokens, customer rows or internal hostnames. Poke's data tools parse everything with local JavaScript in your tab — so you can tidy messy data without it leaving your machine.",
+      "tools": ["json-formatter", "json-validator", "json-to-csv", "csv-to-json", "json-to-yaml", "yaml-to-json", "json-to-typescript", "json-diff"],
+      "sections": [
+        {
+          "h": "Format and validate JSON",
+          "body": [
+            "<p><a href=\"/t/json-formatter\">JSON Formatter &amp; Validator</a> is the everyday workhorse: paste or drop a JSON file to pretty-print it with two or four spaces, minify it for production, sort keys or inspect the structure. It accepts JSON Lines too, and can emit TypeScript interfaces from the shape of your data.</p>",
+            "<p>When something is broken, <a href=\"/t/json-validator\">JSON Validator</a> tells you the exact line and column plus a hint about what went wrong — a trailing comma, an unquoted key or a missing bracket. Strict mode also flags duplicate keys, which standard parsers silently accept.</p>"
+          ]
+        },
+        {
+          "h": "Move data between JSON, CSV and spreadsheets",
+          "body": [
+            "<p>Convert between tabular formats in one pass:</p>",
+            "<ul><li><a href=\"/t/json-to-csv\">JSON to CSV</a> — flattens an array of objects into spreadsheet-ready rows.</li><li><a href=\"/t/csv-to-json\">CSV to JSON</a> — parses rows into a clean JSON array with type detection where sensible.</li><li><a href=\"/t/csv-to-xlsx\">CSV to Excel</a> and <a href=\"/t/xlsx-to-csv\">Excel to CSV</a> — real workbook files, created locally.</li></ul>",
+            "<p>If your JSON has nested objects or arrays, flatten or stringify them before converting to CSV so columns stay predictable.</p>"
+          ]
+        },
+        {
+          "h": "Convert configuration to and from YAML",
+          "body": [
+            "<p>Kubernetes manifests, GitHub Actions workflows and app configs are usually YAML, while APIs speak JSON. <a href=\"/t/json-to-yaml\">JSON to YAML</a> produces readable block-style YAML, and <a href=\"/t/yaml-to-json\">YAML to JSON</a> turns config back into JSON for validation or tooling.</p>",
+            "<p>For developer handoffs, <a href=\"/t/json-to-typescript\">JSON to TypeScript</a> generates interfaces, and <a href=\"/t/json-diff\">JSON Diff</a> shows exactly which keys changed between two versions of a payload.</p>"
+          ]
+        },
+        {
+          "h": "Why privacy matters for data work",
+          "body": [
+            "<p>Pasted JSON frequently includes <code>Authorization</code> headers, database URLs or real user records. Every Poke data tool is static client-side code with no upload endpoint; you can verify this in the browser's Network tab or by going offline after the page loads. Large files of a few megabytes process instantly, and very large ones are bounded only by available tab memory.</p>"
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "Is my JSON or CSV uploaded anywhere?", "a": "No. Parsing, formatting and conversion all happen with local JavaScript inside your browser tab. There is no server component." },
+        { "q": "Can these tools handle large files?", "a": "Files of a few megabytes are usually instant. Very large datasets depend on your device's RAM; close extra tabs if a conversion feels slow." },
+        { "q": "Which tools convert between JSON and YAML?", "a": "Use JSON to YAML to go one way and YAML to JSON to go the other. Both accept pasted text or a dropped .json/.yaml file." }
+      ]
+    },
+    {
+      "slug": "install-poke-as-an-offline-app",
+      "title": "Install Poke as an offline app on desktop, Android and iPhone",
+      "seoTitle": "Install Poke as an Offline App — Desktop & Mobile | Poke",
+      "description": "Put all 531 local tools on your home screen or dock. Install Poke as a PWA on Chrome, Edge, Android or iPhone and keep working with no internet connection.",
+      "category": "Guide",
+      "date": "2026-12-18",
+      "updated": "2026-12-18",
+      "readMinutes": 4,
+      "lede": "Poke is a progressive web app. Installed, it looks and behaves like a native app — its own icon, a full-screen window, and instant access to your recent and favourite tools even when you are offline. No app store, no account, no 100 MB download.",
+      "tools": ["compress-pdf", "compress-image", "merge-pdf", "qr-code-generator", "password-generator"],
+      "sections": [
+        {
+          "h": "Why install a web app?",
+          "body": [
+            "<p>An installed PWA launches directly from your dock or home screen without browser chrome, and its app shell is cached on your device. After the first visit, Poke's interface loads instantly and tools you have opened stay available without a connection — useful on flights, in classrooms with poor Wi-Fi or on a locked-down work laptop.</p>",
+            "<p>The heavy engines (PDF, OCR, archives, fonts) are split into separate chunks and only load when a tool needs them. Even so, the first use of a heavy tool online caches its engine so later offline runs work.</p>"
+          ]
+        },
+        {
+          "h": "Android (Chrome, Edge, Samsung Internet)",
+          "body": [
+            "<ol><li>Open <a href=\"/install\">usepoke.vercel.app/install</a> in Chrome.</li><li>Tap the menu (⋮) and choose <strong>Add to Home screen</strong> → <strong>Install</strong>, or tap the install icon in the address bar if offered.</li><li>Confirm — the Poke icon appears on your home screen and app drawer.</li></ol>"
+          ]
+        },
+        {
+          "h": "iPhone and iPad (Safari)",
+          "body": [
+            "<ol><li>Open usepoke.vercel.app in Safari.</li><li>Tap the <strong>Share</strong> button (the square with an upward arrow).</li><li>Scroll down and tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li></ol>",
+            "<p>It launches full-screen with no browser bars and remembers your open tabs like any app.</p>"
+          ]
+        },
+        {
+          "h": "Windows, macOS and Linux (Chrome or Edge)",
+          "body": [
+            "<p>Click the install icon at the right end of the address bar, or open the browser menu and choose <strong>Install Poke</strong>. It becomes a standalone window in your dock or taskbar. On Firefox, bookmark the page or use <strong>Add this site to Home screen</strong>; the site still works offline for visited pages after the first load.</p>",
+            "<p>When a new version ships, an “update ready” pill appears — tap it once to refresh. Your favourites, recents and pipelines stay intact.</p>"
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "Does installing use much storage?", "a": "The app shell is a couple of megabytes. Tool engines are cached only when you use them, so a fresh install stays light until you run heavy tools like OCR or font conversion." },
+        { "q": "Do installed tools work in airplane mode?", "a": "Yes. Open Poke once online so the shell and the tool chunks load, then go offline. Everything except the clearly labelled live-lookup tools (weather, currency, DNS and similar) keeps working." },
+        { "q": "How do I uninstall it?", "a": "Remove it like any app: long-press the icon on Android/iOS, or use the browser's app settings on desktop. Your favourites and drafts live only in that browser profile and are cleared with site data." }
+      ]
+    },
+    {
+      "slug": "create-qr-codes-for-wifi-links-and-contacts",
+      "title": "Create QR codes for Wi-Fi, links and contacts — no tracking",
+      "seoTitle": "Create QR Codes for Wi-Fi, Links & Contacts | Poke Guide",
+      "description": "Generate QR codes for URLs, Wi-Fi networks, contact cards and social profiles as PNG or SVG. Made in your browser — no signup, no expiry, no trackers.",
+      "category": "Utility",
+      "date": "2026-12-18",
+      "updated": "2026-12-18",
+      "readMinutes": 4,
+      "lede": "Most “free QR code” generators create a redirect link on their own server: your code points at their domain, can expire, and tracks every scan. Poke generates the actual QR bitmap in your browser, so the code encodes your destination directly and works forever — even offline.",
+      "tools": ["qr-code-generator", "qr-code-reader", "wifi-qr-code-generator", "vcard-qr-code-generator", "barcode-read"],
+      "sections": [
+        {
+          "h": "A QR code is just encoded text",
+          "body": [
+            "<p>A QR code stores your content — a web address, a piece of text, Wi-Fi credentials or a contact card — directly in the pattern of squares. When someone scans it, their phone decodes that text without asking any Poke server. That is why codes made here never expire and cannot be tracked.</p>",
+            "<p>Generate one at <a href=\"/t/qr-code-generator\">QR Code Generator</a>: type or paste a URL or text, choose size and error correction, then download a PNG for screens or an SVG for print. The default link is <code>usepoke.vercel.app</code> so you can copy the pattern straight into a poster, slide or badge.</p>"
+          ]
+        },
+        {
+          "h": "Wi-Fi QR codes for guests",
+          "body": [
+            "<p><a href=\"/t/wifi-qr-code-generator\">Wi-Fi QR Code Generator</a> creates a code that joins guests to your network automatically. Enter the network name (SSID), password and security type, then print it or show it on a tablet by the door. Phones running iOS 11+ and Android 10+ can join from the camera app without installing anything.</p>",
+            "<p>Note that the password is visible in the QR pattern to anyone who scans it — that is the point. For a guest network, share freely; for your main network, put the printout somewhere only visitors can see.</p>"
+          ]
+        },
+        {
+          "h": "Contact cards and social profiles",
+          "body": [
+            "<p><a href=\"/t/vcard-qr-code-generator\">vCard (Contact) QR Code Generator</a> bundles your name, phone, email, company and website into a vCard code. Someone scans it once and their phone offers to save the contact. For events, resumes and conference badges this beats typing details by hand.</p>"
+          ]
+        },
+        {
+          "h": "Test and read codes locally",
+          "body": [
+            "<p>Always test a code before printing. On a phone, just point the camera at the screen. To verify a code that is already in an image, use <a href=\"/t/qr-code-reader\">QR Code Reader</a> or <a href=\"/t/barcode-read\">Barcode Reader</a> — both decode the image on your device, with a local fallback decoder in every browser. For print, prefer the SVG download: it stays sharp at any poster size.</p>"
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "Do Poke QR codes expire?", "a": "Never. The content is encoded directly in the code — there is no redirect service involved, so there is nothing to expire." },
+        { "q": "Can I use the QR codes commercially?", "a": "Yes. The codes you generate are yours to use on products, menus, posters, packaging and client work with no attribution or watermark." },
+        { "q": "What error correction level should I choose?", "a": "Medium (M) is a good default for screens. Use High (H) if the code may get dirty, printed small or placed over a busy background — at the cost of a denser pattern." }
+      ]
+    }
+  ]
+}
