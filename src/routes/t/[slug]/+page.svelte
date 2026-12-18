@@ -26,7 +26,14 @@
 	}
 	const related = $derived((meta.related ?? []).map((s) => metaOf(s)).filter(Boolean));
 	const sameCategory = $derived(TOOLS.filter((t) => t.category === meta.category && t.slug !== meta.slug).slice(0, 8));
-	const steps = $derived(meta.steps ?? [`Drop your file — it stays on your device.`, `Poke processes it locally in your browser.`, `Download the result. Nothing was uploaded.`]);
+	const steps = $derived(
+		meta.steps ??
+			(meta.live
+				? [`Type what you want to look up — only that text leaves your browser.`, `Poke asks the free public API directly from your browser.`, `Read the answer, copy it or download it.`]
+				: (meta.input?.mode ?? 'file') === 'text'
+					? [`Paste or type your text, or drop a file to read it.`, `Poke processes it locally in your browser — nothing is uploaded.`, `Copy or download the result.`]
+					: [`Drop your file — it stays on your device.`, `Poke processes it locally in your browser.`, `Download the result. Nothing was uploaded.`])
+	);
 	const toolCount = ALL.length;
 
 	const jsonLd = $derived([
@@ -55,9 +62,9 @@
 			'@context': 'https://schema.org',
 			'@type': 'BreadcrumbList',
 			itemListElement: [
-				{ '@type': 'ListItem', position: 1, name: 'Poke', item: 'https://poke-nine-omega.vercel.app/' },
-				{ '@type': 'ListItem', position: 2, name: cat.name, item: `https://poke-nine-omega.vercel.app/tools/${cat.id}` },
-				{ '@type': 'ListItem', position: 3, name: meta.name, item: `https://poke-nine-omega.vercel.app/t/${meta.slug}` }
+				{ '@type': 'ListItem', position: 1, name: 'Poke', item: 'https://usepoke.vercel.app/' },
+				{ '@type': 'ListItem', position: 2, name: cat.name, item: `https://usepoke.vercel.app/tools/${cat.id}` },
+				{ '@type': 'ListItem', position: 3, name: meta.name, item: `https://usepoke.vercel.app/t/${meta.slug}` }
 			]
 		}
 	]);
@@ -66,7 +73,7 @@
 <svelte:head>
 	<title>{meta.name} — Free, No Upload, No Signup | Poke</title>
 	<meta name="description" content={meta.description} />
-	<link rel="canonical" href="https://poke-nine-omega.vercel.app/t/{meta.slug}" />
+	<link rel="canonical" href="https://usepoke.vercel.app/t/{meta.slug}" />
 	<meta property="og:title" content="{meta.name} — free, local, no signup | Poke" />
 	<meta property="og:description" content={meta.description} />
 	<meta property="og:type" content="website" />

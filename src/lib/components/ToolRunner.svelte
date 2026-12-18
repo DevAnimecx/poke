@@ -295,13 +295,13 @@
 			if (result.artifacts?.length && memState.level === 'tight') {
 				toast.push('Memory is getting full — result is ready. Reload after downloading to free space.', 'info', 5000);
 			}
-			// Build previews
+			// Build previews (keyed by artifact index so duplicate file names never collide)
 			const p: Record<string, string> = {};
-			for (const a of result.artifacts ?? []) {
+			(result.artifacts ?? []).forEach((a, i) => {
 				if (a.kind === 'image' || a.kind === 'audio' || a.kind === 'video' || a.kind === 'pdf') {
-					p[a.name] = trackUrl(URL.createObjectURL(a.blob));
+					p[i] = trackUrl(URL.createObjectURL(a.blob));
 				}
-			}
+			});
 			previews = p;
 			// Auto-download single artifact
 			const arts = result.artifacts ?? [];
@@ -446,6 +446,27 @@
 				<div>
 					<label class="field-label" for="text-input">{meta.input.label ?? 'Optional input'}</label>
 					<textarea id="text-input" class="input" rows="1" style="min-height: 0; padding-top: 0.6rem; padding-bottom: 0.6rem" bind:value={textInput} placeholder={meta.input.placeholder ?? 'Optional — not needed for this tool'} spellcheck="false"></textarea>
+				</div>
+			{:else if isText && meta.input.single}
+				<!-- Short one-value lookups (city, domain, word): compact field, Enter runs it. -->
+				<div>
+					<label class="field-label" for="text-input">{meta.input.label ?? 'Your text'}</label>
+					<textarea
+						id="text-input"
+						class="input"
+						rows="1"
+						style="min-height: 0; padding-top: 0.6rem; padding-bottom: 0.6rem"
+						bind:value={textInput}
+						placeholder={meta.input.placeholder ?? 'Type here…'}
+						spellcheck="false"
+						onkeydown={(e) => {
+							if (e.key === 'Enter' && !e.shiftKey && canRun && !running) {
+								e.preventDefault();
+								run();
+							}
+						}}
+					></textarea>
+					{#if meta.input.hint}<p class="muted mt-1.5 text-xs">{meta.input.hint}</p>{/if}
 				</div>
 			{:else if isText}
 				<div>
@@ -619,7 +640,7 @@
 			{/if}
 
 			{#if error}
-				<div class="fade-up rounded-[18px] border-[1.5px] p-4 text-sm" style="border-color: #fca5a5; background: #fef2f2; color: #b91c1c" role="alert">
+				<div class="alert-error fade-up rounded-[18px] border-[1.5px] p-4 text-sm" role="alert">
 					<div class="flex items-start gap-3">
 						<Icon name="info" size={18} class="mt-0.5 shrink-0" />
 						<div class="min-w-0 flex-1">{#if !isText}<strong>Couldn't finish.</strong> {/if}{error}</div>
@@ -650,6 +671,8 @@
 					</div>
 				{:else if !isText && files.length < minFiles}
 					<p class="text-xs muted">{minFiles > 1 ? `Add at least ${minFiles} files to continue` : 'Add a file to continue'}</p>
+				{:else if isText && !canRun && !meta.input.optional}
+					<p class="text-xs muted">Type or paste some text to continue</p>
 				{:else if canRun && !isBare && canRun}
 					<p class="hidden text-xs muted sm:block"><kbd class="rounded border px-1.5 py-0.5 text-[10px] font-semibold" style="border-color: var(--border)">Ctrl</kbd> + <kbd class="rounded border px-1.5 py-0.5 text-[10px] font-semibold" style="border-color: var(--border)">Enter</kbd> runs it too</p>
 				{/if}
@@ -705,7 +728,7 @@
 			<!-- Artifacts -->
 			{#if artifacts.length}
 				<div class="space-y-3">
-					{#each artifacts as a (a.name)}
+					{#each artifacts as a, i (i)}
 						<div class="surface flex flex-wrap items-center gap-3 p-3.5">
 							<span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style:background="var(--surface-2)">
 								<Icon name={a.kind === 'image' ? 'image' : a.kind === 'audio' ? 'audio' : a.kind === 'video' ? 'video' : a.kind === 'pdf' ? 'pdf' : a.kind === 'text' ? 'file-text' : 'archive'} size={18} style="color: var(--pop)" />
@@ -721,19 +744,21 @@
 			{/if}
 
 			<!-- Preview -->
-			{#each artifacts.filter((a) => previews[a.name]) as a (a.name)}
-				<div class="surface overflow-hidden p-3">
-					{#if a.kind === 'image'}
-						<img src={previews[a.name]} alt="Result preview: {a.name}" class="max-h-[420px] w-full rounded-lg object-contain" style:background="var(--surface-2)" />
-					{:else if a.kind === 'audio'}
-						<audio controls src={previews[a.name]} class="w-full" aria-label="Audio preview"></audio>
-					{:else if a.kind === 'video'}
-						<!-- svelte-ignore a11y_media_has_caption -->
-						<video controls src={previews[a.name]} class="max-h-[420px] w-full rounded-lg" aria-label="Video preview"></video>
-					{:else if a.kind === 'pdf'}
-						<iframe src={previews[a.name]} title="PDF preview: {a.name}" class="h-[480px] w-full rounded-lg border-0" style:background="var(--surface-2)"></iframe>
-					{/if}
-				</div>
+			{#each artifacts as a, i (i)}
+				{#if previews[i]}
+					<div class="surface overflow-hidden p-3">
+						{#if a.kind === 'image'}
+							<img src={previews[i]} alt="Result preview: {a.name}" class="max-h-[420px] w-full rounded-lg object-contain" style:background="var(--surface-2)" />
+						{:else if a.kind === 'audio'}
+							<audio controls src={previews[i]} class="w-full" aria-label="Audio preview"></audio>
+						{:else if a.kind === 'video'}
+							<!-- svelte-ignore a11y_media_has_caption -->
+							<video controls src={previews[i]} class="max-h-[420px] w-full rounded-lg" aria-label="Video preview"></video>
+						{:else if a.kind === 'pdf'}
+							<iframe src={previews[i]} title="PDF preview: {a.name}" class="h-[480px] w-full rounded-lg border-0" style:background="var(--surface-2)"></iframe>
+						{/if}
+					</div>
+				{/if}
 			{/each}
 
 			<!-- Rich HTML result -->

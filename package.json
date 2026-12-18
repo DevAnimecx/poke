@@ -1,6 +1,6 @@
 {
   "name": "poke",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "private": true,
   "type": "module",
   "description": "Drop any file. Get it done. Locally. Free. No signup. Ever.",

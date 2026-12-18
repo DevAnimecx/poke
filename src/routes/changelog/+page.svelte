@@ -6,7 +6,7 @@
 <svelte:head>
 	<title>Changelog — building Poke in public</title>
 	<meta name="description" content="Poke's build-in-public changelog: what shipped, what's next." />
-	<link rel="canonical" href="https://poke-nine-omega.vercel.app/changelog" />
+	<link rel="canonical" href="https://usepoke.vercel.app/changelog" />
 </svelte:head>
 
 <div class="mx-auto max-w-3xl px-4 py-12">
@@ -14,6 +14,23 @@
 	<p class="muted mt-2">Building Poke in public. Every release, what changed and why.</p>
 
 	<div class="mt-10 space-y-10">
+		<article>
+			<div class="flex items-center gap-3">
+				<span class="chip !text-[color:var(--bg)]" style="background: var(--ink); border-color: var(--ink)">v1.5.1 — Short URL, sharper directory + tool reliability</span>
+				<time class="muted text-sm" datetime="2026-12-17">December 17, 2026</time>
+			</div>
+			<h2 class="mt-3 text-2xl font-bold" style="color: var(--ink)">One short address and a directory that finds things fast</h2>
+			<ul class="mt-3 space-y-2 text-sm leading-relaxed">
+				<li>→ <strong>Short, clean URL</strong> — Poke now lives at <a href="https://usepoke.vercel.app" class="font-semibold underline">usepoke.vercel.app</a>. Canonical links, sitemap, robots.txt, llms.txt and share links all updated.</li>
+				<li>→ <strong>Rebuilt <a href="/tools" class="font-semibold underline">All 531 tools</a> directory</strong> — sticky search + category chips, live result counts, relevance-ranked results, shareable filter URLs, and per-category previews with “Show all” instead of a 531-card wall.</li>
+				<li>→ <strong>Tighter tool cards</strong> — icon, name and one-line summary with a hover arrow; category hubs got their own instant local search.</li>
+				<li>→ <strong>Calmer onboarding</strong> — the first-run tour is now a compact card in the corner (close button + Esc), waits 1.8s before appearing and never blocks the drop zone.</li>
+				<li>→ <strong>Lighter home page on phones</strong> — 21 categories in a tidy two-column grid instead of a long single-file list.</li>
+				<li>→ <strong>Clearer live lookups</strong> — weather, currency, crypto, DNS, WHOIS, HTTP, SSL, Wikipedia, dictionary and synonym tools now ask for exactly what they need (a city, domain or word) in a one-line field that runs on Enter, with honest “reachable, hidden by CORS” results instead of false failures.</li>
+				<li>→ <strong>Reliability fixes across tools</strong> — clearer plain-English error messages (no more “password-protected” or “image decode” mix-ups), fixed Add Subtitles parser, real audio in Merge Videos, fixed Word to PDF &amp; Text Compare aliases, fixed Synonym Finder API parameters, unique names in Batch Watermark, correct PDF Logo Watermark inputs, clearer audio errors for silent videos, and accurate Split File limits.</li>
+			</ul>
+		</article>
+
 		<article>
 			<div class="flex items-center gap-3">
 				<span class="chip !text-[color:var(--bg)]" style="background: var(--ink); border-color: var(--ink)">v1.5 — Smarter tools + paste on home + tidy categories</span>

@@ -103,11 +103,11 @@
 		'@context': 'https://schema.org',
 		'@type': 'WebSite',
 		name: 'Poke',
-		url: 'https://poke-nine-omega.vercel.app/',
+		url: 'https://usepoke.vercel.app/',
 		description: `${toolCount} free file tools that run 100% in your browser. No uploads, no signup, no limits.`,
 		potentialAction: {
 			'@type': 'SearchAction',
-			target: 'https://poke-nine-omega.vercel.app/tools?q={search_term_string}',
+			target: 'https://usepoke.vercel.app/tools?q={search_term_string}',
 			'query-input': 'required name=search_term_string'
 		}
 	};
@@ -116,7 +116,7 @@
 <svelte:head>
 	<title>Poke — Drop any file. Get it done. Free. No upload. No signup.</title>
 	<meta name="description" content={`${toolCount} free file tools that run 100% in your browser — PDF, images, video, audio, documents, data, archives and more. No uploads, no signup, no limits. Works offline.`} />
-	<link rel="canonical" href="https://poke-nine-omega.vercel.app/" />
+	<link rel="canonical" href="https://usepoke.vercel.app/" />
 	<meta property="og:title" content="Poke — Drop any file. Get it done. Locally." />
 	<meta property="og:description" content={`${toolCount} free file tools that run 100% in your browser. No uploads, no signup, no limits.`} />
 	<meta property="og:type" content="website" />
@@ -337,33 +337,34 @@
 	{/if}
 
 	<!-- ============ CATEGORIES ============ -->
-	<section class="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
-		<div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+	<section class="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-14">
+		<div class="mb-5 flex flex-wrap items-end justify-between gap-3 sm:mb-6">
 			<div>
 				<p class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent-strong)">Browse by category</p>
-				<h2 class="mt-1 text-3xl font-black tracking-tight sm:text-4xl" style="color: var(--ink)">{catCount} categories. <span class="italic" style="color: var(--pop)">{toolCount} tools.</span></h2>
+				<h2 class="mt-1 text-[1.7rem] font-black leading-tight tracking-tight sm:text-4xl" style="color: var(--ink)">{catCount} categories. <span class="italic" style="color: var(--pop)">{toolCount} tools.</span></h2>
 			</div>
 			<a href="/tools" class="btn btn-secondary !min-h-10">All {toolCount} tools <Icon name="arrow-right" size={14} /></a>
 		</div>
 
-		<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+		<div class="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3">
 			{#each CATS as c, i (c.id)}
 				<a
 					href="/tools/{c.id}"
-					class="group surface flex flex-col gap-3 p-5 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-[color:var(--ink)] hover:!shadow-[var(--shadow-hard)]"
+					class="group surface flex flex-col gap-2 !rounded-[18px] p-3 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-[color:var(--ink)] hover:!shadow-[var(--shadow-hard)] sm:gap-3 sm:!rounded-[24px] sm:p-5"
 				>
-					<div class="flex items-center gap-3">
-						<span class="tile-ink grid h-12 w-12 shrink-0 place-items-center {PASTELS[i % PASTELS.length]}" style="border-radius: 15px; color: var(--ink)">
-							<Icon name={c.icon} size={22} />
+					<div class="flex items-center gap-2.5 sm:gap-3">
+						<span class="tile-ink grid h-10 w-10 shrink-0 place-items-center {PASTELS[i % PASTELS.length]} sm:h-12 sm:w-12" style="border-radius: 13px; color: var(--ink); --tw-shadow: 2px 2.5px 0 0 var(--ink)">
+							<Icon name={c.icon} size={20} class="sm:hidden" />
+							<Icon name={c.icon} size={22} class="hidden sm:block" />
 						</span>
 						<div class="min-w-0 flex-1">
-							<h3 class="text-lg font-bold leading-tight" style="color: var(--ink)">{c.name}</h3>
-							<p class="text-xs font-semibold muted">{countIn(c.id)} tool{countIn(c.id) === 1 ? '' : 's'}</p>
+							<h3 class="text-sm font-bold leading-tight sm:text-lg" style="color: var(--ink)">{c.name}</h3>
+							<p class="mt-0.5 text-[11px] font-semibold muted sm:text-xs">{countIn(c.id)} tool{countIn(c.id) === 1 ? '' : 's'}</p>
 						</div>
-						<span class="grid h-8 w-8 place-items-center rounded-full border-[1.5px] transition-transform group-hover:translate-x-0.5" style="border-color: var(--ink); background: var(--surface); color: var(--ink)"><Icon name="arrow-right" size={14} /></span>
+						<span class="hidden h-8 w-8 shrink-0 place-items-center rounded-full border-[1.5px] transition-transform group-hover:translate-x-0.5 sm:grid" style="border-color: var(--ink); background: var(--surface); color: var(--ink)"><Icon name="arrow-right" size={14} /></span>
 					</div>
-					<p class="text-[13px] leading-snug muted">{c.blurb}</p>
-					<div class="mt-auto flex flex-wrap gap-1.5 pt-1">
+					<p class="hidden text-[13px] leading-snug muted sm:block">{c.blurb}</p>
+					<div class="mt-auto hidden flex-wrap gap-1.5 pt-1 sm:flex">
 						{#each TOOLS.filter((t) => t.category === c.id).slice(0, 2) as t (t.slug)}
 							<span class="chip !text-[11px]">{t.name}</span>
 						{/each}
@@ -375,7 +376,7 @@
 	</section>
 
 	<!-- ============ HOW IT WORKS ============ -->
-	<section class="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
+	<section class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-16">
 		<div class="text-center">
 			<p class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent-strong)">Three seconds, start to finish</p>
 			<h2 class="mt-1 text-3xl font-black tracking-tight sm:text-4xl" style="color: var(--ink)">Drop. <span class="italic" style="color: var(--pop)">Pick.</span> Done.</h2>
@@ -400,7 +401,7 @@
 	</section>
 
 	<!-- ============ TRUST PANEL ============ -->
-	<section class="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
+	<section class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-16">
 		<div class="surface-ink grid gap-6 p-6 sm:p-8 md:grid-cols-[1.2fr_.8fr] md:items-center">
 			<div>
 				<span class="chip" style="background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong)"><Icon name="lock" size={12} /> Privacy by architecture</span>
